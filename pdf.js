@@ -44,7 +44,7 @@ function pdfFacture(f){const t=tf,dhx=dhxFr,fmt=fmtFr,e=f.ent,c=f.cl,D=pdfDoc(),
  let yl=y-10;if(lg){const sc=Math.min(150/lg.w,60/lg.h),w=lg.w*sc,h=lg.h*sc;D.img(M,y-h+2,w,h);yl=y-h-18}
  for(const l of D.wrap(e.nom,true,13,250)){D.text(M,yl,l,13,true);yl-=16}
  const L=s=>{for(const l of D.wrap(s,false,9.5,250)){D.text(M,yl,l,9.5,false,'l',0.25);yl-=12}};
- if(e.adresse)L(e.adresse);if(e.ice)L(t('fac.ice')+' : '+e.ice);if(e.idae)L(t('fac.idae')+' : '+e.idae);if(e.tel)L(t('fac.tel')+' : '+e.tel);if(e.mail)L(t('fac.mail')+' : '+e.mail);
+ if(e.adresse)L(e.adresse);if(e.ice)L(t('fac.ice')+' : '+e.ice);if(e.idae)L(t('fac.idae')+' : '+e.idae);if(e.fisc)L(t('fac.if')+' : '+e.fisc);if(e.tpro)L(t('fac.tp')+' : '+e.tpro);if(e.tel)L(t('fac.tel')+' : '+e.tel);if(e.mail)L(t('fac.mail')+' : '+e.mail);
  D.text(R,y-14,t('fac.title'),26,true,'r',AC);let yr=y-38;const RR=(s,b,col)=>{D.text(R,yr,s,10,b,'r',col);yr-=14};
  RR(t('fac.no',f.numero),true);RR(fmt(pd(f.date)),false,0.25);if(f.echeance!==undefined)RR(t('fac.ech.l')+' : '+(f.echeance?fmt(pd(f.echeance)):t('fac.ech.0')),false,0.25);if(ann)RR(t('fac.s.annulee').toUpperCase(),true,[0.7,0.18,0.15]);
  y=Math.min(yl,yr)-8;D.rect(M,y-2.5,R-M,2.5,AC);y-=22;

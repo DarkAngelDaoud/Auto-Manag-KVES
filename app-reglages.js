@@ -1,7 +1,7 @@
 'use strict';
 /* Auto Manag KVES · signé KVES · entreprise, activités, affichage, loi, sécurité, sauvegarde, démo */
 Object.assign(subs,{
-ent(m){const e=db.entreprise,lg=e.logoId&&db.logos[e.logoId],F=[['nom','fac.f.nom',200],['adresse','fac.f.adr',300],['ice','fac.ice',15],['idae','fac.idae',60],['tel','fac.tel',30],['mail','fac.mail',120],['iban','fac.iban',40]];
+ent(m){const e=db.entreprise,lg=e.logoId&&db.logos[e.logoId],F=[['nom','fac.f.nom',200],['adresse','fac.f.adr',300],['ice','fac.ice',15],['idae','fac.idae',60],['fisc','ent.f.if',20],['tpro','ent.f.tp',20],['tel','fac.tel',30],['mail','fac.mail',120],['iban','fac.iban',40]];
  m.innerHTML=`${backBtn(t('back'))}<h1>${t('more.ent')}</h1><div class="card"><p class="mute">${t('ent.hint')}</p>${F.map(([k,l,n])=>`<label>${t(l)}<input id="n_${k}" type="text" maxlength="${n}" value="${esc(e[k])}"></label>`).join('')}
 <label>${t('fac.f.tva')}<input id="n_tva" type="text" maxlength="200" value="${esc(e.tva)}"></label><label>${t('fac.f.cond')}<textarea id="n_cond" maxlength="500">${esc(e.cond)}</textarea></label><div id="err" class="note bad" role="alert" hidden></div><button id="sv">${t('save')}</button></div>
 <div class="card"><b>${t('ent.logo')}</b>${lg?`<img class="u12" src="${lg.u}" alt="">`:''}<input type="file" id="lgf" accept="image/png,image/jpeg,image/webp" aria-label="${t('ent.logo.add')}"><div id="lgerr" class="note bad" role="alert" hidden>${t('ent.logo.bad')}</div>${lg?`<button class="sec" id="lgx">${t('ent.logo.rm')}</button>`:''}<p class="mute">${t('ent.logo.note')}</p></div>
