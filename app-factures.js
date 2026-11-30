@@ -57,7 +57,7 @@ ${invBody(f)}
 <div class="card noprint"><div class="row"><span>${t('fac.paid')}</span><b>${dhx(p)}</b></div><div class="row"><span>${t('fac.rest')}</span><b>${dhx(r)}</b></div>${ann?`<span class="chip bad">${t('fac.s.annulee')}</span>`:r===0?`<span class="chip">${t('fac.s.payee')}</span>`:''}</div>
 <div id="err" class="note bad noprint" role="alert" hidden></div>
 ${!ann&&r>0?`<button id="fe" class="noprint">${t('fac.enc')}</button>`:''}<button id="fp" class="sec noprint">${t('fac.print')}</button><button id="fpdf" class="sec noprint">${t('fac.pdf')}</button>${canShareFiles()?`<button id="fsh" class="sec noprint">${t('fac.share')}</button>`:''}${ann?'':`<button id="fx" class="sec noprint">${t('fac.cancel')}</button>`}`;
- wireBack(()=>nav('inv'));$('#fp').onclick=()=>{holdLock();window.print()};
+ wireBack(()=>nav('inv'));$('#fp').onclick=()=>{holdLock();printDoc(f.numero?tf('fac.title')+' '+f.numero:tf('fac.title'))};
  const mkPdf=()=>{const r=pdfFacture(f);if(r.lossy)err(t('fac.pdf.lossy'));return new Blob([r.bytes],{type:'application/pdf'})};
  $('#fpdf').onclick=()=>{holdLock();const blob=mkPdf(),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=pdfName(f);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
  if($('#fsh'))$('#fsh').onclick=async()=>{holdLock();try{await navigator.share({files:[new File([mkPdf()],pdfName(f),{type:'application/pdf'})],title:t('fac.no',f.numero)})}catch{}};

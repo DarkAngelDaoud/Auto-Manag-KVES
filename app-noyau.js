@@ -127,6 +127,9 @@ new MutationObserver(eyes).observe(app,{childList:true,subtree:true});
 const err=m=>{const e=$('#err');e.textContent=m;e.hidden=false};
 const busy=(b,on)=>{b.disabled=on;b.dataset.t=b.dataset.t||b.textContent;b.textContent=on?t('busy'):b.dataset.t};
 function nav(tab,sub=null,arg=null){route.tab=tab;route.sub=sub;route.arg=arg;viewApp();scrollTo(0,0)}
+// V2.1.7 : à l'impression, le nom du document est celui de la société (pas le nom de l'application)
+const docOwner=()=>(db&&db.entreprise&&db.entreprise.nom)||'KVES Services & Tech';
+function printDoc(label){const old=document.title;document.title=docOwner()+(label?' · '+label:'');const back=()=>{document.title=old;window.removeEventListener('afterprint',back)};window.addEventListener('afterprint',back);setTimeout(back,60000);window.print()}
 function confirmBox(m,msg,okLabel,onOk){const old=$('#cfb');if(old)old.remove();const d=document.createElement('div');d.id='cfb';d.className='card';d.innerHTML=`<div class="note">${esc(msg)}</div><button class="danger" id="cfok">${esc(okLabel)}</button><button class="sec" id="cfno">${t('cancel')}</button>`;m.appendChild(d);d.scrollIntoView({block:'center'});$('#cfno').onclick=()=>d.remove();$('#cfok').onclick=async()=>{d.remove();await onOk()}}
 const backBtn=(label,fn)=>`<button class="link u8" id="bk">${esc(label)}</button>`;
 const wireBack=fn=>{$('#bk').onclick=fn};

@@ -1,6 +1,7 @@
 Auto Manag KVES · signé KVES · historique des versions
 (Procédure : une modification par version. Mettre à jour le numéro dans donnees.js, sw.js, version.json et index.html, ajouter une ligne ici, puis déposer les fichiers dans le dépôt.)
 
+V2.1.7  Impression et PDF au nom de la société
 V2.1.6  Prestations enregistrées et client de passage
 V2.1.5  Mode de règlement choisi par facture (virement, chèque, espèces)
 V2.1.4  Identifiant fiscal (IF) et taxe professionnelle (TP) facultatifs sur les factures

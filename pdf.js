@@ -27,7 +27,7 @@ function pdfDoc(){const pages=[];let cur=null,lossy=false,logo=null,foot='',wm=n
     if(foot){D.line(50,58,545.28,58,0.4,0.75);let fy=47;for(const l of D.wrap(foot,false,7.5,495).slice(0,2)){D.text(297.64,fy,l,7.5,false,'c',0.35);fy-=10}}
     if(n>1)D.text(297.64,24,'Page '+(i+1)+'/'+n,8,false,'c',0.35)});
    const objs=[];objs[1]='<< /Type /Catalog /Pages 2 0 R >>';objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
-   objs[5]='<< /Title ('+pdfEnc(title).o.replace(/[\\()]/g,'\\$&')+') /Creator (Auto Manag KVES) >>';
+   objs[5]='<< /Title ('+pdfEnc(title).o.replace(/[\\()]/g,'\\$&')+') /Creator ('+pdfEnc(docOwner()).o.replace(/[\\()]/g,'\\$&')+') >>';
    objs[6]=logo?`<< /Type /XObject /Subtype /Image /Width ${logo.w} /Height ${logo.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${logo.b.length} >>\nstream\n${logo.b}\nendstream`:'<< >>';
    const kids=[];
    pages.forEach((p,i)=>{const c=7+2*i,g=8+2*i,st=p.join('\n');objs[c]=`<< /Length ${st.length} >>\nstream\n${st}\nendstream`;objs[g]=`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>${logo?' /XObject << /Im1 6 0 R >>':''} >> /Contents ${c} 0 R >>`;kids.push(g+' 0 R')});
