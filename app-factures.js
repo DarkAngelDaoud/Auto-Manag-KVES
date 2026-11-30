@@ -9,21 +9,23 @@ ${L.length?`<div class="card"><div class="row"><span>${t('fac.due')}</span><b>${
  $('#fa').onclick=()=>{route.fd=null;nav('inv','form')};
  m.querySelectorAll('[data-f]').forEach(li=>{const go=()=>nav('inv','fiche',li.dataset.f);li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}
 function invForm(m){const act=db.activites.filter(x=>!x.archive),cls=db.clients.filter(c=>!c.archive),miss=[];
- if(!db.entreprise.nom)miss.push(['fac.m.ent',()=>nav('more','ent')]);if(!act.length)miss.push(['fac.m.act',()=>nav('more','actform')]);if(!cls.length)miss.push(['fac.m.cl',()=>nav('clients','form')]);
+ if(!db.entreprise.nom)miss.push(['fac.m.ent',()=>nav('more','ent')]);if(!act.length)miss.push(['fac.m.act',()=>nav('more','actform')]);
  if(miss.length){m.innerHTML=`${backBtn(t('back'))}<h1>${t('fac.new')}</h1><div class="card"><p>${t('fac.miss')}</p>${miss.map((x,i)=>`<button data-m="${i}">${t(x[0])}</button>`).join('')}</div>`;wireBack(()=>{route.fd=null;nav('inv')});m.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>miss[b.dataset.m][1]());return}
- const today=localIso(),F=route.fd||(route.fd={date:today,cl:cls[0].id,act:act[0].id,ech:'0',mode:'',l:[{d:'',q:'1',p:''}]});
- const tot=()=>F.l.reduce((s,x)=>{const q=parseQm(x.q),p=parseCts(x.p);return s+(q&&p?lineCts(q,p):0)},0),opt=(v,l,s)=>`<option value="${esc(v)}" ${s?'selected':''}>${esc(l)}</option>`;
+ const today=localIso(),F=route.fd||(route.fd={date:today,cl:cls.length?cls[0].id:'_p',pn:'',act:act[0].id,ech:'0',mode:'',l:[{d:'',q:'1',p:''}]});
+ const tot=()=>F.l.reduce((s,x)=>{const q=parseQm(x.q),p=parseCts(x.p);return s+(q&&p?lineCts(q,p):0)},0),opt=(v,l,s)=>`<option value="${esc(v)}" ${s?'selected':''}>${esc(l)}</option>`,PR=(db.prestations||[]).filter(p=>!p.act||p.act===F.act);
  m.innerHTML=`${backBtn(t('back'))}<h1>${t('fac.new')}</h1>${db.entreprise.ice?'':`<div class="note">${t('fac.warn.ice')}</div>`}<div class="card">
 <label>${t('fac.date')}<input id="f_date" data-k="date" type="date" value="${esc(F.date)}" max="${today}"></label>
-<label>${t('fac.client')}<select data-k="cl">${cls.map(c=>opt(c.id,c.nom,c.id===F.cl)).join('')}</select></label>
+<label>${t('fac.client')}<select data-k="cl">${cls.map(c=>opt(c.id,c.nom,c.id===F.cl)).join('')}${opt('_p',t('fac.passage'),F.cl==='_p')}</select></label>${F.cl==='_p'?`<label>${t('fac.passage.n')}<input data-k="pn" type="text" maxlength="120" value="${esc(F.pn)}"></label>`:''}
 <label>${t('enc.act')}<select data-k="act">${act.map(x=>opt(x.id,x.nom+' · '+t('cat.'+x.cat),x.id===F.act)).join('')}</select></label>
 <label>${t('fac.ech')}<select data-k="ech">${[0,15,30,45,60].map(n=>opt(String(n),t(n?'fac.ech.n':'fac.ech.0',n),String(n)===String(F.ech))).join('')}</select></label>
 <label>${t('fac.mode')}<select data-k="mode">${['','vir','chq','esp'].map(k=>opt(k,t('fac.mode.'+(k||'0')),k===F.mode)).join('')}</select></label></div>
-${F.l.map((x,i)=>`<div class="card"><b>${t('fac.line',i+1)}</b><label>${t('fac.desc')}<input data-i="${i}" data-l="d" type="text" maxlength="200" value="${esc(x.d)}"></label><label>${t('fac.qty')}<input data-i="${i}" data-l="q" type="text" inputmode="decimal" value="${esc(x.q)}"></label><label>${t('fac.pu')}<input data-i="${i}" data-l="p" type="text" inputmode="decimal" placeholder="1500,00" value="${esc(x.p)}"></label>${F.l.length>1?`<button class="sec" data-rm="${i}">${t('fac.rm')}</button>`:''}</div>`).join('')}
+${F.l.map((x,i)=>`<div class="card"><b>${t('fac.line',i+1)}</b>${PR.length?`<label>${t('fac.pr.pick')}<select data-pr="${i}"><option value="">—</option>${PR.map(p=>opt(p.id,p.nom+' · '+dhx(p.prix),false)).join('')}</select></label>`:''}<label>${t('fac.desc')}<input data-i="${i}" data-l="d" type="text" maxlength="200" value="${esc(x.d)}"></label><label>${t('fac.qty')}<input data-i="${i}" data-l="q" type="text" inputmode="decimal" value="${esc(x.q)}"></label><label>${t('fac.pu')}<input data-i="${i}" data-l="p" type="text" inputmode="decimal" placeholder="1500,00" value="${esc(x.p)}"></label>${F.l.length>1?`<button class="sec" data-rm="${i}">${t('fac.rm')}</button>`:''}</div>`).join('')}
 <button class="sec" id="fl">${t('fac.addline')}</button>
 <div class="card"><div class="row"><b>${t('fac.total')}</b><b id="ftot">${dhx(tot())}</b></div><span class="mute">${t('fac.lock')}</span><div id="err" class="note bad" role="alert" hidden></div><button id="sv">${t('fac.preview')}</button></div>`;
  wireBack(()=>{route.fd=null;nav('inv')});
- m.querySelectorAll('[data-k]').forEach(el=>el.onchange=()=>{F[el.dataset.k]=el.value});
+ m.querySelectorAll('[data-k]').forEach(el=>el.onchange=()=>{F[el.dataset.k]=el.value;if(el.dataset.k==='cl'||el.dataset.k==='act')invForm(m)});
+ const pn=m.querySelector('input[data-k=pn]');if(pn)pn.oninput=()=>{F.pn=pn.value};
+ m.querySelectorAll('[data-pr]').forEach(el=>el.onchange=()=>{const p=(db.prestations||[]).find(x=>x.id===el.value);if(!p)return;const x=F.l[+el.dataset.pr];x.d=p.nom;x.p=(p.prix/100).toFixed(2).replace('.',',');invForm(m)});
  m.querySelectorAll('[data-l]').forEach(el=>el.oninput=()=>{F.l[+el.dataset.i][el.dataset.l]=el.value;$('#ftot').textContent=dhx(tot())});
  m.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{F.l.splice(+b.dataset.rm,1);invForm(m)});
  $('#fl').onclick=()=>{if(F.l.length<30){F.l.push({d:'',q:'1',p:''});invForm(m)}};
@@ -31,7 +33,7 @@ ${F.l.map((x,i)=>`<div class="card"><b>${t('fac.line',i+1)}</b><label>${t('fac.d
 function facDraft(F){const d=F.date,today=localIso(),e=db.entreprise;if(!e.nom)return{e:t('fac.m.ent')};if(!e.ice)return{e:t('fac.e.ice')};
  if(!/^\d{4}-\d\d-\d\d$/.test(d)||d>today||isNaN(pd(d)))return{e:t('fac.e.date')};
  const y=+d.slice(0,4),last=db.documents.filter(x=>x.type==='facture'&&x.annee===y).reduce((s,x)=>x.date>s?x.date:s,'');if(d<last)return{e:t('fac.e.chrono',fmt(pd(last)))};
- const cl=db.clients.find(c=>c.id===F.cl),ac=db.activites.find(x=>x.id===F.act);if(!cl||!ac)return{e:t('fac.e.sel')};
+ const pas=F.cl==='_p',cl=pas?{id:null,nom:(F.pn||'').trim()||t('fac.passage.d'),ice:'',adr:'',tel:'',mail:''}:db.clients.find(c=>c.id===F.cl),ac=db.activites.find(x=>x.id===F.act);if(!cl||!ac)return{e:t('fac.e.sel')};
  const lignes=[];for(const x of F.l){const q=parseQm(x.q),p=parseCts(x.p),dd=x.d.trim();if(!dd)return{e:t('fac.e.desc')};if(!q)return{e:t('fac.e.qty')};if(!p)return{e:t('enc.e.montant')};lignes.push({d:dd,qm:q,p})}
  const total=lignes.reduce((s,x)=>s+lineCts(x.qm,x.p),0);if(total<=0||total>99999999999)return{e:t('enc.e.montant')};
  return{f:{type:'facture',annee:y,date:d,clientId:cl.id,activiteId:ac.id,lignes,total,statut:'emise',annule:null,echeance:+F.ech?addDays(d,+F.ech):null,mode:['vir','chq','esp'].includes(F.mode)?F.mode:'',cl:{nom:cl.nom,ice:cl.ice||'',adr:cl.adr||'',tel:cl.tel||'',mail:cl.mail||''},ent:{...e}}}}

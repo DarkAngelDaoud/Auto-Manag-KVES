@@ -21,6 +21,13 @@ act(m){const a=db.activites,on=a.filter(x=>!x.archive),off=a.filter(x=>x.archive
   if(x.archive){x.archive=null;task(t('tk.add',x.nom));log(t('log.ac.rest',x.nom));return persist().then(viewApp)}
   const u=unpaid('activiteId',x.id);if(u.length)return err(t('ac.block',u.length));
   confirmBox(m,t('ac.arch.c'),t('ac.arch.yes'),async()=>{x.archive=nowIso();task(t('tk.del',x.nom));log(t('log.ac.arch',x.nom));await persist();viewApp()})})},
+prest(m){const L=db.prestations||(db.prestations=[]),act=db.activites.filter(x=>!x.archive),an=id=>{const a=db.activites.find(x=>x.id===id);return a?a.nom:t('pr.all')};
+ m.innerHTML=`${backBtn(t('back'))}<h1>${t('more.prest')}</h1><div class="note">${t('pr.info')}</div><div class="card"><label>${t('pr.nom')}<input id="p_nom" type="text" maxlength="200"></label><label>${t('pr.prix')}<input id="p_prix" type="text" inputmode="decimal" placeholder="1500,00"></label><label>${t('pr.act')}<select id="p_act"><option value="">${t('pr.all')}</option>${act.map(a=>`<option value="${esc(a.id)}">${esc(a.nom)}</option>`).join('')}</select></label><div id="err" class="note bad" role="alert" hidden></div><button id="sv">${t('save')}</button></div>
+<ul class="list">${L.length?L.map(p=>`<li class="card"><div class="l1"><span>${esc(p.nom)}</span><b class="amt">${dhx(p.prix)}</b></div><div class="mute">${esc(an(p.act))}</div><button class="sec" data-d="${p.id}">${t('pr.del')}</button></li>`).join(''):`<li class="card"><b>${t('pr.empty')}</b></li>`}</ul>`;
+ wireBack(toPlus);
+ $('#sv').onclick=async()=>{const nom=$('#p_nom').value.trim(),prix=parseCts($('#p_prix').value);if(!nom)return err(t('pr.e.nom'));if(!prix||prix>99999999999)return err(t('enc.e.montant'));if(L.length>=200)return err(t('pr.e.max'));
+  L.push({id:uid(),nom,prix,act:$('#p_act').value||''});log(t('log.pr.add',nom));await persist();subs.prest(m)};
+ m.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const p=L.find(x=>x.id===b.dataset.d);confirmBox(m,t('pr.del.c',p.nom),t('pr.del'),async()=>{db.prestations=L.filter(x=>x.id!==p.id);log(t('log.pr.del',p.nom));await persist();subs.prest(m)})})},
 actform(m){m.innerHTML=`${backBtn(t('ac.back'))}<h1>${t('ac.new')}</h1><div class="card"><label>${t('ac.nom')}<input id="a_nom" type="text" maxlength="80"></label><b class="u13">${t('ac.cat')}</b><div class="seg" id="a_cat">${['services','commerce'].map((k,i)=>`<button type="button" data-c="${k}" aria-pressed="${i===0}">${t('cat.'+k)}</button>`).join('')}</div>
 <div id="cum" class="note" hidden>${t('ac.cum',dhp(db.params.plafond),dhp(db.params.plafondCommerce))}</div><div id="err" class="note bad" role="alert" hidden></div><button id="sv">${t('save')}</button></div>`;
  let cat='services';wireBack(()=>nav('more','act'));
