@@ -1,5 +1,5 @@
 // Tests V2.1.0 + V2.1.1 (carte Légal) + V2.1.2 (carte Partager, QR code) : page Plus en cartes (comme Coach-Mass-KVES) et carte À propos (bannière, logo, signature, empreinte, version)
-const {chromium}=require('playwright');const fs=require('fs'),os=require('os'),path=require('path'),http=require('http'),cp=require('child_process'),crypto=require('crypto');
+const {chromium}=require('playwright');const fs=require('fs'),os=require('os'),path=require('path'),http=require('http'),cp=require('child_process'),crypto=require('crypto');const until=require('./attendre.js');
 const SRC=path.resolve(__dirname,'..');const BASE=process.env.BASE_LOCAL;let ok=0,ko=0;const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};const PW='Phrase-test-2026!';
 const C=require(path.join(SRC,'outils','commun.js'));
 const copy=()=>{const d=fs.mkdtempSync(path.join(os.tmpdir(),'kves-plus-'));fs.cpSync(SRC,d,{recursive:true,filter:s=>!/[\\/](tests|node_modules|\.git)([\\/]|$)/.test(s.slice(SRC.length))});return d};
@@ -21,19 +21,19 @@ const KEYS=['enc','dep','decl','exp','ent','act','sim','loi','regles','trad','af
   await P.evaluate(()=>nav('more'));await P.waitForSelector('#abs');
   T('À propos : bannière et logo KVES chargés',await P.evaluate(async()=>{const i=[...document.querySelectorAll('.pcard img')];await Promise.all(i.map(x=>x.decode().catch(()=>{})));return i.length===2&&i.every(x=>x.naturalWidth>0)}));
   T('À propos : version affichée',await P.evaluate(()=>document.body.textContent.includes('version '+APP_VERSION+' · © KVES')));
-  await P.waitForFunction(()=>/non configurée/.test(document.querySelector('#abs').textContent),null,{timeout:8000}).catch(()=>{});
+  await until(P,()=>/non configurée/.test(document.querySelector('#abs').textContent),null,{timeout:8000}).catch(()=>{});
   T('À propos sans clé : « Signature non configurée » en orange, sans empreinte',await P.evaluate(()=>/non configurée/.test(document.querySelector('#abs').textContent)&&document.querySelector('#abs').classList.contains('warn')&&document.querySelector('#abf').textContent===''));
   T('Verrouiller maintenant fonctionne depuis la carte Réglages',await P.evaluate(()=>!!document.querySelector('#lk'))&&(await P.click('#lk'),await P.waitForSelector('#upw',{timeout:5000}).then(()=>true).catch(()=>false)));
   await P.context().close()}
  // 2. signature affichée dans À propos
  {const D=copy();const raw=signNode(D);const srv=await serve(D);const P=await mk(srv.url);await P.click('nav [data-tab=more]');await P.waitForSelector('#abs');
-  await P.waitForFunction(()=>/vérifiée/.test(document.querySelector('#abs').textContent),null,{timeout:10000}).catch(()=>{});
+  await until(P,()=>/vérifiée/.test(document.querySelector('#abs').textContent),null,{timeout:10000}).catch(()=>{});
   T('À propos signé : « Signature KVES vérifiée » en vert',await P.evaluate(()=>/Signature KVES vérifiée : les fichiers sont authentiques/.test(document.querySelector('#abs').textContent)&&document.querySelector('#abs').classList.contains('ok')));
   T("À propos signé : l'empreinte affichée est celle de la clé",(await P.textContent('#abf')).includes(C.fingerprint(raw)));
   T('la bannière est dans la liste signée et dans le cache hors ligne',/ {2}banniere\.jpg$/m.test(fs.readFileSync(path.join(D,'SIGNATURE-KVES.txt'),'utf8'))&&await P.evaluate(async()=>{await navigator.serviceWorker.ready;return !!(await caches.match('./banniere.jpg'))}));
   srv.close();await P.context().close()}
  {const D=copy();signNode(D);fs.appendFileSync(path.join(D,'app-factures.js'),'\n//x\n');const srv=await serve(D);const P=await mk(srv.url);await P.click('nav [data-tab=more]');await P.waitForSelector('#abs');
-  await P.waitForFunction(()=>/anomalie/.test(document.querySelector('#abs').textContent),null,{timeout:10000}).catch(()=>{});
+  await until(P,()=>/anomalie/.test(document.querySelector('#abs').textContent),null,{timeout:10000}).catch(()=>{});
   T('À propos avec fichier modifié : anomalie en rouge',await P.evaluate(()=>/anomalie/.test(document.querySelector('#abs').textContent)&&document.querySelector('#abs').classList.contains('bad')));srv.close();await P.context().close()}
  // 3. langues et petits écrans
  {const P=await mk(BASE,{width:390,height:844},'en');await P.click('nav [data-tab=more]');await P.waitForSelector('.ptitle');
@@ -73,12 +73,12 @@ const KEYS=['enc','dep','decl','exp','ent','act','sim','loi','regles','trad','af
   T('QR : 33 modules (version 4), 3 repères aux coins, motif de synchronisation',await P.evaluate(()=>{const m=QR.make(APP_URL),n=m.length;const fp=(x,y)=>m[y][x]&&m[y][x+6]&&m[y+6][x]&&m[y+6][x+6]&&!m[y+1][x+1]&&m[y+3][x+3]&&!m[y+1][x+3];let t=true;for(let i=8;i<n-8;i++)if(m[6][i]!==(i%2==0)||m[i][6]!==(i%2==0))t=false;return n===33&&fp(0,0)&&fp(n-7,0)&&fp(0,n-7)&&t&&m[n-8][8]===true}));
   T('QR : des textes de longueurs différentes sont encodés (1 à 100 octets), trop long refusé',await P.evaluate(()=>{try{for(const l of [1,20,50,80,100])QR.make('a'.repeat(l));}catch{return false}try{QR.make('a'.repeat(200));return false}catch{return true}}));
   T('Partager : pas de bouton Partager sans navigator.share (ordinateur), bouton copier présent',await P.evaluate(()=>!navigator.share?document.querySelector('#shs').hidden===true:true)&&!!await P.$('#shc'));
-  await P.click('#shc');await P.waitForFunction(()=>/copié/.test(document.querySelector('#shm').textContent),null,{timeout:3000}).catch(()=>{});
+  await P.click('#shc');await until(P,()=>/copié/.test(document.querySelector('#shm').textContent),null,{timeout:3000}).catch(()=>{});
   T('Copier le lien : message « Lien copié » et presse-papiers correct',await P.evaluate(async u=>/Lien copié/.test(document.querySelector('#shm').textContent)&&await navigator.clipboard.readText()===u,URL_));
   T('Partager : pas de débordement horizontal et retour à Plus',await P.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1)&&(await P.click('#bk'),await P.waitForSelector('.ptitle',{timeout:3000}).then(()=>true).catch(()=>false)));
   await ctx.close()}
  {const ctx=await b.newContext({viewport:{width:390,height:844}});await ctx.addInitScript(()=>{window.__sh=null;Object.defineProperty(navigator,'share',{value:o=>{window.__sh=o;return Promise.resolve()},configurable:true})});const P=await ctx.newPage();P.on('pageerror',e=>errs.push(e.message));await setup(P,BASE);
-  await P.click('nav [data-tab=more]');await P.waitForSelector('[data-s=shr]');await P.click('[data-s=shr]');await P.waitForSelector('#shs:not([hidden])');await P.click('#shs');await P.waitForFunction(()=>window.__sh,null,{timeout:3000}).catch(()=>{});
+  await P.click('nav [data-tab=more]');await P.waitForSelector('[data-s=shr]');await P.click('[data-s=shr]');await P.waitForSelector('#shs:not([hidden])');await P.click('#shs');await until(P,()=>window.__sh,null,{timeout:3000}).catch(()=>{});
   T('Partager (téléphone) : navigator.share reçoit le titre, le texte et le lien',await P.evaluate(()=>!!window.__sh&&window.__sh.url===APP_URL&&window.__sh.title==='Auto Manag KVES'&&window.__sh.text.length>10));await ctx.close()}
  for(const [l,c] of [['en','Share the app'],['ar','مشاركة التطبيق']]){const P=await mk(BASE,{width:320,height:640},l);await P.click('nav [data-tab=more]');await P.waitForSelector('[data-s=shr]');await P.click('[data-s=shr]');await P.waitForSelector('#qr svg');
   T('Partager '+l+' : titre traduit, sans clé brute, sans débordement (320 px), lien en gauche-droite',await P.evaluate(c=>document.querySelector('main h1').textContent.trim()===c&&!/shr\\./.test(document.body.textContent)&&document.documentElement.scrollWidth<=document.documentElement.clientWidth+1&&document.querySelector('#shu').dir==='ltr',c));await P.context().close()}
