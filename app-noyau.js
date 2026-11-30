@@ -208,6 +208,7 @@ const dcOf=annual=>{for(const[u,v]of DC_GRID)if(annual<=u)return v;return 3600};
 const simRate=cat=>(cat==='commerce'?db.params.tauxCommerce:db.params.taux)/100;
 const simCalc=(ca,cat)=>{const imp=Math.round(ca*simRate(cat)*100)/100,dc=dcOf(imp*4);return{imp,dc,tot:imp+dc,net:ca-imp-dc}};
 const simMin=(net,cat)=>{if(!(net>0))return 0;const lim=Math.ceil(net*3+20000);for(let ca=Math.ceil(net);ca<=lim;ca++)if(simCalc(ca,cat).net>=net)return ca;return 0};
+const simMinM=(net,cat)=>{if(!(net>0))return 0;const lim=Math.ceil(net*3+20000);for(let ca=Math.ceil(net);ca<=lim;ca++)if(ca-Math.round(ca*simRate(cat)*100)/100>=net)return ca;return 0};
 const simSteps=cat=>{const r=simRate(cat),out=[];let lo=0;DC_GRID.forEach(([u,v],i)=>{const from=i===0?0:Math.ceil(lo/4/r);out.push({from,dc:v});lo=u<1e9?(i===0?500:u):lo});return out};
 
 // V1.7.2 : santé du coffre (taille, copie de secours, contrôle d'intégrité des données)
