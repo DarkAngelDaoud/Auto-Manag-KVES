@@ -38,21 +38,23 @@ document.addEventListener('visibilitychange',()=>{if(!db)return;
 /* ---- Calculs (échéances, plafonds, clients) ---- */
 let MOIS=t('m');
 const fmt=d=>d.getDate()+' '+MOIS[d.getMonth()]+' '+d.getFullYear();
-let nf=new Intl.NumberFormat(t('locale'));
-const dh=c=>nf.format(Math.round(c/100))+' DH';   // centimes -> DH
-const dhp=d=>nf.format(Math.round(d))+' DH';       // DH (règles)
+// Nombres : en arabe, séparateur de milliers à espace fine (122 300) et montant isolé de gauche à droite, pour que « 122 300 DH » ne s'affiche pas « DH 122.300 » dans une phrase de droite à gauche.
+const NFLOC=()=>LANG==='ar'?'fr-FR':t('locale'),ltr=x=>LANG==='ar'?'\u2066'+x+'\u2069':x,SP=()=>LANG==='ar'?'\u00a0':' ';
+let nf=new Intl.NumberFormat(NFLOC());
+const dh=c=>ltr(nf.format(Math.round(c/100))+SP()+'DH');   // centimes -> DH
+const dhp=d=>ltr(nf.format(Math.round(d))+SP()+'DH');       // DH (règles)
 const yr=()=>new Date().getFullYear();
 const pd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s);return m?new Date(+m[1],+m[2]-1,+m[3]):new Date(s)};   // date locale (évite les décalages de fuseau)
 const yearOf=e=>pd(e.date).getFullYear(),qOf=d=>Math.floor(pd(d).getMonth()/3)+1;
 const localIso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-let nf2=new Intl.NumberFormat(t('locale'),{minimumFractionDigits:2,maximumFractionDigits:2});
+let nf2=new Intl.NumberFormat(NFLOC(),{minimumFractionDigits:2,maximumFractionDigits:2});
 const nfFr2=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}),dhxFr=c=>nfFr2.format(c/100)+' DH',fmtFr=d=>d.getDate()+' '+LANGS.fr.m[d.getMonth()]+' '+d.getFullYear();   // documents : toujours en français
-function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';MOIS=t('m');nf=new Intl.NumberFormat(t('locale'));nf2=new Intl.NumberFormat(t('locale'),{minimumFractionDigits:2,maximumFractionDigits:2})}
+function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';MOIS=t('m');nf=new Intl.NumberFormat(NFLOC());nf2=new Intl.NumberFormat(NFLOC(),{minimumFractionDigits:2,maximumFractionDigits:2})}
 function setLang(l){if(!LANGS[l])return;LANG=l;try{localStorage.setItem('amk.lang',l)}catch{}applyLang()}
 const langBar=()=>`<div class="seg langbar" dir="ltr">${[['fr','Français'],['en','English'],['ar','العربية']].map(([k,n])=>`<button data-lang="${k}" aria-pressed="${LANG===k}" lang="${k}">${n}</button>`).join('')}</div>`;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lang]');if(!b)return;setLang(b.dataset.lang);if(typeof db!=='undefined'&&db)viewApp();else location.reload()});
 applyLang();
-const dhx=c=>LANG==='ar'?'\u2066'+nf2.format(c/100)+' DH\u2069':nf2.format(c/100)+' DH';   // centimes -> DH avec décimales
+const dhx=c=>ltr(nf2.format(c/100)+SP()+'DH');   // centimes -> DH avec décimales
 const normNum=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٫/g,'.').replace(/٬/g,'');
 function parseCts(s){s=normNum(s).replace(/[\s\u00a0\u202f]/g,'').replace(',','.');if(!/^\d{1,8}(\.\d{1,2})?$/.test(s))return null;const[a,b='']=s.split('.');const c=parseInt(a,10)*100+parseInt((b+'00').slice(0,2),10);return c>0?c:null}
 const encPeriode=(y,q)=>db.encaissements.filter(e=>!e.annule&&yearOf(e)===y&&(!q||qOf(e.date)===q));

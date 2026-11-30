@@ -1,6 +1,7 @@
 Auto Manag KVES · signé KVES · historique des versions
 (Procédure : une modification par version. Mettre à jour le numéro dans donnees.js, sw.js, version.json et index.html, ajouter une ligne ici, puis déposer les fichiers dans le dépôt.)
 
+V2.1.3  Arabe : affichage des montants (122 300 DH)
 V2.1.2  Carte Partager : lien, bouton Partager, QR code hors ligne
 V2.1.1  Carte Légal : avertissement, politique de confidentialité, conditions d'utilisation (fr, en, ar)
 V2.1.0  Page Plus en cartes (comme Coach-Mass-KVES) et carte À propos (bannière, logo, signature vérifiée, empreinte, version)
