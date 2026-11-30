@@ -56,7 +56,7 @@ function pdfFacture(f){const t=tf,dhx=dhxFr,fmt=fmtFr,e=f.ent,c=f.cl,D=pdfDoc(),
  D.line(M,y,R,y,0.6,AC);if(y<190){head(true)}y-=16;
  const bw=210;D.rect(R-bw,y-30,bw,30,AC);D.text(R-bw+12,y-19,t('fac.net'),10.5,true,'l',1);D.text(R-10,y-20,dhx(f.total),14,true,'r',1);y-=52;
  const P=(s,sz,col)=>{for(const l of D.wrap(s,false,sz||9.5,R-M)){if(y<80){head(true)}D.text(M,y,l,sz||9.5,false,'l',col==null?0.15:col);y-=13}y-=4};
- P(t('fac.words',lettres(f.total)));if(e.tva)P(e.tva);if(e.cond)P(e.cond);if(e.iban)P(t('fac.iban')+' : '+e.iban);
+ P(t('fac.words',lettres(f.total)));if(e.tva)P(e.tva);if(e.cond)P(e.cond);if(f.mode)P(t('fac.mode')+' : '+t('fac.mode.'+f.mode));if(e.iban&&(!f.mode||f.mode==='vir'))P(t('fac.iban')+' : '+e.iban);
  if(y<150)head(true);y-=6;D.frame(R-200,y-72,200,72,0.6,0.7);D.text(R-190,y-13,t('fac.sig'),8.5,false,'l',0.45);
  return D.build(t('fac.no',f.numero)+' - '+c.nom)}
 const pdfName=f=>'Facture_'+String(f.numero).replace(/[^A-Za-z0-9_-]/g,'')+'_'+(String(f.cl.nom).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'client')+'.pdf';

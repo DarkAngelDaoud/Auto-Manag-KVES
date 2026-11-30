@@ -11,13 +11,14 @@ ${L.length?`<div class="card"><div class="row"><span>${t('fac.due')}</span><b>${
 function invForm(m){const act=db.activites.filter(x=>!x.archive),cls=db.clients.filter(c=>!c.archive),miss=[];
  if(!db.entreprise.nom)miss.push(['fac.m.ent',()=>nav('more','ent')]);if(!act.length)miss.push(['fac.m.act',()=>nav('more','actform')]);if(!cls.length)miss.push(['fac.m.cl',()=>nav('clients','form')]);
  if(miss.length){m.innerHTML=`${backBtn(t('back'))}<h1>${t('fac.new')}</h1><div class="card"><p>${t('fac.miss')}</p>${miss.map((x,i)=>`<button data-m="${i}">${t(x[0])}</button>`).join('')}</div>`;wireBack(()=>{route.fd=null;nav('inv')});m.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>miss[b.dataset.m][1]());return}
- const today=localIso(),F=route.fd||(route.fd={date:today,cl:cls[0].id,act:act[0].id,ech:'0',l:[{d:'',q:'1',p:''}]});
+ const today=localIso(),F=route.fd||(route.fd={date:today,cl:cls[0].id,act:act[0].id,ech:'0',mode:'',l:[{d:'',q:'1',p:''}]});
  const tot=()=>F.l.reduce((s,x)=>{const q=parseQm(x.q),p=parseCts(x.p);return s+(q&&p?lineCts(q,p):0)},0),opt=(v,l,s)=>`<option value="${esc(v)}" ${s?'selected':''}>${esc(l)}</option>`;
  m.innerHTML=`${backBtn(t('back'))}<h1>${t('fac.new')}</h1>${db.entreprise.ice?'':`<div class="note">${t('fac.warn.ice')}</div>`}<div class="card">
 <label>${t('fac.date')}<input id="f_date" data-k="date" type="date" value="${esc(F.date)}" max="${today}"></label>
 <label>${t('fac.client')}<select data-k="cl">${cls.map(c=>opt(c.id,c.nom,c.id===F.cl)).join('')}</select></label>
 <label>${t('enc.act')}<select data-k="act">${act.map(x=>opt(x.id,x.nom+' · '+t('cat.'+x.cat),x.id===F.act)).join('')}</select></label>
-<label>${t('fac.ech')}<select data-k="ech">${[0,15,30,45,60].map(n=>opt(String(n),t(n?'fac.ech.n':'fac.ech.0',n),String(n)===String(F.ech))).join('')}</select></label></div>
+<label>${t('fac.ech')}<select data-k="ech">${[0,15,30,45,60].map(n=>opt(String(n),t(n?'fac.ech.n':'fac.ech.0',n),String(n)===String(F.ech))).join('')}</select></label>
+<label>${t('fac.mode')}<select data-k="mode">${['','vir','chq','esp'].map(k=>opt(k,t('fac.mode.'+(k||'0')),k===F.mode)).join('')}</select></label></div>
 ${F.l.map((x,i)=>`<div class="card"><b>${t('fac.line',i+1)}</b><label>${t('fac.desc')}<input data-i="${i}" data-l="d" type="text" maxlength="200" value="${esc(x.d)}"></label><label>${t('fac.qty')}<input data-i="${i}" data-l="q" type="text" inputmode="decimal" value="${esc(x.q)}"></label><label>${t('fac.pu')}<input data-i="${i}" data-l="p" type="text" inputmode="decimal" placeholder="1500,00" value="${esc(x.p)}"></label>${F.l.length>1?`<button class="sec" data-rm="${i}">${t('fac.rm')}</button>`:''}</div>`).join('')}
 <button class="sec" id="fl">${t('fac.addline')}</button>
 <div class="card"><div class="row"><b>${t('fac.total')}</b><b id="ftot">${dhx(tot())}</b></div><span class="mute">${t('fac.lock')}</span><div id="err" class="note bad" role="alert" hidden></div><button id="sv">${t('fac.preview')}</button></div>`;
@@ -33,7 +34,7 @@ function facDraft(F){const d=F.date,today=localIso(),e=db.entreprise;if(!e.nom)r
  const cl=db.clients.find(c=>c.id===F.cl),ac=db.activites.find(x=>x.id===F.act);if(!cl||!ac)return{e:t('fac.e.sel')};
  const lignes=[];for(const x of F.l){const q=parseQm(x.q),p=parseCts(x.p),dd=x.d.trim();if(!dd)return{e:t('fac.e.desc')};if(!q)return{e:t('fac.e.qty')};if(!p)return{e:t('enc.e.montant')};lignes.push({d:dd,qm:q,p})}
  const total=lignes.reduce((s,x)=>s+lineCts(x.qm,x.p),0);if(total<=0||total>99999999999)return{e:t('enc.e.montant')};
- return{f:{type:'facture',annee:y,date:d,clientId:cl.id,activiteId:ac.id,lignes,total,statut:'emise',annule:null,echeance:+F.ech?addDays(d,+F.ech):null,cl:{nom:cl.nom,ice:cl.ice||'',adr:cl.adr||'',tel:cl.tel||'',mail:cl.mail||''},ent:{...e}}}}
+ return{f:{type:'facture',annee:y,date:d,clientId:cl.id,activiteId:ac.id,lignes,total,statut:'emise',annule:null,echeance:+F.ech?addDays(d,+F.ech):null,mode:['vir','chq','esp'].includes(F.mode)?F.mode:'',cl:{nom:cl.nom,ice:cl.ice||'',adr:cl.adr||'',tel:cl.tel||'',mail:cl.mail||''},ent:{...e}}}}
 async function facEmit(dr){const same=db.documents.filter(x=>x.type==='facture'&&x.annee===dr.annee),last=same.reduce((s,x)=>x.date>s?x.date:s,'');if(dr.date<last)return t('fac.e.chrono',fmt(pd(last)));
  const seq=1+same.reduce((s,x)=>Math.max(s,x.seq),0),f={...dr,id:uid(),seq,numero:dr.annee+'-'+String(seq).padStart(3,'0'),cree:nowIso()};
  db.documents.push(f);log(t('log.fac.add',f.numero));await persist();route.fd=null;route.fdraft=null;nav('inv','fiche',f.id);return null}
@@ -42,7 +43,7 @@ function invBody(f,draft){const t=tf,dhx=dhxFr,fmt=fmtFr;const e=f.ent,c=f.cl,ln
 <div class="inv-c"><span class="mute">${t('fac.to')}</span><b>${esc(c.nom)}</b>${c.adr?`<div>${esc(c.adr)}</div>`:''}${ln('fac.ice',c.ice)}</div>
 <table class="inv-t"><thead><tr><th>${t('fac.desc')}</th><th>${t('fac.qty.s')}</th><th>${t('fac.pu.s')}</th><th>${t('fac.tl')}</th></tr></thead><tbody>${f.lignes.map(x=>`<tr><td>${esc(x.d)}</td><td class="num">${qShow(x.qm)}</td><td class="num">${dhx(x.p)}</td><td class="num">${dhx(lineCts(x.qm,x.p))}</td></tr>`).join('')}</tbody></table>
 <div class="inv-tot"><span>${t('fac.net')}</span><b>${dhx(f.total)}</b></div><p>${t('fac.words',esc(lettres(f.total)))}</p>
-${e.tva?`<p>${esc(e.tva)}</p>`:''}${e.cond?`<p>${esc(e.cond)}</p>`:''}${e.iban?`<p>${t('fac.iban')} : ${esc(e.iban)}</p>`:''}<div class="inv-sig">${t('fac.sig')}</div><div class="inv-foot">${esc(invFoot(e))}</div></article>`}
+${e.tva?`<p>${esc(e.tva)}</p>`:''}${e.cond?`<p>${esc(e.cond)}</p>`:''}${f.mode?`<p>${t('fac.mode')} : ${t('fac.mode.'+f.mode)}</p>`:''}${e.iban&&(!f.mode||f.mode==='vir')?`<p>${t('fac.iban')} : ${esc(e.iban)}</p>`:''}<div class="inv-sig">${t('fac.sig')}</div><div class="inv-foot">${esc(invFoot(e))}</div></article>`}
 function invApercu(m){const f=route.fdraft;if(!f)return nav('inv','form');
  m.innerHTML=`<div class="noprint">${backBtn(t('fac.modify'))}</div>${invBody(f,true)}<div id="err" class="note bad noprint" role="alert" hidden></div><button id="em" class="noprint">${t('fac.emit')}</button><span class="mute noprint">${t('fac.lock')}</span>`;
  wireBack(()=>nav('inv','form'));$('#em').onclick=async()=>{const x=await facEmit(f);if(x)err(x)}}

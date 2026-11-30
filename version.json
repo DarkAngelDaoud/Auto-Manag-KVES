@@ -1,1 +1,1 @@
-{"v":"2.1.4","notes":["Mon entreprise : deux champs facultatifs, Identifiant fiscal (IF) et Taxe professionnelle (TP), imprimés sur tes nouvelles factures.","Les factures déjà émises ne changent pas. Aucun changement sur tes données ni sur ton mot de passe."]}
+{"v":"2.1.5","notes":["Nouvelle facture : tu choisis le mode de règlement (virement, chèque ou espèces), imprimé sur la facture. Le RIB n'apparaît que pour un virement.","Les factures déjà émises ne changent pas. Aucun changement sur tes données ni sur ton mot de passe."]}
