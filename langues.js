@@ -74,6 +74,6 @@ const LANGS={fr:{
 'ql.T1':"Janvier à mars",'ql.T2':"Avril à juin",'ql.T3':"Juillet à septembre",'ql.T4':"Octobre à décembre",'lang.title':'Langue','lang.hint':"Les factures, récapitulatifs et exports CSV restent toujours en français, langue de référence des documents légaux.",'more.lang':'Langue','upd.news':'Nouveautés de la version {0}','upd.misc':'Améliorations diverses.','upd.install':'Installer la version {0} ?','upd.keep':"Tes données, ton mot de passe et ta clé de récupération ne sont jamais modifiés par une mise à jour. L'application va se recharger.",'upd.go':'Mettre à jour et recharger','upd.ign':'Ignorer et garder la version {0}','upd.wait':'Mise à jour…','upd.retry':'Réessayer',
 'm':['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],'locale':'fr-FR'
 }};
-let LANG='fr';try{const l0=localStorage.getItem('amk.lang');if(l0==='en'||l0==='ar')LANG=l0}catch{}
-const t=(k,...a)=>{let s=(LANGS[LANG]&&LANGS[LANG][k]);if(s===undefined)s=LANGS.fr[k];if(s===undefined)return k;if(typeof s!=='string')return s;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};
+let LANG='fr';try{const l0=localStorage.getItem('amk.lang');if(l0==='en'||l0==='ar'||l0==='ary')LANG=l0}catch{}
+const t=(k,...a)=>{let s=(LANGS[LANG]&&LANGS[LANG][k]);if(s===undefined&&LANG==='ary')s=LANGS.ar&&LANGS.ar[k];if(s===undefined)s=LANGS.fr[k];if(s===undefined)return k;if(typeof s!=='string')return s;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};
 const tf=(k,...a)=>{let s=LANGS.fr[k];if(s===undefined)return k;if(typeof s!=='string')return s;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};   // toujours en français : factures, récapitulatifs, exports
