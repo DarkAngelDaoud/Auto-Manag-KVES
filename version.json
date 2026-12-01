@@ -1,1 +1,1 @@
-{"v":"2.1.16","notes":["Fiche client : le montant facturé de l'année (services, hors annulées) s'affiche en plus de l'encaissé, avec une alerte si le seuil de 80 000 DH est déjà dépassé en facturation.","Aucun changement sur tes données ni sur ton mot de passe."]}
+{"v":"2.1.17","notes":["Règles légales : nouveau plafond global facultatif (services + commerce cumulés), désactivé par défaut. Si ton guichet confirme un plafond global, saisis-le : l'application t'alerte.","Aucun changement sur tes données ni sur ton mot de passe."]}

@@ -191,6 +191,7 @@ function legalAlerts(now=new Date()){const Y=now.getFullYear(),o=[],p=db.params;
  for(const cat of ['services','commerce']){const pl=plafOf(cat),ca=caCatY(cat,Y),pv=caCatY(cat,Y-1),nm=t('cat.'+cat);if(!pl)continue;
   if(ca>pl)o.push(pv>pl?{k:'lg.cap2',cls:'bad',a:[Y-1,Y,nm]}:{k:'lg.cap1',cls:'bad',a:[Y,nm,dh(ca),dh(pl)]});
   else if(pv>pl&&ca>0&&ca>=pl*p.alerte/100)o.push({k:'lg.capw',cls:'warn',a:[Y-1,nm,dh(ca),dh(pl)]})}
+ {const pg=(p.plafondGlobal||0)*100;if(pg>0){if(total>pg)o.push({k:'lg.capg',cls:'bad',a:[Y,dh(total),dh(pg)]});else if(total>=pg*p.alerte/100)o.push({k:'lg.capgw',cls:'warn',a:[Y,dh(total),dh(pg)]})}}
  return o}
 const legalNotes=()=>legalAlerts().map(x=>`<div class="note ${x.cls}" role="${x.cls==='bad'?'alert':'status'}">${t(x.k,...x.a)}</div>`).join('');
 
