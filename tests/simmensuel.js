@@ -24,7 +24,7 @@ const KEYS=['enc','dep','decl','exp','ent','act','sim','loi','regles','trad','af
   await P.context().close()}
  for(const l of ['en','ar']){const P=await mk(BASE,{width:390,height:844},l);await P.evaluate(()=>{db.params.periodicite='M';nav('more','sim')});await P.waitForSelector('#sca');await P.fill('#sca','100000');await P.fill('#sn','8000');await P.waitForTimeout(200);
   T('simulateur mensuel '+l+' : traduit, sans clé brute, sans débordement',await P.evaluate(()=>!/\bsm\.[a-z.]+/.test(document.body.textContent)&&document.documentElement.scrollWidth<=document.documentElement.clientWidth));await P.context().close()}
- {const P=await mk(BASE);await P.evaluate(()=>nav('more','ent'));await P.waitForSelector('#lgk');
+ {const P=await mk(BASE);await P.evaluate(()=>{db.entreprise.nom='KVES Services & Tech';nav('more','ent')});await P.waitForSelector('#lgk');
   T('Mon entreprise : bouton logo KVES présent, aucun logo au départ',await P.evaluate(()=>!db.entreprise.logoId&&!!document.querySelector('#lgk')));
   await P.click('#lgk');await until(P,()=>!!db.entreprise.logoId,null,{timeout:10000}).catch(()=>{});
   T('clic : logo KVES enregistré (chiffré) et affiché, retirable',await P.evaluate(()=>{const l=db.logos[db.entreprise.logoId];return !!l&&/^data:image\//.test(l.u)&&!!document.querySelector('#lgx')&&!!document.querySelector('.pcard img, img.u12')}));

@@ -12,7 +12,7 @@ const KEYS=['enc','dep','decl','exp','ent','act','sim','loi','regles','trad','af
  const mk=async(u,vp,lang)=>{const ctx=await b.newContext({viewport:vp||{width:390,height:844}});if(lang)await ctx.addInitScript(l=>{try{localStorage.setItem('amk.lang',l)}catch{}},lang);const P=await ctx.newPage();P.on('pageerror',e=>errs.push(e.message));await setup(P,u);return P};
  {const P=await mk(BASE);
   const r=await P.evaluate(()=>{const out={};db.entreprise.nom='';out.def=docOwner();db.entreprise.nom='Ma Société SARL';out.nom=docOwner();const orig=document.title;let seen=null;window.print=()=>{seen=document.title};printDoc('Facture 2026-001');out.during=seen;window.dispatchEvent(new Event('afterprint'));out.after=document.title===orig;out.orig=orig;return out});
-  T('sans nom de société : « KVES Services & Tech »',r.def==='KVES Services & Tech');
+  T('sans nom de société : « Auto Manag KVES » (aucune autre société)',r.def==='Auto Manag KVES');
   T('titre imprimé = nom de la société + document',r.during==='Ma Société SARL · Facture 2026-001'&&!/Auto Manag/.test(r.during));
   T('titre de la page restauré après impression',r.after);
   const pdf=await P.evaluate(()=>{const f={numero:'2026-001',date:'2026-11-29',ent:{...db.entreprise,nom:'Ma Société SARL',ice:'001234567000089'},cl:{nom:'Client'},lignes:[{d:'Audit',qm:1000,p:100000}],total:100000,statut:'emise',annule:null};const x=pdfFacture(f);const s=typeof x==='string'?x:new TextDecoder('latin1').decode(x.bytes||x.data||x);return s.slice(0,40)+'|'+(s.match(/\/Creator \([^)]*\)/)||[''])[0]});

@@ -348,7 +348,7 @@ LANGS.en={
 "cl.idle": "Inactive",
 "cl.archived": "Archived",
 "cl.noenc": "No receipts in {0}",
-"cl.note": "Alert from {0} per client. Above {1} a year, the excess is subject to {2} % withholding at source.",
+"cl.note": "Only service provision counts. Alert from {0} per client. Above {1} a year, the excess is subject to {2} % withholding at source.",
 "f.nom": "Client name",
 "f.ice": "ICE (15 digits, optional)",
 "f.tel": "Phone",
