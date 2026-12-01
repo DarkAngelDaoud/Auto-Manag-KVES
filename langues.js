@@ -75,5 +75,5 @@ const LANGS={fr:{
 'm':['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],'locale':'fr-FR'
 }};
 let LANG='fr';try{const l0=localStorage.getItem('amk.lang');if(l0==='en'||l0==='ar'||l0==='ary')LANG=l0}catch{}
-const t=(k,...a)=>{let s=(LANGS[LANG]&&LANGS[LANG][k]);if(s===undefined&&LANG==='ary')s=LANGS.ar&&LANGS.ar[k];if(s===undefined)s=LANGS.fr[k];if(s===undefined)return k;if(typeof s!=='string')return s;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};
+const t=(k,...a)=>{let s=(LANGS[LANG]&&LANGS[LANG][k]);if(s===undefined)s=LANGS.fr[k];if(s===undefined)return k;if(typeof s!=='string')return s;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};
 const tf=(k,...a)=>{let s=LANGS.fr[k];if(s===undefined)return k;if(typeof s!=='string')return s;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};   // toujours en français : factures, récapitulatifs, exports

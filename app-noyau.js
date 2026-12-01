@@ -39,7 +39,7 @@ document.addEventListener('visibilitychange',()=>{if(!db)return;
 let MOIS=t('m');
 const fmt=d=>d.getDate()+' '+MOIS[d.getMonth()]+' '+d.getFullYear();
 // Nombres : en arabe, séparateur de milliers à espace fine (122 300) et montant isolé de gauche à droite, pour que « 122 300 DH » ne s'affiche pas « DH 122.300 » dans une phrase de droite à gauche.
-const isAr=()=>LANG==='ar'||LANG==='ary';
+const isAr=()=>LANG==='ar';
 const NFLOC=()=>isAr()?'fr-FR':t('locale'),ltr=x=>isAr()?'\u2066'+x+'\u2069':x,SP=()=>isAr()?'\u00a0':' ';
 let nf=new Intl.NumberFormat(NFLOC());
 const dh=c=>ltr(nf.format(Math.round(c/100))+SP()+'DH');   // centimes -> DH
@@ -52,7 +52,7 @@ let nf2=new Intl.NumberFormat(NFLOC(),{minimumFractionDigits:2,maximumFractionDi
 const nfFr2=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}),dhxFr=c=>nfFr2.format(c/100)+' DH',fmtFr=d=>d.getDate()+' '+LANGS.fr.m[d.getMonth()]+' '+d.getFullYear();   // documents : toujours en français
 function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=isAr()?'rtl':'ltr';MOIS=t('m');nf=new Intl.NumberFormat(NFLOC());nf2=new Intl.NumberFormat(NFLOC(),{minimumFractionDigits:2,maximumFractionDigits:2})}
 function setLang(l){if(!LANGS[l])return;LANG=l;try{localStorage.setItem('amk.lang',l)}catch{}applyLang()}
-const langBar=()=>`<div class="seg langbar" dir="ltr">${[['fr','Français'],['en','English'],['ar','العربية'],['ary','الدارجة']].map(([k,n])=>`<button data-lang="${k}" aria-pressed="${LANG===k}" lang="${k}">${n}</button>`).join('')}</div>`;
+const langBar=()=>`<div class="seg langbar" dir="ltr">${[['fr','Français'],['en','English'],['ar','العربية'],['ary','Darija']].map(([k,n])=>`<button data-lang="${k}" aria-pressed="${LANG===k}" lang="${k}">${n}</button>`).join('')}</div>`;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lang]');if(!b)return;setLang(b.dataset.lang);if(typeof db!=='undefined'&&db)viewApp();else location.reload()});
 applyLang();
 const dhx=c=>ltr(nf2.format(c/100)+SP()+'DH');   // centimes -> DH avec décimales
