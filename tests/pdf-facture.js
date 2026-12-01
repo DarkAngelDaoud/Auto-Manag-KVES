@@ -1,7 +1,9 @@
 // Tests V1.6.1 : factures en PDF. Lancés par run.js
 const {chromium}=require('playwright');const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');const BASE=process.env.BASE_LOCAL;let ok=0,ko=0;const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};
 const PW='Phrase-test-2026!';const OUT=process.env.PDF_OUT||os.tmpdir();
-(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},timezoneId:'Africa/Casablanca',acceptDownloads:true});const P=await ctx.newPage();const errs=[];P.on('pageerror',e=>errs.push(e.message));
+(async()=>{
+ for(const b of ['qpdf','pdftotext'])if(cp.spawnSync(b,['--version']).error){console.log('FAIL outil absent : '+b+' (installer poppler-utils et qpdf)');process.exit(1)}
+const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},timezoneId:'Africa/Casablanca',acceptDownloads:true});const P=await ctx.newPage();const errs=[];P.on('pageerror',e=>errs.push(e.message));
 await P.goto(BASE+'index.html');await P.fill('#pw',PW);await P.fill('#pw2',PW);await P.click('#go');await P.waitForSelector('#rk');await P.check('#ok');await P.click('#next');await P.waitForSelector('nav');
 T('tables de largeurs complètes (95 caractères)',await P.evaluate(()=>HW_R.length===95&&HW_B.length===95));
 const mk=(id,num,nom,nl)=>({id,type:'facture',numero:num,date:'2026-11-20',echeance:'2026-12-20',clientId:'c1',activiteId:'a1',statut:'emise',total:123456,

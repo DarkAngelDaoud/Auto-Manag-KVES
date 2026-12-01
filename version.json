@@ -1,1 +1,1 @@
-{"v":"2.1.17","notes":["Règles légales : nouveau plafond global facultatif (services + commerce cumulés), désactivé par défaut. Si ton guichet confirme un plafond global, saisis-le : l'application t'alerte.","Aucun changement sur tes données ni sur ton mot de passe."]}
+{"v":"2.1.18","notes":["Vérification automatique GitHub : installation des outils PDF (qpdf, poppler) qui manquaient sur le serveur de test.","Aucun changement sur l'application, tes données ni ton mot de passe."]}
