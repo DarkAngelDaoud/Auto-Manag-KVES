@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Vérifier la signature
@@ -21,6 +21,8 @@ jobs:
         run: |
           npm ci
           npx playwright install --with-deps chromium
+      - name: Installer les outils PDF
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils qpdf
       - name: Lancer les tests
         working-directory: tests
         run: node run.js
