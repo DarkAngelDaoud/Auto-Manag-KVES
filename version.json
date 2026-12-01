@@ -1,1 +1,1 @@
-{"v":"2.1.19","notes":["Vérification GitHub : serveur de test fixé sur Ubuntu 24.04 (la version « latest » est passée à Ubuntu 26.04, non gérée par Playwright).","Aucun changement sur l'application, tes données ni ton mot de passe."]}
+{"v":"2.1.20","notes":["Tests de vérification : les scénarios « sans clé » ne dépendent plus de la vraie clé publique du dépôt (correction du rouge sur GitHub).","Aucun changement sur l'application, tes données ni ton mot de passe."]}

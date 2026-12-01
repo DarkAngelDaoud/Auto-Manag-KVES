@@ -11,7 +11,7 @@ const KEYS=['enc','dep','decl','exp','ent','act','prest','sim','loi','regles','t
 (async()=>{const b=await chromium.launch();const errs=[];
  const mk=async(u,vp,lang)=>{const ctx=await b.newContext({viewport:vp||{width:390,height:844}});if(lang)await ctx.addInitScript(l=>{try{localStorage.setItem('amk.lang',l)}catch{}},lang);const P=await ctx.newPage();P.on('pageerror',e=>errs.push(e.message));await setup(P,u);return P};
  // 1. structure
- {const P=await mk(BASE);await P.click('nav [data-tab=more]');await P.waitForSelector('.ptitle');
+ {const N0=copy();fs.writeFileSync(path.join(N0,'kves-automanag-cle-publique.txt'),'A-GENERER');const srv0=await serve(N0);const P=await mk(srv0.url);await P.click('nav [data-tab=more]');await P.waitForSelector('.ptitle');
   T('Plus : titre avec trait de couleur',await P.evaluate(()=>/^Plus$/.test(document.querySelector('.ptitle').textContent)&&getComputedStyle(document.querySelector('.ptitle'),'::after').height==='6px'));
   T('Plus : 8 cartes (Gestion, Mon activité, Outils, Réglages, Données d\'exemple, À propos, Partager, Légal)',await P.evaluate(()=>document.querySelectorAll('.pcard').length===8&&[...document.querySelectorAll('.pcard .ph')].map(e=>e.textContent).join('|').startsWith('Gestion|Mon activité|Outils et règles|Réglages|Données d\'exemple|À propos|Partager|Légal')));
   T('Plus : les 20 écrans sont tous accessibles par un bouton',await P.evaluate(k=>k.every(x=>document.querySelector('[data-s='+x+']')),KEYS));
@@ -24,7 +24,7 @@ const KEYS=['enc','dep','decl','exp','ent','act','prest','sim','loi','regles','t
   await until(P,()=>/non configurée/.test(document.querySelector('#abs').textContent),null,{timeout:8000}).catch(()=>{});
   T('À propos sans clé : « Signature non configurée » en orange, sans empreinte',await P.evaluate(()=>/non configurée/.test(document.querySelector('#abs').textContent)&&document.querySelector('#abs').classList.contains('warn')&&document.querySelector('#abf').textContent===''));
   T('Verrouiller maintenant fonctionne depuis la carte Réglages',await P.evaluate(()=>!!document.querySelector('#lk'))&&(await P.click('#lk'),await P.waitForSelector('#upw',{timeout:5000}).then(()=>true).catch(()=>false)));
-  await P.context().close()}
+  await P.context().close();srv0.close()}
  // 2. signature affichée dans À propos
  {const D=copy();const raw=signNode(D);const srv=await serve(D);const P=await mk(srv.url);await P.click('nav [data-tab=more]');await P.waitForSelector('#abs');
   await until(P,()=>/vérifiée/.test(document.querySelector('#abs').textContent),null,{timeout:10000}).catch(()=>{});
