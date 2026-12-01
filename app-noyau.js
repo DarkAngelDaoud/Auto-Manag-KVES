@@ -87,6 +87,7 @@ function todoDecl(now=new Date()){const t0=new Date(now.getFullYear(),now.getMon
 const catOf=e=>(db.activites.find(a=>a.id===e.activiteId)||{}).cat||'services';
 const caCat=cat=>db.encaissements.filter(e=>!e.annule&&yearOf(e)===yr()&&catOf(e)===cat).reduce((a,e)=>a+e.montant,0);
 const encClient=id=>db.encaissements.filter(e=>!e.annule&&e.clientId===id&&yearOf(e)===yr()&&catOf(e)==='services').reduce((a,e)=>a+e.montant,0);
+const factClient=id=>db.documents.filter(x=>x.type==='facture'&&!x.annule&&x.clientId===id&&x.annee===yr()&&((db.activites.find(a=>a.id===x.activiteId)||{}).cat||'services')==='services').reduce((a,x)=>a+x.total,0);
 function clState(c){const s=encClient(c.id),S=db.params.seuilClient*100,pct=S?s/S*100:0;return{s,pct,over:s>S,alert:pct>=db.params.alerte}}
 const paye=f=>db.encaissements.filter(e=>!e.annule&&e.factureId===f.id).reduce((s,e)=>s+e.montant,0);
 const reste=f=>f.statut==='annulee'?0:Math.max(0,f.total-paye(f));

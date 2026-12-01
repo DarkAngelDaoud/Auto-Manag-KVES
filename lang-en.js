@@ -343,6 +343,8 @@ LANGS.en={
 "cl.empty.t": "Add your first client, or load sample data in More to try it out.",
 "cl.nores": "No results.",
 "cl.sur": "{0} of {1}",
+"cl.fact": "Invoiced in {0} (excluding cancelled): {1}",
+"cl.factw": "Invoiced above the threshold",
 "cl.alertc": "Threshold alert",
 "cl.overc": "Threshold exceeded",
 "cl.idle": "Inactive",

@@ -104,6 +104,8 @@ LANGS.ary={
 "cl.empty.t": "Zid awwel clyan dyalek, wella chaa7en m3tayat t-tajriba mn Zid bach tjerreb.",
 "cl.nores": "Ma lqina walou.",
 "cl.sur": "{0} mn asl {1}",
+"cl.fact": "Mfawtar f {0} (bla l-mlghiyin): {1}",
+"cl.factw": "Mfawtar fouq l-3atba",
 "cl.alertc": "Tanbih s-saqf",
 "cl.overc": "S-saqf tjawez",
 "cl.idle": "Ma khddamch",
