@@ -1,1 +1,1 @@
-{"v":"2.1.22","notes":["Impôt exact, sans aucun arrondi : le montant s'affiche avec au moins 2 décimales, plus seulement si nécessaire (par exemple 12,3457 DH). Le total de l'année est toujours la somme exacte des périodes.","Paiement d'une déclaration : le montant exact dû est proposé et enregistré. Tes anciennes déclarations restent lisibles et inchangées."]}
+{"v":"2.1.23","notes":["À propos : la mention « © 2026 Ernest Stéphane VONDO (KVES Services & Tech). Tous droits réservés. » est affichée dans l'application.","Tes données et ton mot de passe ne changent pas."]}

@@ -60,6 +60,7 @@ LANGS.ary={
 "pl.demod": "Jerreb t-tatbiq b m3tayat wahmiya, w t9der tmse7ha b dghta wa7da.",
 "pl.about": "3la t-tatbiq",
 "pl.by": "Tatbiq dyal KVES Services & Tech.",
+"pl.copy": "© 2026 Ernest Stéphane VONDO (KVES Services & Tech). Kolchi l-7o9o9 m7fo9a.",
 "pl.sigok": "Tawqi3 KVES madbout: l-malafat asliya.",
 "pl.legal": "9anouni",
 "pl.share": "Charek",

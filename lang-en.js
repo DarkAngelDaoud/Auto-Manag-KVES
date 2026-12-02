@@ -241,6 +241,7 @@ LANGS.en={
 "pl.demod": "Try the app with fictitious data, erasable in one tap.",
 "pl.about": "About",
 "pl.by": "An application by KVES Services & Tech.",
+"pl.copy": "© 2026 Ernest Stéphane VONDO (KVES Services & Tech). All rights reserved.",
 "pl.sigok": "KVES signature verified: the files are authentic.",
 "pl.sigbad": "KVES signature problem: do not trust this copy. Open Verify the application.",
 "pl.fp": "KVES key fingerprint: {0}",

@@ -1,6 +1,7 @@
 Auto Manag KVES · signé KVES · historique des versions
 (Procédure : une modification par version. Mettre à jour le numéro dans donnees.js, sw.js, version.json et index.html, ajouter une ligne ici, puis déposer les fichiers dans le dépôt.)
 
+V2.1.23 À propos : ajout de la mention © 2026 Ernest Stéphane VONDO (KVES Services & Tech). Tous droits réservés. (français, anglais, arabe, darija). Fichiers : app-vues.js, langues.js, lang-en.js, lang-ar.js, lang-ary.js, donnees.js, sw.js, index.html, version.json.
 V2.1.22 Impôt exact sans arrondi : calcul en nombres entiers (unité 1e-8 DH), affichage avec au moins 2 décimales et plus si nécessaire (jusqu'à 8) sur cartes, accueil, récapitulatif, résumé des encaissements, simulateur ; total annuel = somme exacte des périodes ; montant payé exact enregistré dans mu (montant en centimes conservé pour compatibilité ; anciennes déclarations lues telles quelles). Les montants des factures et encaissements restent en centimes. Fichiers : app-noyau.js, app-declarations.js, app-encaissements.js, app-vues.js, app-reglages.js, langues.js, lang-en.js, lang-ar.js, donnees.js, sw.js, index.html, version.json.
 V2.1.21 Déclaration à zéro : alerte rouge « en retard » même sans chiffre d'affaires, à partir de l'année d'inscription (premier encaissement ou première facture pour l'année d'inscription ; sans année d'inscription, comportement inchangé). Fichiers : app-noyau.js, app-declarations.js, donnees.js, sw.js, index.html, version.json.
 V2.1.20 Tests de vérification indépendants de la clé publique du dépôt

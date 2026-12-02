@@ -241,6 +241,7 @@ LANGS.ar={
 "pl.demod": "جرّب التطبيق ببيانات وهمية يمكن حذفها بنقرة واحدة.",
 "pl.about": "حول التطبيق",
 "pl.by": "تطبيق من KVES Services & Tech.",
+"pl.copy": "© 2026 Ernest Stéphane VONDO (KVES Services & Tech). جميع الحقوق محفوظة.",
 "pl.sigok": "تم التحقق من توقيع KVES: الملفات أصلية.",
 "pl.sigbad": "خلل في توقيع KVES: لا تثق بهذه النسخة. افتح «التحقق من التطبيق».",
 "pl.fp": "بصمة مفتاح KVES: {0}",

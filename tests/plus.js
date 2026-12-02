@@ -23,6 +23,7 @@ const KEYS=['enc','dep','decl','exp','ent','act','prest','sim','loi','regles','t
   await P.evaluate(()=>nav('more'));await P.waitForSelector('#abs');
   T('À propos : bannière et logo KVES chargés',await P.evaluate(async()=>{const i=[...document.querySelectorAll('.pcard img')];await Promise.all(i.map(x=>x.decode().catch(()=>{})));return i.length===2&&i.every(x=>x.naturalWidth>0)}));
   T('À propos : version affichée',await P.evaluate(()=>document.body.textContent.includes('version '+APP_VERSION+' · © KVES')));
+  T('À propos : droits réservés au nom du titulaire (V2.1.23)',await P.evaluate(()=>{const c=document.querySelector('#copyr');return !!c&&c.textContent==='© 2026 Ernest Stéphane VONDO (KVES Services & Tech). Tous droits réservés.'}));
   T('Verrouiller maintenant fonctionne depuis la carte Réglages',await P.evaluate(()=>!!document.querySelector('#lk'))&&(await P.click('#lk'),await P.waitForSelector('#upw',{timeout:5000}).then(()=>true).catch(()=>false)));
   await P.context().close()}
  // 2. signature affichée dans À propos
