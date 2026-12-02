@@ -50,6 +50,17 @@ T('ancienne déclaration en centimes lue correctement',ex.leg);
 T('saisie du montant exact : 12,3457 ; 1,005 ; refus de abc, 0 et 9 décimales',ex.mu[0]===1234570000&&ex.mu[1]===100500000&&ex.mu[2]===null&&ex.mu[3]===null&&ex.mu[4]===null);
 T('préremplissage : 12,3457 et 10,00',ex.s==='12,3457'&&ex.s2==='10,00');
 T('simulateur : impôt exact sur 10 000,50 DH = 100,005',ex.sim===10000500000);
+// V2.1.22 : même exactitude en périodicité mensuelle
+await p.evaluate(()=>{db.params.periodicite='M'});await p.evaluate(()=>nav('more','decl'));await p.waitForSelector('[data-y]');await p.click(`[data-y="${Y}"]`);await p.waitForSelector('[data-a=declare][data-p="M02"]');
+const mc=(await p.textContent('#m')).replace(/\s/g,'');
+T('mensuel : carte de février avec impôt exact 12,3457 DH',mc.includes('12,3457DH'));
+await p.click('[data-a=declare][data-p="M02"]');await p.waitForSelector('#x_d');T('mensuel : déclaration de février affiche l\'impôt exact',(await p.textContent('#m')).replace(/\s/g,'').includes('12,3457DH'));
+await p.evaluate(y=>{document.querySelector('#x_d').value=y+'-03-05'},Y);await p.click('#sv');await p.waitForSelector('[data-a=paye][data-p="M02"]');
+await p.click('[data-a=paye][data-p="M02"]');await p.waitForSelector('#x_m');T('mensuel : montant payé prérempli = 12,3457',(await p.inputValue('#x_m'))==='12,3457');
+await p.evaluate(y=>{document.querySelector('#x_d').value=y+'-03-06'},Y);await p.click('#sv');await p.waitForSelector('.chip');
+T('mensuel : paiement exact enregistré (mu) et aucune mention de différence',await p.evaluate(y=>{const d=decl(y,'M02');return d.statut==='paye'&&d.mu===1234570000},Y)&&!(await p.textContent('#m')).includes('diffère'));
+await p.click('[data-a=fiche][data-p="M02"]');await p.waitForSelector('.invoice');T('mensuel : récapitulatif avec impôt exact',(await p.textContent('.invoice')).replace(/\s/g,'').includes('12,3457DH'));
+await p.evaluate(()=>{db.params.periodicite='T';db.declarations=db.declarations.filter(d=>d.t[0]!=='M')});
 // exports
 await p.evaluate(()=>nav('more','exp'));await p.click(`[data-y="${Y}"]`);
 const dl=async sel=>{const [d]=await Promise.all([p.waitForEvent('download'),p.click(sel)]);return{n:d.suggestedFilename(),c:require('fs').readFileSync(await d.path(),'utf8')}};
