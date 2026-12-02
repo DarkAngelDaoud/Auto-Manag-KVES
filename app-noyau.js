@@ -48,18 +48,25 @@ const yr=()=>new Date().getFullYear();
 const pd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s);return m?new Date(+m[1],+m[2]-1,+m[3]):new Date(s)};   // date locale (évite les décalages de fuseau)
 const yearOf=e=>pd(e.date).getFullYear(),qOf=d=>Math.floor(pd(d).getMonth()/3)+1;
 const localIso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-let nf2=new Intl.NumberFormat(NFLOC(),{minimumFractionDigits:2,maximumFractionDigits:2});
-const nfFr2=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}),dhxFr=c=>nfFr2.format(c/100)+' DH',fmtFr=d=>d.getDate()+' '+LANGS.fr.m[d.getMonth()]+' '+d.getFullYear();   // documents : toujours en français
-function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=isAr()?'rtl':'ltr';MOIS=t('m');nf=new Intl.NumberFormat(NFLOC());nf2=new Intl.NumberFormat(NFLOC(),{minimumFractionDigits:2,maximumFractionDigits:2})}
+let nf2=new Intl.NumberFormat(NFLOC(),{minimumFractionDigits:2,maximumFractionDigits:2}),nfE=new Intl.NumberFormat(NFLOC(),{minimumFractionDigits:2,maximumFractionDigits:8});
+const nfFr2=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}),dhxFr=c=>nfFr2.format(c/100)+' DH',nfFrE=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:8}),fmtFr=d=>d.getDate()+' '+LANGS.fr.m[d.getMonth()]+' '+d.getFullYear();   // documents : toujours en français
+function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=isAr()?'rtl':'ltr';MOIS=t('m');nf=new Intl.NumberFormat(NFLOC());nf2=new Intl.NumberFormat(NFLOC(),{minimumFractionDigits:2,maximumFractionDigits:2});nfE=new Intl.NumberFormat(NFLOC(),{minimumFractionDigits:2,maximumFractionDigits:8})}
 function setLang(l){if(!LANGS[l])return;LANG=l;try{localStorage.setItem('amk.lang',l)}catch{}applyLang()}
 const langBar=()=>`<div class="seg langbar" dir="ltr">${[['fr','Français'],['en','English'],['ar','العربية'],['ary','Darija']].map(([k,n])=>`<button data-lang="${k}" aria-pressed="${LANG===k}" lang="${k}">${n}</button>`).join('')}</div>`;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lang]');if(!b)return;setLang(b.dataset.lang);if(typeof db!=='undefined'&&db)viewApp();else location.reload()});
 applyLang();
 const dhx=c=>ltr(nf2.format(c/100)+SP()+'DH');   // centimes -> DH avec décimales
+// V2.1.22 : impôt EXACT, sans aucun arrondi. Unité exacte « ue » = 1e-8 DH : centimes × taux (en %, 4 décimales max) = nombre entier.
+// Affichage : au moins 2 décimales, plus seulement si nécessaire (jusqu'à 8). Les montants des opérations restent en centimes.
+const UE=1e8,rateK=r=>Math.round(r*1e4),dhe=m=>ltr(nfE.format(m/UE)+SP()+'DH'),dheFr=m=>nfFrE.format(m/UE)+' DH',
+ muStr=m=>{const f=String(m%UE).padStart(8,'0').replace(/0+$/,'').padEnd(2,'0');return Math.floor(m/UE)+','+f},
+ payMu=r=>r.mu!=null?r.mu:r.montant*1e6;   // montant payé exact ; anciennes déclarations : centimes -> ue
 const normNum=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٫/g,'.').replace(/٬/g,'');
+function parseMu(s){s=normNum(s).replace(/[\s\u00a0\u202f]/g,'').replace(',','.');if(!/^\d{1,7}(\.\d{1,8})?$/.test(s))return null;const[a,b='']=s.split('.');const m=parseInt(a,10)*UE+parseInt((b+'00000000').slice(0,8),10);return m>0?m:null}
 function parseCts(s){s=normNum(s).replace(/[\s\u00a0\u202f]/g,'').replace(',','.');if(!/^\d{1,8}(\.\d{1,2})?$/.test(s))return null;const[a,b='']=s.split('.');const c=parseInt(a,10)*100+parseInt((b+'00').slice(0,2),10);return c>0?c:null}
 const encPeriode=(y,q)=>db.encaissements.filter(e=>!e.annule&&yearOf(e)===y&&(!q||qOf(e.date)===q));
-function taxe(list){const ca={services:0,commerce:0},p=db.params;list.forEach(e=>{ca[catOf(e)]+=e.montant});const imp={services:Math.round(ca.services*p.taux/100),commerce:Math.round(ca.commerce*p.tauxCommerce/100)};return{ca,imp,caTotal:ca.services+ca.commerce,total:imp.services+imp.commerce}}
+// imp et total de taxe() sont en ue (exacts, voir UE)
+function taxe(list){const ca={services:0,commerce:0},p=db.params;list.forEach(e=>{ca[catOf(e)]+=e.montant});const imp={services:ca.services*rateK(p.taux),commerce:ca.commerce*rateK(p.tauxCommerce)};return{ca,imp,caTotal:ca.services+ca.commerce,total:imp.services+imp.commerce}}
 const cn=id=>(db.clients.find(c=>c.id===id)||{}).nom,an=id=>(db.activites.find(a=>a.id===id)||{}).nom;
 function alertDate(d,jours){const a=new Date(d);a.setDate(a.getDate()-jours);while(a.getDay()===0||a.getDay()===6)a.setDate(a.getDate()-1);return a}
 const decl=(y,q)=>db.declarations.find(d=>d.annee===y&&d.t===q);
@@ -214,9 +221,9 @@ const trCsv=rows=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';return '\ufef
 const DC_GRID=[[499.99,300],[1000,390],[2500,570],[5000,720],[10000,1050],[25000,1500],[50000,2250],[Infinity,3600]];
 const dcOf=annual=>{for(const[u,v]of DC_GRID)if(annual<=u)return v;return 3600};
 const simRate=cat=>(cat==='commerce'?db.params.tauxCommerce:db.params.taux)/100;
-const simCalc=(ca,cat)=>{const imp=Math.round(ca*simRate(cat)*100)/100,dc=dcOf(imp*4);return{imp,dc,tot:imp+dc,net:ca-imp-dc}};
+const simCalc=(ca,cat)=>{const imp=ca*simRate(cat),dc=dcOf(imp*4);return{imp,dc,tot:imp+dc,net:ca-imp-dc}};
 const simMin=(net,cat)=>{if(!(net>0))return 0;const lim=Math.ceil(net*3+20000);for(let ca=Math.ceil(net);ca<=lim;ca++)if(simCalc(ca,cat).net>=net)return ca;return 0};
-const simMinM=(net,cat)=>{if(!(net>0))return 0;const lim=Math.ceil(net*3+20000);for(let ca=Math.ceil(net);ca<=lim;ca++)if(ca-Math.round(ca*simRate(cat)*100)/100>=net)return ca;return 0};
+const simMinM=(net,cat)=>{if(!(net>0))return 0;const lim=Math.ceil(net*3+20000);for(let ca=Math.ceil(net);ca<=lim;ca++)if(ca-ca*simRate(cat)>=net)return ca;return 0};
 const simSteps=cat=>{const r=simRate(cat),out=[];let lo=0;DC_GRID.forEach(([u,v],i)=>{const from=i===0?0:Math.ceil(lo/4/r);out.push({from,dc:v});lo=u<1e9?(i===0?500:u):lo});return out};
 
 // V1.7.2 : santé du coffre (taille, copie de secours, contrôle d'intégrité des données)

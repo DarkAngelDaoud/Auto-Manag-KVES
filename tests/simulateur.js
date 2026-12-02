@@ -9,7 +9,7 @@ T('prix minimum : le net voulu est atteint',r.k>=8000&&r.m>=8000&&r.m<9000);T('p
 T('8 lignes de comparaison, 2e tranche à partir de 12 500 DH (services)',r.s===8&&r.f===12500);
 await P.evaluate(()=>nav('more','sim'));await P.waitForSelector('#sca');
 T('bandeau estimation affiché',(await P.textContent('#m')).includes('Estimation'));
-await P.fill('#sca','10000');T('saisie : total 400 DH',(await P.textContent('#so')).replace(/\s| | /g,'').includes('400DH'));
+await P.fill('#sca','10000');T('saisie : total 400,00 DH (exact)',(await P.textContent('#so')).replace(/\s| | /g,'').includes('400,00DH'));
 await P.fill('#sn','8000');T('prix minimum affiché',(await P.textContent('#sp')).includes('au minimum'));
 await P.selectOption('#sc','commerce');await P.fill('#sca','10000');T('commerce : impôt 50, droit 300',(await P.textContent('#so')).replace(/\s| | /g,'').includes('350DH')||(await P.textContent('#so')).includes('50'));
 await P.fill('#sca','abc');T('saisie invalide : message, pas de plantage',(await P.textContent('#so')).includes('Saisis'));

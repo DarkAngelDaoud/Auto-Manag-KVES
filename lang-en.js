@@ -471,7 +471,7 @@ LANGS.en={
 "enc.catline": "{0}: {1} × {2} %",
 "enc.ca": "Turnover received",
 "enc.tax": "Tax to declare",
-"enc.round": "Calculated to the cent. Check the rounding required on rn.ae.gov.ma before paying.",
+"enc.round": "Calculated exactly, without any rounding. Check the amount to pay required on rn.ae.gov.ma before paying.",
 "enc.sans": "No client",
 "tx.title": "To declare: {0} {1}",
 "tx.ca": "Turnover received",
