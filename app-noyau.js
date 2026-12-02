@@ -82,8 +82,13 @@ function nextDeadline(now=new Date()){const t0=new Date(now.getFullYear(),now.ge
  best.jours=Math.round((best.date-t0)/DAY);best.alerte=alertDate(best.date,db.params.alerteJours);best.actif=t0>=best.alerte;return best}
 function todoDecl(now=new Date()){const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),o=[];
  for(let y=t0.getFullYear()-1;y<=t0.getFullYear();y++)for(const p of periods()){const due=dueDate(y,p),r=decl(y,p);
-  if(!r){if(!declCov(y,p)&&due<t0&&t0-due<400*DAY&&taxe(encPer(y,p)).caTotal>0)o.push({k:'late',annee:y,t:p})}else if(r.statut==='declare')o.push({k:'pay',annee:y,t:p})}
+  if(!r){if(!declCov(y,p)&&due<t0&&t0-due<400*DAY&&(taxe(encPer(y,p)).caTotal>0||perCounts(y,p)))o.push({k:'late',annee:y,t:p})}else if(r.statut==='declare')o.push({k:'pay',annee:y,t:p})}
  return o}
+// V2.1.21 : une période échue et non déclarée est « en retard » même à zéro (déclaration obligatoire même nulle), à partir de l'inscription.
+// Année d'inscription : seulement à partir de la période du premier encaissement ou de la première facture. Sans année d'inscription : comportement inchangé.
+function perCounts(y,T){const a=+db.params.anneeInscription;if(!a)return false;if(y>a)return true;if(y<a)return false;
+ const ds=[...db.encaissements.map(e=>e.date),...db.documents.filter(d=>d.type==='facture').map(d=>d.date)].filter(Boolean).map(d=>String(d).slice(0,10)).sort();
+ return ds.length>0&&pd(ds[0])<=perEnd(y,T)}
 const catOf=e=>(db.activites.find(a=>a.id===e.activiteId)||{}).cat||'services';
 const caCat=cat=>db.encaissements.filter(e=>!e.annule&&yearOf(e)===yr()&&catOf(e)===cat).reduce((a,e)=>a+e.montant,0);
 const encClient=id=>db.encaissements.filter(e=>!e.annule&&e.clientId===id&&yearOf(e)===yr()&&catOf(e)==='services').reduce((a,e)=>a+e.montant,0);

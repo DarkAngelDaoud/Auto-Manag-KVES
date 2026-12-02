@@ -2,7 +2,7 @@
 /* Auto Manag KVES · signé KVES · déclarations et exports */
 Object.assign(subs,{
 decl(m){const Y=route.xy||yr(),ys=[...new Set([yr(),yr()-1,...db.encaissements.map(yearOf),...db.declarations.map(d=>d.annee)])].sort((x,y)=>y-x),today=new Date();
- const card=T=>{const tx=taxe(encPer(Y,T)),r=decl(Y,T),due=dueDate(Y,T),late=!r&&due<today&&tx.caTotal>0,
+ const card=T=>{const tx=taxe(encPer(Y,T)),r=decl(Y,T),due=dueDate(Y,T),late=!r&&due<today&&(tx.caTotal>0||perCounts(Y,T)&&!declCov(Y,T)),
   chip=!r?`<span class="chip ${late?'bad':'gray'}">${t(late?'dc.s.late':'dc.s.todo')}</span>`:r.statut==='paye'?`<span class="chip">${t('dc.s.paid')}</span>`:`<span class="chip warn">${t('dc.s.decl')}</span>`;
   return `<div class="card"><div class="top"><b>${perTitle(T,Y)}</b>${chip}</div><div class="row"><span>${t('dc.due')}</span><span>${fmt(due)}</span></div><div class="row"><span>${t('tx.ca')}</span><b>${dhx(tx.caTotal)}</b></div><div class="row"><span>${t('dc.calc')}</span><b>${dhx(tx.total)}</b></div>
 ${r?`<div class="row"><span>${t('dc.declon')}</span><span>${fmt(pd(r.dateDecl))}</span></div>`:''}${r&&r.statut==='paye'?`<div class="row"><span>${t('dc.paidon',fmt(pd(r.datePaie)))}</span><b>${dhx(r.montant)}</b></div>${r.montant!==tx.total?`<span class="mute">${t('dc.diff',dhx(tx.total))}</span>`:''}`:''}${r&&r.ref?`<span class="mute">${esc(r.ref)}</span>`:''}

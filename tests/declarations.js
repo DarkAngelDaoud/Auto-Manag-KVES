@@ -13,6 +13,12 @@ const r=await p.evaluate(()=>{const a=nextDeadline(new Date(2026,3,1));db.declar
 T('avant déclaration, prochaine échéance = T1 2026',r[0]==='T12026');T('T1 déclaré : l\'échéance passe à T2 2026',r[1]==='T22026');
 // rappel de retard sur l'accueil
 T('rappel « en retard » pour un trimestre passé avec CA non déclaré',await p.evaluate(y=>todoDecl(new Date(y,4,15)).some(x=>x.k==='late'&&x.t==='T1'&&x.annee===y),Y));
+// V2.1.21 : déclaration à zéro en retard (rouge), à partir de l'inscription
+T('2.1.21 : sans année d\'inscription, une période sans CA n\'est pas en retard (inchangé)',await p.evaluate(y=>{db.params.anneeInscription=null;return !todoDecl(new Date(y,9,15)).some(x=>x.k==='late'&&x.t==='T2'&&x.annee===y)},Y));
+T('2.1.21 : après l\'année d\'inscription, une période sans CA non déclarée est en retard',await p.evaluate(y=>{db.params.anneeInscription=y-1;const r=todoDecl(new Date(y,9,15)).some(x=>x.k==='late'&&x.t==='T2'&&x.annee===y);db.params.anneeInscription=null;return r},Y));
+T('2.1.21 : année d\'inscription : pas d\'alerte avant le premier encaissement, alerte après',await p.evaluate(y=>{const sv=db.encaissements;db.encaissements=[{id:'z1',date:y+'-08-10',clientId:'c1',activiteId:'a1',montant:1000,mode:'vir',note:'',annule:null,cree:nowIso()}];db.params.anneeInscription=y;
+ const L=todoDecl(new Date(y+1,1,15)),a=L.some(x=>x.k==='late'&&x.t==='T2'&&x.annee===y),b=L.some(x=>x.k==='late'&&x.t==='T4'&&x.annee===y);db.encaissements=sv;db.params.anneeInscription=null;return !a&&b},Y));
+T('2.1.21 : une période à zéro déjà déclarée n\'est pas en retard',await p.evaluate(y=>{db.params.anneeInscription=y-1;db.declarations.push({id:'zz',annee:y,t:'T2',statut:'paye',auto:true,dateDecl:y+'-07-05',datePaie:y+'-07-05',montant:0,cree:nowIso()});const r=!todoDecl(new Date(y,9,15)).some(x=>x.k==='late'&&x.t==='T2'&&x.annee===y);db.declarations=db.declarations.filter(x=>x.id!=='zz');db.params.anneeInscription=null;return r},Y));
 // parcours : déclarer puis payer
 await p.click('nav [data-tab=more]');await p.click('[data-s=decl]');await p.waitForSelector('[data-y]');
 await p.click(`[data-y="${Y}"]`);

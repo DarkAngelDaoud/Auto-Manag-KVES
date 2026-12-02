@@ -1,1 +1,1 @@
-{"v":"2.1.20","notes":["Tests de vérification : les scénarios « sans clé » ne dépendent plus de la vraie clé publique du dépôt (correction du rouge sur GitHub).","Aucun changement sur l'application, tes données ni ton mot de passe."]}
+{"v":"2.1.21","notes":["Déclaration à zéro : un trimestre (ou mois) échu et non déclaré apparaît maintenant en rouge « en retard », même sans chiffre d'affaires, à partir de ton année d'inscription (Plus, Règles légales).","Tes données et ton mot de passe ne changent pas."]}
