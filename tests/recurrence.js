@@ -1,0 +1,51 @@
+// Tests V2.1.27 : factures récurrentes (rappel, jamais d'émission automatique). Lancés par run.js
+const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=0,ko=0;const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();
+const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto(BASE+'index.html');
+await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
+const u=await p.evaluate(()=>({a:recAdd('2026-01-31',31,1),b:recAdd('2026-01-31',31,2),c:recAdd('2026-11-15',15,3),d:recAdd('2026-12-10',10,1),
+ e:recFirst({date:localIso()},'M')>localIso(),f:recFirst({date:localIso()},'T')>recFirst({date:localIso()},'M'),
+ g:recPending({next:addDays(localIso(),-70),jour:pd(addDays(localIso(),-70)).getDate(),freq:'M'}),h:recPending({next:addDays(localIso(),5),jour:1,freq:'M'}),
+ i:typeof norm({params:JSON.parse(JSON.stringify(db.params))}).recurrentes}));
+T('février : jour 31 ramené au 28, puis retour au 31',u.a==='2026-02-28'&&u.b==='2026-03-31');T('trimestre et passage d\'année',u.c==='2027-02-15'&&u.d==='2027-01-10');
+T('première échéance toujours dans le futur',u.e&&u.f);T('retard compté en échéances (≈ 3 pour 70 jours)',u.g>=2&&u.g<=3&&u.h===0);T('ancienne sauvegarde : liste de modèles ajoutée à la lecture',u.i==='object');
+await p.evaluate(()=>{db.entreprise.nom='Ma Société';db.entreprise.ice='001234567000089';db.activites.push({id:'a1',nom:'Conseil',cat:'services',archive:null});
+ db.clients.push({id:'c1',nom:'Client Un',ice:'',adr:'',tel:'',mail:'',archive:null});
+ db.documents.push({id:'1',type:'facture',numero:'2026-001',seq:1,annee:2026,date:addDays(localIso(),-70),clientId:'c1',activiteId:'a1',lignes:[{d:'Abonnement',qm:1000,p:50000}],total:50000,statut:'emise',annule:null,echeance:null,mode:'vir',cl:{nom:'Client Un',ice:'',adr:'',tel:'',mail:''},ent:{...db.entreprise}})});
+await p.evaluate(()=>nav('inv','fiche','1'));await p.waitForSelector('#frp');
+T('fiche : bouton « Répéter cette facture »',await p.isVisible('#frp'));
+await p.click('#frp');await p.waitForSelector('#rpm');await p.click('#rpm');await p.waitForSelector('.note.ok');
+const r1=await p.evaluate(()=>({n:db.recurrentes.length,r:db.recurrentes[0],today:localIso(),docs:db.documents.length}));
+T('récurrence mensuelle créée, échéance dans le futur',r1.n===1&&r1.r.freq==='M'&&r1.r.next>r1.today&&r1.r.src==='2026-001'&&r1.r.lignes.length===1);
+T('fiche : plus de bouton, message « active »',!(await p.$('#frp'))&&(await p.textContent('.note.ok')).includes('chaque mois'));
+T('créer une récurrence n\'émet aucune facture',r1.docs===1);
+await p.evaluate(()=>{db.recurrentes[0].next=addDays(localIso(),-45);nav('home')});await p.waitForSelector('[data-rc]',{timeout:5000}).catch(()=>{});
+const h=await p.evaluate(()=>({has:!!document.querySelector('[data-rc]'),txt:document.body.textContent}));
+T('accueil : carte « À facturer » avec le client et le retard',h.has&&h.txt.includes('À facturer')&&h.txt.includes('Client Un')&&h.txt.includes('échéances en attente'));
+const old=await p.evaluate(()=>db.recurrentes[0].next);
+await p.click('[data-rc]');await p.waitForSelector('#f_date');
+const f=await p.evaluate(()=>({cl:document.querySelector('[data-k=cl]').value,act:document.querySelector('[data-k=act]').value,d:document.querySelector('[data-l=d]').value,q:document.querySelector('[data-l=q]').value,pp:document.querySelector('[data-l=p]').value,note:document.querySelector('.note')?.textContent||''}));
+T('formulaire prérempli depuis le modèle',f.cl==='c1'&&f.act==='a1'&&f.d==='Abonnement'&&f.q==='1'&&f.pp==='500,00'&&f.note.includes('Facture récurrente prévue'));
+T('rien n\'est émis avant validation',await p.evaluate(()=>db.documents.length===1&&db.recurrentes[0].next===(window.__o||db.recurrentes[0].next)));
+await p.click('#sv');await p.waitForSelector('#em');await p.click('#em');await p.waitForSelector('.invoice');await p.waitForTimeout(200);
+const e1=await p.evaluate(o=>({n:db.documents.length,last:db.documents[db.documents.length-1],next:db.recurrentes[0].next,exp:recAdd(o,db.recurrentes[0].jour,1)}),old);
+T('émission : nouvelle facture liée au modèle',e1.n===2&&e1.last.recId===(await p.evaluate(()=>db.recurrentes[0].id)));
+T('émission : la prochaine échéance avance d\'un mois',e1.next===e1.exp);
+await p.evaluate(()=>{nav('more','rec')});await p.waitForSelector('[data-p]');
+T('écran Factures récurrentes : liste avec le client',(await p.textContent('#m')).includes('Client Un'));
+await p.click('[data-p]');await p.waitForTimeout(200);
+T('pause : le modèle est suspendu',await p.evaluate(()=>db.recurrentes[0].pause===true));
+await p.evaluate(()=>{db.recurrentes[0].next=addDays(localIso(),-3);nav('home')});await p.waitForTimeout(200);
+T('en pause : plus de carte « À facturer »',!(await p.$('[data-rc]')));
+await p.evaluate(()=>nav('more','rec'));await p.waitForSelector('[data-p]');await p.click('[data-p]');await p.waitForTimeout(200);
+T('reprise : le modèle est actif',await p.evaluate(()=>db.recurrentes[0].pause===false));
+await p.evaluate(()=>{db.clients[0].archive='2026-01-01';nav('home')});await p.waitForSelector('[data-rc]');await p.click('[data-rc]');await p.waitForSelector('#f_date');
+T('client archivé : à choisir, message clair',await p.evaluate(()=>document.querySelector('[data-k=cl]').value===''&&document.querySelector('.note').textContent.includes('plus disponible')));
+await p.evaluate(()=>{db.clients[0].archive=null;route.fd=null;nav('more','rec')});await p.waitForSelector('[data-d]');await p.click('[data-d]');await p.click('#cfok');await p.waitForTimeout(300);
+T('suppression : modèle supprimé, factures intactes',await p.evaluate(()=>db.recurrentes.length===0&&db.documents.length===2));
+await p.evaluate(()=>{db.activites[0].archive=null;nav('inv','fiche','1')});await p.waitForSelector('#frp');
+await p.click('#frp');await p.click('#rpt');await p.waitForSelector('.note.ok');
+T('trimestriel : récurrence « chaque trimestre »',await p.evaluate(()=>db.recurrentes[0].freq==='T'&&db.recurrentes[0].next>localIso()));
+T('aucune erreur JS/CSP',errs.length===0);if(errs.length)console.log(errs);
+console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();
