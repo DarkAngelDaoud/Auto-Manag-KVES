@@ -50,17 +50,26 @@ function invApercu(m){const f=route.fdraft;if(!f)return nav('inv','form');
  m.innerHTML=`<div class="noprint">${backBtn(t('fac.modify'))}</div>${invBody(f,true)}<div id="err" class="note bad noprint" role="alert" hidden></div><button id="em" class="noprint">${t('fac.emit')}</button><span class="mute noprint">${t('fac.lock')}</span>`;
  wireBack(()=>nav('inv','form'));$('#em').onclick=async()=>{const x=await facEmit(f);if(x)err(x)}}
 const canShareFiles=()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File([''],'a.pdf',{type:'application/pdf'})]}))}catch{return false}};
+const relPhone=v=>{let d=String(v||'').replace(/[^\d+]/g,'');if(!d)return'';if(d[0]==='+')d=d.slice(1);else if(d.startsWith('00'))d=d.slice(2);else if(d[0]==='0'&&d.length===10)d='212'+d.slice(1);d=d.replace(/\D/g,'');return d.length>=8&&d.length<=15?d:''};
+const relMsg=(f,r)=>{const c=f.cl||{},d=f.echeance?pd(f.echeance):null,late=d?Math.floor((pd(localIso())-d)/DAY):0,nm=c.nom||'',base=[nm,f.numero,fmtFr(pd(f.date)),dhxFr(f.total),dhxFr(r)];
+ return late>0?tf('rel.firm',...base,fmtFr(d),(f.ent&&f.ent.nom)||'',late):tf('rel.soft',...base,d?tf('rel.due',fmtFr(d)):'',(f.ent&&f.ent.nom)||'')};
 function invFiche(m){const f=db.documents.find(x=>x.id===route.arg&&x.type==='facture');if(!f)return nav('inv');const e=f.ent,c=f.cl,r=reste(f),p=paye(f),ann=f.statut==='annulee';
  const ln=(k,v)=>v?`<div>${t(k)} : ${esc(v)}</div>`:'';
  m.innerHTML=`<div class="noprint">${backBtn(t('fac.back'))}</div>
 ${invBody(f)}
 <div class="card noprint"><div class="row"><span>${t('fac.paid')}</span><b>${dhx(p)}</b></div><div class="row"><span>${t('fac.rest')}</span><b>${dhx(r)}</b></div>${ann?`<span class="chip bad">${t('fac.s.annulee')}</span>`:r===0?`<span class="chip">${t('fac.s.payee')}</span>`:''}</div>
 <div id="err" class="note bad noprint" role="alert" hidden></div>
-${!ann&&r>0?`<button id="fe" class="noprint">${t('fac.enc')}</button>`:''}<button id="fp" class="sec noprint">${t('fac.print')}</button><button id="fpdf" class="sec noprint">${t('fac.pdf')}</button>${canShareFiles()?`<button id="fsh" class="sec noprint">${t('fac.share')}</button>`:''}${ann?'':`<button id="fx" class="sec noprint">${t('fac.cancel')}</button>`}`;
+${!ann&&r>0?`<button id="fe" class="noprint">${t('fac.enc')}</button>`:''}${!ann&&r>0?`<button id="frl" class="sec noprint">${t('fac.rel')}</button><div id="rlbox" class="card noprint" hidden></div>`:''}<button id="fp" class="sec noprint">${t('fac.print')}</button><button id="fpdf" class="sec noprint">${t('fac.pdf')}</button>${canShareFiles()?`<button id="fsh" class="sec noprint">${t('fac.share')}</button>`:''}${ann?'':`<button id="fx" class="sec noprint">${t('fac.cancel')}</button>`}`;
  wireBack(()=>nav('inv'));$('#fp').onclick=()=>{holdLock();printDoc(f.numero?tf('fac.title')+' '+f.numero:tf('fac.title'))};
  const mkPdf=()=>{const r=pdfFacture(f);if(r.lossy)err(t('fac.pdf.lossy'));return new Blob([r.bytes],{type:'application/pdf'})};
  $('#fpdf').onclick=()=>{holdLock();const blob=mkPdf(),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=pdfName(f);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
  if($('#fsh'))$('#fsh').onclick=async()=>{holdLock();try{await navigator.share({files:[new File([mkPdf()],pdfName(f),{type:'application/pdf'})],title:t('fac.no',f.numero)})}catch{}};
+ if($('#frl'))$('#frl').onclick=()=>{const bx=$('#rlbox');if(!bx.hidden){bx.hidden=true;return}const msg=relMsg(f,r),ph=relPhone(c.tel),ml=(c.mail||'').trim();
+  bx.innerHTML=`<b>${t('rel.title')}</b><p class="mute">${t('rel.hint')}</p><textarea id="rlt" rows="9">${esc(msg)}</textarea>${ph||ml?'':`<p class="mute">${t('rel.nocontact')}</p>`}${ph?`<button id="rlw">${t('rel.wa')}</button>`:''}${ml?`<button id="rlm" class="sec">${t('rel.mail')}</button>`:''}<button id="rlc" class="sec">${t('rel.copy')}</button><span id="rls" class="mute" role="status"></span>`;bx.hidden=false;
+  const tx=()=>$('#rlt').value;
+  if($('#rlw'))$('#rlw').onclick=()=>{holdLock();window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(tx()),'_blank','noopener')};
+  if($('#rlm'))$('#rlm').onclick=()=>{holdLock();location.href='mailto:'+encodeURIComponent(ml).replace(/%40/g,'@')+'?subject='+encodeURIComponent(tf('rel.subj',f.numero))+'&body='+encodeURIComponent(tx())};
+  $('#rlc').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(tx());ok=true}catch{try{$('#rlt').select();ok=document.execCommand('copy')}catch{}}$('#rls').textContent=ok?t('rel.copied'):t('rel.copyfail')}};
  if($('#fe'))$('#fe').onclick=()=>{route.ret={tab:'inv',sub:'fiche',arg:f.id};route.pre={factureId:f.id,clientId:f.clientId,activiteId:f.activiteId,montant:r,numero:f.numero};nav('more','encform')};
  if($('#fx'))$('#fx').onclick=()=>{if(p>0)return err(t('fac.e.paid'));confirmBox(m,t('fac.cancel.c'),t('fac.cancel.yes'),async()=>{f.statut='annulee';f.annule=nowIso();log(t('log.fac.cancel',f.numero));await persist();viewApp()})}}
 
