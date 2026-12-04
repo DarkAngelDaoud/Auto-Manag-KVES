@@ -149,3 +149,4 @@ nav button[aria-current=page] svg{background:var(--tint)}
 .shurl{font-size:14px;color:var(--mute);overflow-wrap:anywhere;user-select:all}.shrcard button{width:100%}
 
 .gd summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}.gd p{margin:.4rem 0 0}
+.srow{display:grid;grid-template-columns:minmax(96px,36%) 1fr auto;gap:.5rem;align-items:center;min-height:32px}.srow progress{width:100%;height:10px;accent-color:var(--pri)}.srow.best b{color:var(--pri)}.srow b{white-space:nowrap}

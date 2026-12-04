@@ -22,6 +22,18 @@ act(m){const a=db.activites,on=a.filter(x=>!x.archive),off=a.filter(x=>x.archive
   if(x.archive){x.archive=null;task(t('tk.add',x.nom));log(t('log.ac.rest',x.nom));return persist().then(viewApp)}
   const u=unpaid('activiteId',x.id);if(u.length)return err(t('ac.block',u.length));
   confirmBox(m,t('ac.arch.c'),t('ac.arch.yes'),async()=>{x.archive=nowIso();task(t('tk.del',x.nom));log(t('log.ac.arch',x.nom));await persist();viewApp()})})},
+stat(m){const Y=route.sy||yr(),ys=[...new Set([yr(),...db.encaissements.map(yearOf)])].sort((a,b)=>b-a),E=db.encaissements.filter(e=>!e.annule&&yearOf(e)===Y),tot=E.reduce((s,e)=>s+e.montant,0),mo=Array(12).fill(0);
+ E.forEach(e=>{mo[pd(e.date).getMonth()]+=e.montant});
+ const grp=(f)=>{const g=new Map();E.forEach(e=>{const k=f(e);g.set(k,(g.get(k)||0)+e.montant)});return[...g].sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:a[0]>b[0]?1:0))},
+  top=grp(e=>e.clientId&&cn(e.clientId)?e.clientId:'_').slice(0,5),al=grp(e=>db.activites.some(a=>a.id===e.activiteId)?e.activiteId:'_'),
+  pc=v=>tot?Math.round(v*100/tot):0,mx=Math.max(...mo,1),bi=mo.indexOf(Math.max(...mo)),nm=k=>k==='_'?t('sy.pass'):cn(k),na=k=>k==='_'?t('sy.pass'):an(k),
+  row=(l,v,max,b,p)=>`<div class="srow${b?' best':''}"><span>${esc(l)}${p===undefined?'':' · '+ltr(p+'\u00a0%')}</span><progress max="${max}" value="${v}"></progress><b>${dhx(v)}</b></div>`;
+ m.innerHTML=`${backBtn(t('back'))}<h1>${t('more.stat')}</h1><div class="card"><label>${t('sy.year')}<select id="sy">${ys.map(y=>`<option value="${y}"${y===Y?' selected':''}>${y}</option>`).join('')}</select></label></div>
+${tot?`<div class="card"><span class="mute">${t('sy.total',Y)}</span><span class="big">${dhx(tot)}</span><p class="mute">${t('sy.sum',MOIS[bi],dhx(mo[bi]),esc(nm(top[0][0])),pc(top[0][1]))}</p></div>
+<div class="card" id="sm"><b>${t('sy.months')}</b>${mo.map((v,i)=>row(MOIS[i],v,mx,v>0&&i===bi)).join('')}</div>
+<div class="card" id="sc"><b>${t('sy.clients')}</b>${top.map(([k,v])=>row(nm(k),v,tot,false,pc(v))).join('')}</div>
+<div class="card" id="sa"><b>${t('sy.acts')}</b>${al.map(([k,v])=>row(na(k),v,tot,false,pc(v))).join('')}</div><div class="note">${t('sy.note')}</div>`:`<div class="note">${t('sy.none',Y)}</div>`}`;
+ wireBack(toPlus);$('#sy').onchange=e=>{route.sy=+e.target.value;subs.stat(m)}},
 guide(m){const G=[['gd.h1','gd.p1'],['gd.h2','gd.p2'],['gd.h3','gd.p3'],['gd.h4','gd.p4'],['gd.h5','gd.p5']];m.innerHTML=`${backBtn(t('back'))}<h1>${t('more.guide')}</h1><div class="note">${t('gd.intro')}</div>${G.map(([h,p])=>`<details class="card gd"><summary>${t(h)}</summary><p class="lgp">${t(p)}</p></details>`).join('')}`;wireBack(toPlus)},
 rec(m){const L=db.recurrentes;m.innerHTML=`${backBtn(t('back'))}<h1>${t('more.rec')}</h1><div class="note">${t('rec.hint')}</div>${L.length?L.map(r=>`<div class="card"><div class="l1"><b>${esc(cn(r.clientId)||r.nom||t('fac.passage'))}</b><b class="amt">${dhx(recTotal(r))}</b></div><span>${t(r.freq==='T'?'rec.f.T':'rec.f.M')} · ${t('rec.next',fmt(pd(r.next)))}</span>${r.pause?`<span class="chip warn">${t('rec.paused')}</span>`:''}<button class="sec" data-p="${r.id}">${t(r.pause?'rec.resume':'rec.pause')}</button><button class="sec" data-d="${r.id}">${t('rec.del')}</button></div>`).join(''):`<div class="card"><b>${t('rec.empty')}</b></div>`}`;
  wireBack(toPlus);m.querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>{const r=L.find(x=>x.id===b.dataset.p);r.pause=!r.pause;await persist();subs.rec(m)});
