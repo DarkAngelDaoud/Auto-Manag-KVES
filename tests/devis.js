@@ -54,5 +54,21 @@ T('PDF de la facture : nom Facture_…',await p.evaluate(()=>/^Facture_/.test(pd
 // liste
 await p.evaluate(()=>nav('inv','dlist'));await p.waitForSelector('[data-d]');
 T('liste : 2 devis, bouton « Mes devis (2) » côté Factures',(await p.locator('[data-d]').count())===2&&await p.evaluate(()=>{nav('inv');return true})&&(await p.textContent('#dvb')).includes('(2)'));
+
+// 2.1.31 : transformer en facture
+await p.evaluate(()=>{const d=db.devis[0];d.statut='accepte';d.valid='2099-01-01';nav('inv','dfiche',d.id)});await p.waitForSelector('#dfa');
+const nF=await p.evaluate(()=>db.documents.length);
+await p.click('#dfa');await p.waitForSelector('#f_date');
+const g=await p.evaluate(()=>({h:document.querySelector('h1').textContent,ech:!!document.querySelector('[data-k=ech]'),val:!!document.querySelector('[data-k=val]'),d:document.querySelector('[data-l=d]').value,q:document.querySelector('[data-l=q]').value,cl:document.querySelector('[data-k=cl]').value,note:document.querySelector('.note').textContent,n:db.documents.length}));
+T('transformation : formulaire FACTURE prérempli (client, lignes) avec note, rien créé',g.h!=='Nouveau devis'&&g.ech&&!g.val&&g.d==='Mission conseil'&&g.q==='2'&&g.cl==='c1'&&g.note.includes('Facture préparée depuis le devis')&&g.n===nF);
+await p.click('#sv');await p.waitForSelector('#em');await p.click('#em');await p.waitForSelector('.invoice');await p.waitForTimeout(200);
+const h=await p.evaluate(()=>{const d=db.devis[0],f=db.documents[db.documents.length-1];return{st:d.statut,fid:d.factureId===f.id,num:d.facNum===f.numero,di:f.devisId===d.id,tot:f.total===d.total,nf:db.documents.length,type:f.type}});
+T('émission : facture créée, total identique, devis « facturé » lié',h.type==='facture'&&h.nf===nF+1&&h.st==='facture'&&h.fid&&h.num&&h.di&&h.tot);
+T('fiche facture : « Issue du devis D-… »',(await p.textContent('.note')).includes('Issue du devis D-'));
+await p.evaluate(()=>nav('inv','dfiche',db.devis[0].id));await p.waitForSelector('#dgf');
+T('devis facturé : lien, chip, plus de bouton accepter/transformer',await p.evaluate(()=>!document.querySelector('#dac')&&!document.querySelector('#dfa')&&!!document.querySelector('#dgf')&&document.body.textContent.includes('Facturé')));
+await p.evaluate(()=>{const f=db.documents.find(x=>x.id===db.devis[0].factureId);f.statut='annulee';nav('inv','dfiche',db.devis[0].id)});await p.waitForSelector('#dfa');
+T('facture annulée : le devis peut être refacturé',true);
+T('autre devis en attente : pas de bouton transformer',await p.evaluate(()=>{nav('inv','dfiche',db.devis[1].id);return true})&&!(await p.$('#dfa')));
 T('aucune erreur JS/CSP',errs.length===0);if(errs.length)console.log(errs);
 console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();
