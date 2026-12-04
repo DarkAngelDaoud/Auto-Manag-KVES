@@ -1,12 +1,12 @@
 'use strict';
 /* Auto Manag KVES · signé KVES · factures (dépend de app-noyau.js) */
-function invView(m){({list:invList,form:invForm,apercu:invApercu,fiche:invFiche,dlist:dvList,dfiche:dvFiche})[route.sub||'list'](m)}
+function invView(m){({list:invList,form:invForm,apercu:invApercu,fiche:invFiche,dlist:dvList,dfiche:dvFiche,alist:avList,aform:avForm,afiche:avFiche})[route.sub||'list'](m)}
 function invList(m){const L=facSorted(),due=L.reduce((s,f)=>s+reste(f),0);
- m.innerHTML=`<div class="top"><h1>${t('tab.inv')}</h1><button class="u1" id="fa">${t('fac.add')}</button></div><button class="sec" id="dvb">${t('dv.btn',(db.devis||[]).length)}</button>
+ m.innerHTML=`<div class="top"><h1>${t('tab.inv')}</h1><button class="u1" id="fa">${t('fac.add')}</button></div><button class="sec" id="dvb">${t('dv.btn',(db.devis||[]).length)}</button><button class="sec" id="avb">${t('av.btn',(db.avoirs||[]).length)}</button>
 ${L.length?`<div class="card"><div class="row"><span>${t('fac.due')}</span><b>${dhx(due)}</b></div></div>`:''}
-<ul class="list">${L.length?L.map(f=>{const r=reste(f),ch=f.statut==='annulee'?`<span class="chip bad">${t('fac.s.annulee')}</span>`:r===0?`<span class="chip">${t('fac.s.payee')}</span>`:`<span class="chip ${f.echeance&&f.echeance<localIso()?'bad':'warn'}">${t(f.echeance&&f.echeance<localIso()?'fac.s.late':'fac.s.reste',dhx(r))}</span>`;
+<ul class="list">${L.length?L.map(f=>{const r=reste(f),ch=f.statut==='annulee'?`<span class="chip bad">${t('fac.s.annulee')}</span>`:r===0?`<span class="chip">${t(avTot(f)>0&&paye(f)<f.total?'av.s.solde':'fac.s.payee')}</span>`:`<span class="chip ${f.echeance&&f.echeance<localIso()?'bad':'warn'}">${t(f.echeance&&f.echeance<localIso()?'fac.s.late':'fac.s.reste',dhx(r))}</span>`;
  return `<li class="card item ${f.statut==='annulee'?'cancelled':''}" data-f="${f.id}" role="button" tabindex="0"><div class="l1"><b>${esc(f.numero)}</b><b class="amt">${dhx(f.total)}</b></div><div class="l2"><span>${esc(f.cl.nom)} · ${fmt(pd(f.date))}</span>${ch}</div></li>`}).join(''):`<li class="card"><b>${t('fac.empty')}</b><p class="mute">${t('fac.empty.t')}</p></li>`}</ul>`;
- $('#fa').onclick=()=>{route.fd=null;route.newDevis=false;nav('inv','form')};$('#dvb').onclick=()=>nav('inv','dlist');
+ $('#fa').onclick=()=>{route.fd=null;route.newDevis=false;nav('inv','form')};$('#dvb').onclick=()=>nav('inv','dlist');$('#avb').onclick=()=>nav('inv','alist');
  m.querySelectorAll('[data-f]').forEach(li=>{const go=()=>nav('inv','fiche',li.dataset.f);li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}
 function invForm(m){const act=db.activites.filter(x=>!x.archive),cls=db.clients.filter(c=>!c.archive),miss=[];
  if(!db.entreprise.nom)miss.push(['fac.m.ent',()=>nav('more','ent')]);if(!act.length)miss.push(['fac.m.act',()=>nav('more','actform')]);
@@ -41,18 +41,18 @@ function facDraft(F){const d=F.date,today=localIso(),e=db.entreprise;if(!e.nom)r
 async function dvEmit(dr){db.devis=db.devis||[];const same=db.devis.filter(x=>x.annee===dr.annee),last=same.reduce((s,x)=>x.date>s?x.date:s,'');if(dr.date<last)return t('fac.e.chrono',fmt(pd(last)));
  const seq=1+same.reduce((s,x)=>Math.max(s,x.seq),0),f={...dr,id:uid(),seq,numero:'D-'+dr.annee+'-'+String(seq).padStart(3,'0'),cree:nowIso()};
  db.devis.push(f);log(t('log.dv.add',f.numero));await persist();route.fd=null;route.fdraft=null;nav('inv','dfiche',f.id);return null}
-async function facEmit(dr){if(dr.type==='devis')return dvEmit(dr);const same=db.documents.filter(x=>x.type==='facture'&&x.annee===dr.annee),last=same.reduce((s,x)=>x.date>s?x.date:s,'');if(dr.date<last)return t('fac.e.chrono',fmt(pd(last)));
+async function facEmit(dr){if(dr.type==='devis')return dvEmit(dr);if(dr.type==='avoir')return avEmit(dr);const same=db.documents.filter(x=>x.type==='facture'&&x.annee===dr.annee),last=same.reduce((s,x)=>x.date>s?x.date:s,'');if(dr.date<last)return t('fac.e.chrono',fmt(pd(last)));
  const seq=1+same.reduce((s,x)=>Math.max(s,x.seq),0),f={...dr,id:uid(),seq,numero:dr.annee+'-'+String(seq).padStart(3,'0'),cree:nowIso()};
  db.documents.push(f);log(t('log.fac.add',f.numero));{const dv=f.devisId&&(db.devis||[]).find(x=>x.id===f.devisId);if(dv){dv.statut='facture';dv.factureId=f.id;dv.facNum=f.numero;log(t('log.dv.fac',dv.numero,f.numero))}}{const rc=f.recId&&(db.recurrentes||[]).find(x=>x.id===f.recId);if(rc)rc.next=recAdd(rc.next,rc.jour,recStep(rc))}await persist();route.fd=null;route.fdraft=null;nav('inv','fiche',f.id);return null}
-function invBody(f,draft){const t=tf,dhx=dhxFr,fmt=fmtFr,DV=f.type==='devis';const e=f.ent,c=f.cl,ln=(k,v)=>v?`<div>${t(k)} : ${esc(v)}</div>`:'',ann=f.statut==='annulee',lg=e.logoId&&db.logos&&db.logos[e.logoId],ac=PALETTE[e.couleur]||PALETTE.bleu;
- return `<article class="card invoice inv2" dir="ltr" lang="fr" data-ac="${ac}">${ann?`<div class="inv-wm" aria-hidden="true">${t('fac.s.annulee').toUpperCase()}</div>`:''}<div class="inv-h"><div class="inv-id">${lg?`<img class="inv-logo" src="${lg.u}" alt="">`:''}<div class="inv-co"><b>${esc(e.nom)}</b><div>${esc(e.adresse)}</div>${ln('fac.ice',e.ice)}${ln('fac.idae',e.idae)}${ln('fac.if',e.fisc)}${ln('fac.tp',e.tpro)}${ln('fac.tel',e.tel)}${ln('fac.mail',e.mail)}</div></div><div class="inv-n"><b class="inv-t1">${t(draft?'fac.draft':DV?'dv.title':'fac.title')}</b><div><b>${draft?t('fac.draft.n'):t('fac.no',esc(f.numero))}</b></div><div>${fmt(pd(f.date))}</div>${DV?`<div>${t('dv.valid',fmt(pd(f.valid)))}</div>`:f.echeance===undefined?'':`<div>${t('fac.ech.l')} : ${f.echeance?fmt(pd(f.echeance)):t('fac.ech.0')}</div>`}${ann?`<div class="inv-ann">${t('fac.s.annulee').toUpperCase()}</div>`:''}</div></div><div class="inv-rule"></div>
-<div class="inv-c"><span class="mute">${t(DV?'dv.to':'fac.to')}</span><b>${esc(c.nom)}</b>${c.adr?`<div>${esc(c.adr)}</div>`:''}${ln('fac.ice',c.ice)}</div>
+function invBody(f,draft){const t=tf,dhx=dhxFr,fmt=fmtFr,DV=f.type==='devis',AV=f.type==='avoir';const e=f.ent,c=f.cl,ln=(k,v)=>v?`<div>${t(k)} : ${esc(v)}</div>`:'',ann=f.statut==='annulee',lg=e.logoId&&db.logos&&db.logos[e.logoId],ac=PALETTE[e.couleur]||PALETTE.bleu;
+ return `<article class="card invoice inv2" dir="ltr" lang="fr" data-ac="${ac}">${ann?`<div class="inv-wm" aria-hidden="true">${t('fac.s.annulee').toUpperCase()}</div>`:''}<div class="inv-h"><div class="inv-id">${lg?`<img class="inv-logo" src="${lg.u}" alt="">`:''}<div class="inv-co"><b>${esc(e.nom)}</b><div>${esc(e.adresse)}</div>${ln('fac.ice',e.ice)}${ln('fac.idae',e.idae)}${ln('fac.if',e.fisc)}${ln('fac.tp',e.tpro)}${ln('fac.tel',e.tel)}${ln('fac.mail',e.mail)}</div></div><div class="inv-n"><b class="inv-t1">${t(draft?'fac.draft':DV?'dv.title':AV?'av.title':'fac.title')}</b><div><b>${draft?t('fac.draft.n'):t('fac.no',esc(f.numero))}</b></div><div>${fmt(pd(f.date))}</div>${AV?`<div>${t('av.orig',esc(f.factNum),fmt(pd(f.factDate)))}</div>`:''}${DV?`<div>${t('dv.valid',fmt(pd(f.valid)))}</div>`:f.echeance===undefined?'':`<div>${t('fac.ech.l')} : ${f.echeance?fmt(pd(f.echeance)):t('fac.ech.0')}</div>`}${ann?`<div class="inv-ann">${t('fac.s.annulee').toUpperCase()}</div>`:''}</div></div><div class="inv-rule"></div>
+<div class="inv-c"><span class="mute">${t(DV?'dv.to':AV?'av.to':'fac.to')}</span><b>${esc(c.nom)}</b>${c.adr?`<div>${esc(c.adr)}</div>`:''}${ln('fac.ice',c.ice)}</div>
 <table class="inv-t"><thead><tr><th>${t('fac.desc')}</th><th>${t('fac.qty.s')}</th><th>${t('fac.pu.s')}</th><th>${t('fac.tl')}</th></tr></thead><tbody>${f.lignes.map(x=>`<tr><td>${esc(x.d)}</td><td class="num">${qShow(x.qm)}</td><td class="num">${dhx(x.p)}</td><td class="num">${dhx(lineCts(x.qm,x.p))}</td></tr>`).join('')}</tbody></table>
-<div class="inv-tot"><span>${t(DV?'dv.net':'fac.net')}</span><b>${dhx(f.total)}</b></div><p>${t(DV?'dv.words':'fac.words',esc(lettres(f.total)))}</p>
-${e.tva?`<p>${esc(e.tva)}</p>`:''}${e.cond&&!DV?`<p>${esc(e.cond)}</p>`:''}${DV?'':f.mode?`<p>${t('fac.mode')} : ${t('fac.mode.'+f.mode)}</p>`:''}${!DV&&e.iban&&(!f.mode||f.mode==='vir')?`<p>${t('fac.iban')} : ${esc(e.iban)}</p>`:''}<div class="inv-sig">${t(DV?'dv.sig':'fac.sig')}</div><div class="inv-foot">${esc(invFoot(e))}</div></article>`}
-function invApercu(m){const f=route.fdraft;if(!f)return nav('inv','form');const DV=f.type==='devis';
- m.innerHTML=`<div class="noprint">${backBtn(t('fac.modify'))}</div>${invBody(f,true)}<div id="err" class="note bad noprint" role="alert" hidden></div><button id="em" class="noprint">${t(DV?'dv.emit':'fac.emit')}</button><span class="mute noprint">${t(DV?'dv.lock':'fac.lock')}</span>`;
- wireBack(()=>nav('inv','form'));$('#em').onclick=async()=>{const x=await facEmit(f);if(x)err(x)}}
+<div class="inv-tot"><span>${t(DV?'dv.net':AV?'av.net':'fac.net')}</span><b>${dhx(f.total)}</b></div><p>${t(DV?'dv.words':AV?'av.words':'fac.words',esc(lettres(f.total)))}</p>${AV?`<p>${t('av.motif')} : ${esc(f.motif)}</p>`:''}
+${e.tva?`<p>${esc(e.tva)}</p>`:''}${e.cond&&!DV&&!AV?`<p>${esc(e.cond)}</p>`:''}${DV||AV?'':f.mode?`<p>${t('fac.mode')} : ${t('fac.mode.'+f.mode)}</p>`:''}${!DV&&!AV&&e.iban&&(!f.mode||f.mode==='vir')?`<p>${t('fac.iban')} : ${esc(e.iban)}</p>`:''}<div class="inv-sig">${t(DV?'dv.sig':'fac.sig')}</div><div class="inv-foot">${esc(invFoot(e))}</div></article>`}
+function invApercu(m){const f=route.fdraft;if(!f)return nav('inv','form');const DV=f.type==='devis',AVd=f.type==='avoir';
+ m.innerHTML=`<div class="noprint">${backBtn(t('fac.modify'))}</div>${invBody(f,true)}<div id="err" class="note bad noprint" role="alert" hidden></div><button id="em" class="noprint">${t(DV?'dv.emit':AVd?'av.emit':'fac.emit')}</button><span class="mute noprint">${t(DV?'dv.lock':AVd?'av.lock':'fac.lock')}</span>`;
+ wireBack(()=>AVd?nav('inv','aform',f.factureId):nav('inv','form'));$('#em').onclick=async()=>{const x=await facEmit(f);if(x)err(x)}}
 const canShareFiles=()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File([''],'a.pdf',{type:'application/pdf'})]}))}catch{return false}};
 const relPhone=v=>{let d=String(v||'').replace(/[^\d+]/g,'');if(!d)return'';if(d[0]==='+')d=d.slice(1);else if(d.startsWith('00'))d=d.slice(2);else if(d[0]==='0'&&d.length===10)d='212'+d.slice(1);d=d.replace(/\D/g,'');return d.length>=8&&d.length<=15?d:''};
 const relMsg=(f,r)=>{const c=f.cl||{},d=f.echeance?pd(f.echeance):null,late=d?Math.floor((pd(localIso())-d)/DAY):0,nm=c.nom||'',base=[nm,f.numero,fmtFr(pd(f.date)),dhxFr(f.total),dhxFr(r)];
@@ -67,13 +67,14 @@ const recPending=r=>{let n=0,d=r.next;const td=localIso();while(d<=td&&n<24){n++
 const recDue=()=>(db.recurrentes||[]).filter(r=>!r.pause&&r.next<=localIso()).sort((a,b)=>a.next<b.next?-1:a.next>b.next?1:0);
 const recTotal=r=>r.lignes.reduce((s,x)=>s+lineCts(x.qm,x.p),0);
 const recDraft=r=>({...facDupO(r),dup:'',recId:r.id,recDate:r.next});
-function invFiche(m){const f=db.documents.find(x=>x.id===route.arg&&x.type==='facture');if(!f)return nav('inv');const e=f.ent,c=f.cl,r=reste(f),p=paye(f),ann=f.statut==='annulee',rc=(db.recurrentes||[]).find(x=>x.src===f.numero);
+function invFiche(m){const f=db.documents.find(x=>x.id===route.arg&&x.type==='facture');if(!f)return nav('inv');const e=f.ent,c=f.cl,r=reste(f),p=paye(f),ann=f.statut==='annulee',AL=(db.avoirs||[]).filter(a=>a.factureId===f.id),at=avTot(f),rf=Math.max(0,p-(f.total-at)),rc=(db.recurrentes||[]).find(x=>x.src===f.numero);
  const ln=(k,v)=>v?`<div>${t(k)} : ${esc(v)}</div>`:'';
  m.innerHTML=`<div class="noprint">${backBtn(t('fac.back'))}</div>
 ${invBody(f)}
-${f.devisId&&(db.devis||[]).some(x=>x.id===f.devisId)?`<div class="note noprint">${t('dv.src',esc((db.devis.find(x=>x.id===f.devisId)||{}).numero||''))}</div>`:''}<div class="card noprint"><div class="row"><span>${t('fac.paid')}</span><b>${dhx(p)}</b></div><div class="row"><span>${t('fac.rest')}</span><b>${dhx(r)}</b></div>${ann?`<span class="chip bad">${t('fac.s.annulee')}</span>`:r===0?`<span class="chip">${t('fac.s.payee')}</span>`:''}</div>
+${f.devisId&&(db.devis||[]).some(x=>x.id===f.devisId)?`<div class="note noprint">${t('dv.src',esc((db.devis.find(x=>x.id===f.devisId)||{}).numero||''))}</div>`:''}<div class="card noprint"><div class="row"><span>${t('fac.paid')}</span><b>${dhx(p)}</b></div>${at>0?`<div class="row"><span>${t('av.row')}</span><b>−${dhx(at)}</b></div>`:''}<div class="row"><span>${t('fac.rest')}</span><b>${dhx(r)}</b></div>${ann?`<span class="chip bad">${t('fac.s.annulee')}</span>`:r===0?`<span class="chip">${t(at>0&&p<f.total?'av.s.solde':'fac.s.payee')}</span>`:''}</div>
+${rf>0&&!ann?`<div class="note noprint">${t('av.refund',dhx(rf))}</div>`:''}${AL.length?`<div class="card noprint"><b>${t('av.card')}</b>${AL.map(a=>`<div class="row"><button class="sec" data-av="${a.id}">${esc(a.numero)}</button><span>${dhx(a.total)}${a.statut==='annulee'?' · '+t('fac.s.annulee'):''}</span></div>`).join('')}</div>`:''}
 <div id="err" class="note bad noprint" role="alert" hidden></div>
-${!ann&&r>0?`<button id="fe" class="noprint">${t('fac.enc')}</button>`:''}${!ann&&r>0?`<button id="frl" class="sec noprint">${t('fac.rel')}</button><div id="rlbox" class="card noprint" hidden></div>`:''}<button id="fdup" class="sec noprint">${t('fac.dup')}</button>${ann?'':rc?`<div class="note ok noprint">${t('rec.on',t(rc.freq==='T'?'rec.f.T':'rec.f.M'))}</div>`:`<button id="frp" class="sec noprint">${t('rec.btn')}</button><div id="rpbox" class="card noprint" hidden></div>`}<button id="fp" class="sec noprint">${t('fac.print')}</button><button id="fpdf" class="sec noprint">${t('fac.pdf')}</button>${canShareFiles()?`<button id="fsh" class="sec noprint">${t('fac.share')}</button>`:''}${ann?'':`<button id="fx" class="sec noprint">${t('fac.cancel')}</button>`}`;
+${!ann&&r>0?`<button id="fe" class="noprint">${t('fac.enc')}</button>`:''}${!ann&&r>0?`<button id="frl" class="sec noprint">${t('fac.rel')}</button><div id="rlbox" class="card noprint" hidden></div>`:''}${!ann&&f.total-at>0?`<button id="fav" class="sec noprint">${t('av.create')}</button>`:''}<button id="fdup" class="sec noprint">${t('fac.dup')}</button>${ann?'':rc?`<div class="note ok noprint">${t('rec.on',t(rc.freq==='T'?'rec.f.T':'rec.f.M'))}</div>`:`<button id="frp" class="sec noprint">${t('rec.btn')}</button><div id="rpbox" class="card noprint" hidden></div>`}<button id="fp" class="sec noprint">${t('fac.print')}</button><button id="fpdf" class="sec noprint">${t('fac.pdf')}</button>${canShareFiles()?`<button id="fsh" class="sec noprint">${t('fac.share')}</button>`:''}${ann?'':`<button id="fx" class="sec noprint">${t('fac.cancel')}</button>`}`;
  wireBack(()=>nav('inv'));$('#fp').onclick=()=>{holdLock();printDoc(f.numero?tf('fac.title')+' '+f.numero:tf('fac.title'))};
  const mkPdf=()=>{const r=pdfFacture(f);if(r.lossy)err(t('fac.pdf.lossy'));return new Blob([r.bytes],{type:'application/pdf'})};
  $('#fpdf').onclick=()=>{holdLock();const blob=mkPdf(),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=pdfName(f);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
@@ -82,6 +83,8 @@ ${!ann&&r>0?`<button id="fe" class="noprint">${t('fac.enc')}</button>`:''}${!ann
   const mk=async fr=>{db.recurrentes.push({id:uid(),src:f.numero,freq:fr,next:recFirst(f,fr),jour:pd(f.date).getDate(),pause:false,clientId:f.clientId,nom:(f.cl&&f.cl.nom)||'',activiteId:f.activiteId,mode:f.mode||'',ech:f.echeance?Math.round((pd(f.echeance)-pd(f.date))/DAY):0,lignes:f.lignes.map(x=>({d:x.d,qm:x.qm,p:x.p})),cree:nowIso()});log(t('log.rec.add',f.numero));await persist();invFiche(m)};
   $('#rpm').onclick=()=>mk('M');$('#rpt').onclick=()=>mk('T')};
  $('#fdup').onclick=()=>{route.fd=facDup(f);nav('inv','form')};
+ if($('#fav'))$('#fav').onclick=()=>{route.av=null;nav('inv','aform',f.id)};
+ m.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>nav('inv','afiche',b.dataset.av));
  if($('#frl'))$('#frl').onclick=()=>{const bx=$('#rlbox');if(!bx.hidden){bx.hidden=true;return}const msg=relMsg(f,r),ph=relPhone(c.tel),ml=(c.mail||'').trim();
   bx.innerHTML=`<b>${t('rel.title')}</b><p class="mute">${t('rel.hint')}</p><textarea id="rlt" rows="9">${esc(msg)}</textarea>${ph||ml?'':`<p class="mute">${t('rel.nocontact')}</p>`}${ph?`<button id="rlw">${t('rel.wa')}</button>`:''}${ml?`<button id="rlm" class="sec">${t('rel.mail')}</button>`:''}<button id="rlc" class="sec">${t('rel.copy')}</button><span id="rls" class="mute" role="status"></span>`;bx.hidden=false;
   const tx=()=>$('#rlt').value;
@@ -117,3 +120,51 @@ ${d.statut==='facture'?`<div class="note ok noprint">${t('dv.linked',esc(d.facNu
  const mkPdf=()=>{const r=pdfFacture(d);if(r.lossy)err(t('fac.pdf.lossy'));return new Blob([r.bytes],{type:'application/pdf'})};
  $('#dpdf').onclick=()=>{holdLock();const blob=mkPdf(),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=pdfName(d);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
  if($('#dsh'))$('#dsh').onclick=async()=>{holdLock();try{await navigator.share({files:[new File([mkPdf()],pdfName(d),{type:'application/pdf'})],title:t('fac.no',d.numero)})}catch{}}}
+
+/* ---- avoirs (V2.1.32) : réduisent le reste à payer, sans toucher aux encaissements ni aux déclarations ---- */
+const avSorted=()=>(db.avoirs||[]).slice().sort((x,y)=>y.annee-x.annee||y.seq-x.seq);
+const avLines=A=>A.l.map(x=>({d:x.d,q:x.q,p:x.p}));
+function avList(m){const L=avSorted();
+ m.innerHTML=`${backBtn(t('fac.back'))}<h1>${t('av.t')}</h1><div class="note">${t('av.hint')}</div>
+<ul class="list">${L.length?L.map(a=>`<li class="card item ${a.statut==='annulee'?'cancelled':''}" data-a="${a.id}" role="button" tabindex="0"><div class="l1"><b>${esc(a.numero)}</b><b class="amt">${dhx(a.total)}</b></div><div class="l2"><span>${esc(a.cl.nom)} · ${fmt(pd(a.date))}</span>${a.statut==='annulee'?`<span class="chip bad">${t('fac.s.annulee')}</span>`:`<span class="chip">${esc(a.factNum)}</span>`}</div></li>`).join(''):`<li class="card"><b>${t('av.empty')}</b><p class="mute">${t('av.empty.t')}</p></li>`}</ul>`;
+ wireBack(()=>nav('inv'));
+ m.querySelectorAll('[data-a]').forEach(li=>{const go=()=>nav('inv','afiche',li.dataset.a);li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}
+function avForm(m){const f=db.documents.find(x=>x.id===(route.arg||(route.av&&route.av.fid))&&x.type==='facture');if(!f||f.statut==='annulee')return nav('inv');
+ const prior=avTot(f),rem=f.total-prior,today=localIso();
+ if(!route.av||route.av.fid!==f.id)route.av={fid:f.id,date:today,motif:'',l:prior?[{d:'',q:'1',p:''}]:f.lignes.map(x=>({d:x.d,q:String(x.qm/1000).replace('.',','),p:(x.p/100).toFixed(2).replace('.',',')}))};
+ const A=route.av,tot=()=>A.l.reduce((s,x)=>{const q=parseQm(x.q),p=parseCts(x.p);return s+(q&&p?lineCts(q,p):0)},0);
+ m.innerHTML=`${backBtn(t('back'))}<h1>${t('av.new')}</h1><div class="note">${t('av.rem',esc(f.numero),dhx(rem))}</div><div class="card">
+<label>${t('fac.date')}<input id="a_date" type="date" value="${esc(A.date)}" min="${esc(f.date)}" max="${today}"></label>
+<label>${t('av.motif.l')}<input id="a_mot" type="text" maxlength="200" value="${esc(A.motif)}"></label></div>
+${A.l.map((x,i)=>`<div class="card"><b>${t('fac.line',i+1)}</b><label>${t('fac.desc')}<input data-i="${i}" data-l="d" type="text" maxlength="200" value="${esc(x.d)}"></label><label>${t('fac.qty')}<input data-i="${i}" data-l="q" type="text" inputmode="decimal" value="${esc(x.q)}"></label><label>${t('fac.pu')}<input data-i="${i}" data-l="p" type="text" inputmode="decimal" placeholder="1500,00" value="${esc(x.p)}"></label>${A.l.length>1?`<button class="sec" data-rm="${i}">${t('fac.rm')}</button>`:''}</div>`).join('')}
+<button class="sec" id="al">${t('fac.addline')}</button>
+<div class="card"><div class="row"><b>${t('fac.total')}</b><b id="atot">${dhx(tot())}</b></div><span class="mute">${t('av.lock')}</span><div id="err" class="note bad" role="alert" hidden></div><button id="sv">${t('fac.preview')}</button></div>`;
+ wireBack(()=>{route.av=null;nav('inv','fiche',f.id)});
+ $('#a_date').onchange=e=>{A.date=e.target.value};$('#a_mot').oninput=e=>{A.motif=e.target.value};
+ m.querySelectorAll('[data-l]').forEach(el=>el.oninput=()=>{A.l[+el.dataset.i][el.dataset.l]=el.value;$('#atot').textContent=dhx(tot())});
+ m.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{A.l.splice(+b.dataset.rm,1);avForm(m)});
+ $('#al').onclick=()=>{if(A.l.length<30){A.l.push({d:'',q:'1',p:''});avForm(m)}};
+ $('#sv').onclick=()=>{A.date=$('#a_date').value;A.motif=$('#a_mot').value;const r=avDraft(A,f);if(r.e)return err(r.e);route.fdraft=r.f;nav('inv','apercu')}}
+function avDraft(A,f){const d=A.date,today=localIso(),e=db.entreprise;if(!e.nom)return{e:t('fac.m.ent')};if(!e.ice)return{e:t('fac.e.ice')};
+ if(!/^\d{4}-\d\d-\d\d$/.test(d)||d>today||isNaN(pd(d)))return{e:t('fac.e.date')};if(d<f.date)return{e:t('av.e.date',fmt(pd(f.date)))};
+ const mot=(A.motif||'').trim();if(!mot)return{e:t('av.e.motif')};
+ const y=+d.slice(0,4),last=(db.avoirs||[]).filter(x=>x.annee===y).reduce((s,x)=>x.date>s?x.date:s,'');if(d<last)return{e:t('fac.e.chrono',fmt(pd(last)))};
+ const lignes=[];for(const x of A.l){const q=parseQm(x.q),p=parseCts(x.p),dd=x.d.trim();if(!dd)return{e:t('fac.e.desc')};if(!q)return{e:t('fac.e.qty')};if(!p)return{e:t('enc.e.montant')};lignes.push({d:dd,qm:q,p})}
+ const total=lignes.reduce((s,x)=>s+lineCts(x.qm,x.p),0);if(total<=0||total>99999999999)return{e:t('enc.e.montant')};
+ const rem=f.total-avTot(f);if(total>rem)return{e:t('av.e.over',dhx(rem))};
+ return{f:{type:'avoir',annee:y,date:d,factureId:f.id,factNum:f.numero,factDate:f.date,motif:mot,clientId:f.clientId,activiteId:f.activiteId,lignes,total,statut:'emis',annule:null,cl:{...f.cl},ent:{...e}}}}
+async function avEmit(dr){db.avoirs=db.avoirs||[];const f=db.documents.find(x=>x.id===dr.factureId);if(!f||f.statut==='annulee')return t('av.e.gone');
+ const same=db.avoirs.filter(x=>x.annee===dr.annee),last=same.reduce((s,x)=>x.date>s?x.date:s,'');if(dr.date<last)return t('fac.e.chrono',fmt(pd(last)));
+ const rem=f.total-avTot(f);if(dr.total>rem)return t('av.e.over',dhx(rem));
+ const seq=1+same.reduce((s,x)=>Math.max(s,x.seq),0),a={...dr,id:uid(),seq,numero:'AV-'+dr.annee+'-'+String(seq).padStart(3,'0'),cree:nowIso()};
+ db.avoirs.push(a);log(t('log.av.add',a.numero,f.numero));await persist();route.av=null;route.fdraft=null;nav('inv','afiche',a.id);return null}
+function avFiche(m){const a=(db.avoirs||[]).find(x=>x.id===route.arg);if(!a)return nav('inv','alist');const ann=a.statut==='annulee';
+ m.innerHTML=`<div class="noprint">${backBtn(t('av.back'))}</div>${invBody(a)}<div id="err" class="note bad noprint" role="alert" hidden></div>
+<button id="agf" class="noprint">${t('av.b.gof')}</button><button id="ap" class="sec noprint">${t('fac.print')}</button><button id="apdf" class="sec noprint">${t('fac.pdf')}</button>${canShareFiles()?`<button id="ash" class="sec noprint">${t('fac.share')}</button>`:''}${ann?'':`<button id="ax" class="sec noprint">${t('av.cancel')}</button>`}`;
+ wireBack(()=>nav('inv','alist'));
+ $('#agf').onclick=()=>nav('inv','fiche',a.factureId);
+ $('#ap').onclick=()=>{holdLock();printDoc(tf('av.title')+' '+a.numero)};
+ const mkPdf=()=>{const r=pdfFacture(a);if(r.lossy)err(t('fac.pdf.lossy'));return new Blob([r.bytes],{type:'application/pdf'})};
+ $('#apdf').onclick=()=>{holdLock();const blob=mkPdf(),l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download=pdfName(a);document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(l.href),4000)};
+ if($('#ash'))$('#ash').onclick=async()=>{holdLock();try{await navigator.share({files:[new File([mkPdf()],pdfName(a),{type:'application/pdf'})],title:t('fac.no',a.numero)})}catch{}};
+ if($('#ax'))$('#ax').onclick=()=>confirmBox(m,t('av.cancel.c'),t('av.cancel.yes'),async()=>{a.statut='annulee';a.annule=nowIso();log(t('log.av.cancel',a.numero));await persist();viewApp()})}

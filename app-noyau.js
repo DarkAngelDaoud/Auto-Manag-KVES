@@ -9,7 +9,7 @@ const nowIso=()=>new Date().toISOString();
 
 /* ---- Données et règles légales (modifiables). Montants des opérations en CENTIMES (entiers) ; règles légales en DH. ---- */
 const defaultDb=()=>({v:2,params:JSON.parse(JSON.stringify(DONNEES.params)),
- activites:[],clients:[],prestations:[],taches:[],documents:[],entreprise:{nom:'',adresse:'',ice:'',idae:'',fisc:'',tpro:'',tel:'',mail:'',iban:'',tva:tf('fac.tva.def'),cond:tf('fac.cond.def')},logos:{},verifie:{},encaissements:[],depenses:[],recurrentes:[],devis:[],catDep:['mat','log','trans','tel','cot','four','form','autre'].map(k=>({id:k,nom:t('dep.c.'+k)})),declarations:[],journal:[{d:nowIso(),e:t('log.create')}],lastBackup:null});
+ activites:[],clients:[],prestations:[],taches:[],documents:[],entreprise:{nom:'',adresse:'',ice:'',idae:'',fisc:'',tpro:'',tel:'',mail:'',iban:'',tva:tf('fac.tva.def'),cond:tf('fac.cond.def')},logos:{},verifie:{},encaissements:[],depenses:[],recurrentes:[],devis:[],avoirs:[],catDep:['mat','log','trans','tel','cot','four','form','autre'].map(k=>({id:k,nom:t('dep.c.'+k)})),declarations:[],journal:[{d:nowIso(),e:t('log.create')}],lastBackup:null});
 function norm(d){const D=defaultDb();d.v=2;for(const k of Object.keys(D))if(d[k]===undefined)d[k]=D[k];for(const k of Object.keys(D.params))if(d.params[k]===undefined)d.params[k]=D.params[k];return d}
 const log=e=>db.journal.push({d:nowIso(),e});
 async function persist(creating){const run=async()=>{const cur=await kvGet('vault');if(!cur&&!creating){viewConflict();throw new Error('conflict')}if(cur){let u;try{u=JSON.parse(cur).updated}catch{}if(u!==vault.updated){viewConflict();throw new Error('conflict')}}   // une autre fenêtre a écrit entre-temps : on n'écrase jamais
@@ -102,7 +102,8 @@ const encClient=id=>db.encaissements.filter(e=>!e.annule&&e.clientId===id&&yearO
 const factClient=id=>db.documents.filter(x=>x.type==='facture'&&!x.annule&&x.clientId===id&&x.annee===yr()&&((db.activites.find(a=>a.id===x.activiteId)||{}).cat||'services')==='services').reduce((a,x)=>a+x.total,0);
 function clState(c){const s=encClient(c.id),S=db.params.seuilClient*100,pct=S?s/S*100:0;return{s,pct,over:s>S,alert:pct>=db.params.alerte}}
 const paye=f=>db.encaissements.filter(e=>!e.annule&&e.factureId===f.id).reduce((s,e)=>s+e.montant,0);
-const reste=f=>f.statut==='annulee'?0:Math.max(0,f.total-paye(f));
+const avTot=f=>(db.avoirs||[]).filter(a=>a.factureId===f.id&&a.statut!=='annulee').reduce((s,a)=>s+a.total,0);
+const reste=f=>f.statut==='annulee'?0:Math.max(0,f.total-avTot(f)-paye(f));
 const unpaid=(key,id)=>db.documents.filter(d=>d[key]===id&&d.type==='facture'&&d.statut!=='annulee'&&reste(d)>0);
 const parseQm=s=>{s=normNum(s).replace(/[\s  ]/g,'').replace(',','.');if(!/^\d{1,6}(\.\d{1,3})?$/.test(s))return null;const q=Math.round(parseFloat(s)*1000);return q>0?q:null};
 const lineCts=(qm,p)=>Math.round(qm*p/1000);

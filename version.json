@@ -1,1 +1,1 @@
-{"v":"2.1.31","notes":["Nouveau : « Transformer en facture » sur un devis accepté. La facture s'ouvre préremplie (client, activité, lignes) ; tu choisis l'échéance puis tu l'émets. Le devis passe à « Facturé » et garde le lien vers la facture, qui indique de quel devis elle est issue."]}
+{"v":"2.1.32","notes":["Nouveau : les factures d'avoir. Sur une facture émise, « Créer un avoir » (total ou partiel, avec motif) : numéro AV-AAAA-001, PDF, annulation possible. L'avoir réduit le reste à payer de la facture ; il ne modifie ni tes encaissements ni tes déclarations."]}
