@@ -29,7 +29,7 @@ await reset();await enc(2026,19900000);T('juste sous le plafond : pas de dépass
 await reset();await P.evaluate(()=>{db.params.anneeInscription=2025;db.lastBackup=nowIso();nav('home')});await P.waitForSelector('#m .note.bad');
 T('l\'accueil affiche l\'alerte avec sa référence',(await P.textContent('#m')).includes('loi 114-13, art. 8'));
 // 4. écran Références légales
-await P.evaluate(()=>nav('more','regles'));await P.waitForSelector('#ai');
+await P.evaluate(()=>{REGLES.push({id:'tst',ok:0,t:'Règle de test à vérifier',s:'test'});nav('more','regles')});await P.waitForSelector('#ai');
 const nOk=await P.evaluate(()=>REGLES.filter(r=>r.ok).length),nChk=await P.evaluate(()=>REGLES.filter(r=>!r.ok).length);
 T('toutes les règles sont affichées',(await P.locator('#m .card').count())===nOk+nChk+1);
 T('cases « Je l\'ai vérifié » seulement sur les règles à vérifier',(await P.locator('[data-r]').count())===nChk);
