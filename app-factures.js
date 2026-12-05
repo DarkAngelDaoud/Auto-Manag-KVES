@@ -97,7 +97,8 @@ ${!ann&&r>0?`<button id="fe" class="noprint">${t('fac.enc')}</button>`:''}${!ann
 
 /* ---- devis (V2.1.30) : document commercial, hors comptabilité ---- */
 const dvExp=d=>d.statut==='envoye'&&d.valid<localIso();
-const dvRel=d=>{if(d.statut!=='envoye')return false;const td=localIso(),dd=(a,b)=>Math.floor((pd(a)-pd(b))/DAY);if(d.relanceLe&&dd(td,d.relanceLe)<7)return false;return dd(td,d.date)>=7||dd(d.valid,td)<7};
+const dvDd=(a,b)=>Math.floor((pd(a)-pd(b))/DAY),dvQuiet=d=>!!d.relanceLe&&dvDd(localIso(),d.relanceLe)<7,dvSoon=d=>d.statut==='envoye'&&dvDd(d.valid,localIso())<7;
+const dvRel=d=>d.statut==='envoye'&&!dvQuiet(d)&&(dvDd(localIso(),d.date)>=7||dvSoon(d)),dvSuivi=d=>dvSoon(d)&&!dvQuiet(d);
 const dvRelMsg=d=>{const c=d.cl||{};return tf(dvExp(d)?'dv.rel.exp':'dv.rel.soft',c.nom||'',d.numero,fmtFr(pd(d.date)),dhxFr(d.total),fmtFr(pd(d.valid)),(d.ent&&d.ent.nom)||'')};
 const dvSorted=()=>(db.devis||[]).slice().sort((x,y)=>y.annee-x.annee||y.seq-x.seq);
 const dvFac=d=>d.statut==='facture'?db.documents.find(x=>x.id===d.factureId):null,dvRedo=d=>d.statut==='accepte'||(d.statut==='facture'&&(()=>{const f=dvFac(d);return !f||f.statut==='annulee'})());

@@ -1,0 +1,25 @@
+// Tests V2.1.38 : carte « Devis à suivre » sur l'accueil. Lancés par run.js
+const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=0,ko=0;const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();
+const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto(BASE+'index.html');
+await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
+const home=async()=>{await p.evaluate(()=>{nav('home')});await p.waitForTimeout(150)};
+const set=async L=>{await p.evaluate(L=>{const f=x=>{const d=new Date();d.setDate(d.getDate()+x);return isoOf(d)};db.devis=L.map((o,i)=>({id:'d'+i,numero:'D-2026-00'+(i+1),annee:2026,seq:i+1,date:f(o.a??-1),valid:f(o.v),statut:o.s||'envoye',total:100000,cl:{nom:'X'},ent:{},lignes:[],...(o.r!==undefined?{relanceLe:f(o.r)}:{})}))},L)};
+await home();T('aucun devis : pas de carte',await p.locator('#dvh').count()===0);
+await set([{v:60,a:-30}]);await home();T('devis en attente depuis 30 jours mais valable 60 jours : pas de carte (seule l\'expiration compte)',await p.locator('#dvh').count()===0);
+await set([{v:3}]);await home();
+T('devis expirant sous 7 jours : carte, singulier',await p.locator('#dvh').count()===1&&(await p.textContent('#dvh')).includes('1 devis à suivre'));
+await set([{v:3},{v:-2},{v:5,s:'accepte'},{v:-9,s:'refuse'},{v:2,s:'facture'}]);await home();
+const tx=await p.textContent('#dvh');
+T('2 devis à suivre (expirant + expiré) ; accepté, refusé, facturé exclus',tx.includes('2 devis à suivre'));
+T('date d\'expiration la plus proche = le devis expiré',await p.evaluate(()=>{const f=x=>{const d=new Date();d.setDate(d.getDate()+x);return fmt(pd(isoOf(d)))};return document.querySelector('#dvh').textContent.includes(f(-2))}));
+await set([{v:3,r:-3},{v:-2,r:-8}]);await home();
+T('relancé il y a 3 jours : exclu ; relancé il y a 8 jours : compté',(await p.textContent('#dvh')).includes('1 devis à suivre'));
+T('cohérence avec la pastille : devis expirant non relancé = à relancer',await p.evaluate(()=>db.devis.filter(dvSuivi).every(dvRel)));
+await p.click('#dvh');await p.waitForSelector('#da');
+T('appui sur la carte : ouvre Mes devis',await p.evaluate(()=>route.tab==='inv'||!!document.querySelector('#da')));
+await p.evaluate(()=>nav('home'));await p.waitForTimeout(150);
+T('aucun effet sur encaissements, documents et déclarations',await p.evaluate(()=>db.encaissements.length===0&&db.documents.length===0&&(db.declarations||[]).length===0));
+T('aucune erreur JS/CSP',errs.length===0);if(errs.length)console.log(errs);
+console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();

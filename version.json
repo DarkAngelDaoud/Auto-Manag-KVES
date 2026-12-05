@@ -1,1 +1,1 @@
-{"v":"2.1.37","notes":["Mon année : nouvelle carte « Devis de l'année » (nombre de devis, montant proposé, acceptés ou facturés, taux d'acceptation, en attente), en lecture seule et séparée du chiffre d'affaires. Aucun effet sur les encaissements, les déclarations ni les calculs."]}
+{"v":"2.1.38","notes":["Accueil : carte « Devis à suivre » quand des devis en attente expirent dans moins de 7 jours ou sont expirés (masquée sinon, ni relancés depuis moins de 7 jours) ; un appui ouvre Mes devis. Aucun effet sur les encaissements, les déclarations ni les calculs."]}
