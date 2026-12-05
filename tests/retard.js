@@ -18,6 +18,10 @@ T('carte Retard : aucun résultat tant que vide',/\S/.test(await P.textContent('
 await P.fill('#lt_imp','4000');await P.fill('#lt_jd','10');
 await until(P,()=>document.querySelectorAll('#lo .row').length===1);
 T('carte Retard : ligne majoration affichée (200 DH)',/200/.test(await P.textContent('#lo .row b')));
-for(const l of ['en','ar','ary'])T('clés lt.* présentes en '+l,await P.evaluate(l=>['lt.title','lt.warn','lt.amo'].every(k=>LANGS[l][k]),l));
+// carte déclaration en retard
+await P.evaluate(()=>{const y=new Date().getFullYear();db.encaissements.push({id:'e-r1',date:y+'-02-10',montant:400000,annule:null,clientId:null,mode:'vir',note:'',cree:nowIso()});});
+await P.evaluate(()=>nav('more','decl'));await P.waitForSelector('.card .chip');
+T('déclaration en retard : ligne « majoration estimée » affichée',await P.evaluate(()=>document.querySelectorAll('.chip.bad').length>0&&/estimée/.test(document.querySelector('#m').textContent)));
+T('clé dc.est présente',await P.evaluate(()=>!!LANGS.fr['dc.est']));for(const l of ['en','ar','ary'])T('clés lt.* présentes en '+l,await P.evaluate(l=>['lt.title','lt.warn','lt.amo'].every(k=>LANGS[l][k]),l));
 T('aucune erreur JS',errs.length===0);if(errs.length)console.log(errs);
 console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();

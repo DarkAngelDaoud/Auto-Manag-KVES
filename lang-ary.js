@@ -42,6 +42,7 @@ LANGS.ary={
 "more.demo": "M3tayat dyal t-tajriba",
 "more.upd": "7eddeth l-nskha {0}",
 "more.sim": "Mo7akii d d-dariba + l-ichtirak",
+"dc.est": "Ziyada t9diria dyal t-t7ir ({0} iyam)",
 "lt.title": "T-t7ir: t9dir l-ghramat",
 "lt.warn": "Ghir t9dir, 3la hsab n-noss9 li f Qwa3id 9anounia. S-stor ma kaytjem3ouch: t2akked m3a l-guichet wach kaytraklemou. Plafond dyal ziyada f cotisation maladie: cotisation dyal chhar wa7ed f l-3am (dkhlha bach t-tabbe9ha).",
 "lt.imp": "D-dariba li khassek (DH)",

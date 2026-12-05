@@ -210,6 +210,7 @@ LANGS.en={
 "sm.net": "Left for you",
 "sm.pct": "That is {0} % of your turnover taken.",
 "sm.none": "Enter an amount to see the result.",
+"dc.est": "Estimated late surcharge ({0} days late)",
 "lt.title": "Late: penalty estimate",
 "lt.warn": "Estimate only, based on the texts cited in Legal rules. The lines are not added together: confirm with your office whether they stack. Health contribution surcharge cap: one month of contribution per year (enter it to apply it).",
 "lt.imp": "Tax due (DH)",
