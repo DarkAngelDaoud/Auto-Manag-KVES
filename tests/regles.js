@@ -16,8 +16,8 @@ T('ICE : règle vérifiée, non obligatoire (145-XI)',R.ice.ok===1&&R.ice.s.incl
 const need=['rad2','dep','lib','tva','tp','elig','loc','insc','mail','tel','cess','att','ctl'];
 T('13 règles ajoutées présentes et vérifiées',need.every(i=>R.ids.includes(i))&&await p.evaluate(n=>n.every(i=>REGLES.find(r=>r.id===i).ok===1&&REGLES.find(r=>r.id===i).s),need));
 const pg=await p.evaluate(()=>document.body.textContent);
-T('écran : sections affichées, pas de titre « À vérifier » vide',pg.includes('Vérifié d\'après les textes fournis')&&!pg.includes('À vérifier')&&(await p.locator('[data-r]').count())===0);
+T('écran : section « À vérifier » avec les 4 règles de cotisation non confirmées (cs, csp, csr, csm)',pg.includes('Vérifié d\'après les textes fournis')&&pg.includes('À vérifier')&&(await p.locator('[data-r]').count())===4&&await p.evaluate(()=>['cs','csp','csr','csm'].every(i=>REGLES.find(r=>r.id===i).ok===0)));
 T('écran : textes sourcés visibles (ADC450, SIMPL, 43-4°)',pg.includes('ADC450')&&pg.includes('SIMPL')&&pg.includes('43-4'));
-T('aucune règle de calcul modifiée (taux, plafonds, barème)',await p.evaluate(()=>{const g=id=>REGLES.find(r=>r.id===id);return db.params.taux===1&&db.params.plafond===200000&&db.params.tauxCommerce===0.5&&db.params.plafondCommerce===500000&&g('dcx').t.includes('3 600')&&g('cl').ok===1}));
+T('aucune règle de calcul modifiée (taux, plafonds, barème)',await p.evaluate(()=>{const g=id=>REGLES.find(r=>r.id===id);return db.params.taux===1&&db.params.plafond===200000&&db.params.tauxCommerce===0.5&&db.params.plafondCommerce===500000&&g('dcx').t.includes('3 600')&&g('dcx').ok===1&&g('imm').ok===1&&g('dc').ok===1&&g('cl').ok===1}));
 T('aucune erreur JS/CSP',errs.length===0);if(errs.length)console.log(errs);
 console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();
