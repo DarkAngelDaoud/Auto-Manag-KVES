@@ -1,7 +1,7 @@
 'use strict';
 /* Auto Manag KVES · signé KVES · constantes et règles légales par défaut (modifiables dans l'application : Plus, Règles légales). Règles légales en DH ; montants des opérations en centimes. */
 const APP_URL='https://darkangeldaoud.github.io/Auto-Manag-KVES/';
-const APP_VERSION='2.1.20',PW_ITER=600000,RK_ITER=100000,AUTOLOCK_MS=5*60*1000,DAY=864e5;
+const APP_VERSION='2.1.21',PW_ITER=600000,RK_ITER=100000,AUTOLOCK_MS=5*60*1000,DAY=864e5;
 const DONNEES={params:{taux:1,plafond:200000,tauxCommerce:0.5,plafondCommerce:500000,alerte:80,seuilClient:80000,plafondGlobal:0,retenue:30,penalite:100,alerteJours:7,periodicite:'T',
  echeances:[{t:'T1',l:'Janvier à mars',md:'04-30'},{t:'T2',l:'Avril à juin',md:'07-31'},{t:'T3',l:'Juillet à septembre',md:'10-31'},{t:'T4',l:'Octobre à décembre',md:'01-31'}]}};
 
@@ -26,6 +26,7 @@ const REGLES=[
 {id:'csr',ok:1,t:"Régularisation annuelle : avant la dernière déclaration de l'année, tu régularises le droit complémentaire réellement dû pour l'année, en tenant compte des montants déjà payés.",s:'Décret 2-21-928, art. 6 ; CGI, art. 82 bis'},
 {id:'imm',ok:1,t:"Date d'effet de l'immatriculation à la sécurité sociale : le premier jour du mois qui suit celui où tu dois présenter ta première déclaration de chiffre d'affaires.",s:'Décret 2-21-928, art. 2 (modifié par 2-22-208)'},
 {id:'csm',ok:1,t:"Retard de versement de la cotisation d'assurance maladie : majoration de 1 % par mois de retard, dans la limite du montant d'un mois de cotisation par an (texte de la loi relu et confirmé). Les modalités pratiques pour l'auto-entrepreneur relèvent d'un arrêté que l'appli n'a pas : le montant exact se confirme auprès de ton guichet.",s:'Loi 98-15, art. 27 ; décret 2-21-928, art. 7'},
+{id:'amd',ok:1,t:"Amendes de la loi 98-15 : 1 000 à 5 000 DH si tu ne demandes pas ton immatriculation à la CNSS dans les délais légaux ; 200 à 2 000 DH pour chaque cotisation non versée dans les délais légaux. En cas de récidive, ces amendes sont doublées.",s:'Loi 98-15, art. 31 et 35'},
 {id:'ice',ok:0,t:"ICE sur les factures : l'article 145 du CGI exige l'ICE du vendeur et de l'acheteur sur les factures (amende de 100 DH par omission ou inexactitude, art. 198 ter), mais son paragraphe XI écarte l'auto-entrepreneur de cet article, sauf l'adresse e-mail (145-X). L'obligation n'est donc pas confirmée pour toi. Par prudence, l'appli affiche ton ICE et celui du client sur la facture : renseigne-les chaque fois que tu les as.",s:'CGI, art. 145-III, 145-VIII, 145-XI, 198 ter ; à confirmer auprès de ton guichet'},
 {id:'cum',ok:0,t:"Cumul de plusieurs catégories d'activités (services et commerce) : les textes consultés (CGI art. 42 ter, loi 114-13) fixent 200 000 DH pour les services et 500 000 DH pour le commerce, l'industrie et l'artisanat, sans préciser un plafond global pour un cumul des deux. L'appli suit chaque catégorie séparément ; si tu cumules, confirme la règle auprès de ton guichet. Si on te confirme un plafond global, saisis-le dans Règles légales (0 = aucun) : l'appli t'alertera.",s:'CGI, art. 42 ter-II-A ; à confirmer auprès de ton guichet'}
 ];
