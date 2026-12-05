@@ -25,7 +25,7 @@ await p.fill('#c_n','assurance');await p.click('#sv');T('doublon refusé',await 
 T('catégorie utilisée non retirable',await p.evaluate(()=>!document.querySelector('[data-r="trans"]')));
 await p.click('[data-r]>>nth=0').catch(()=>{});
 // impôt inchangé par les dépenses
-T('impôt non réduit par les dépenses',await p.evaluate(()=>taxe(encPeriode(new Date().getFullYear(),0)).total===1000000000));
+T('impôt non réduit par les dépenses',await p.evaluate(()=>taxe(encPeriode(new Date().getFullYear(),0)).total===1000));
 // persistance + accueil
 await p.reload();await p.fill('#upw','Phrase-test-2026!');await p.click('#ugo');await p.waitForSelector('nav');
 T('dépenses persistantes',await p.evaluate(()=>db.depenses.length===2&&db.depenses.filter(d=>d.annule).length===1));

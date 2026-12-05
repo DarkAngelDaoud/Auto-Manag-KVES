@@ -5,9 +5,8 @@ const SRC=path.resolve(__dirname,'..');let ok=0,ko=0;const T=(n,c)=>{console.log
 const TOOL=process.env.KVES_OUTIL||path.resolve(SRC,'..','OUTIL-PRIVE','SIGNER-KVES-AutoManag.html');const hasTool=fs.existsSync(TOOL);
 const C=require(path.join(SRC,'outils','commun.js'));
 const copy=()=>{const d=fs.mkdtempSync(path.join(os.tmpdir(),'kves-sig-'));fs.cpSync(SRC,d,{recursive:true,filter:s=>!/[\\/](tests|node_modules|\.git)([\\/]|$)/.test(s.slice(SRC.length))});return d};
-// Remet une COPIE dans l'état « sans clé », quel que soit l'état du dépôt
-const noKey=d=>{fs.writeFileSync(path.join(d,'kves-automanag-cle-publique.txt'),'A-GENERER');fs.writeFileSync(path.join(d,'SIGNATURE-KVES.sig'),'');return d};
 const node=(d,script,args)=>{try{const o=cp.execFileSync('node',[path.join(d,'outils',script),...(args||[])],{cwd:d,stdio:['ignore','pipe','pipe']});return{code:0,out:String(o)}}catch(e){return{code:e.status,out:String(e.stdout)+String(e.stderr)}}};
+const copyNoKey=()=>{const d=copy();fs.writeFileSync(path.join(d,'kves-automanag-cle-publique.txt'),'A-GENERER');return d};
 const rd=(d,f)=>fs.readFileSync(path.join(d,f),'utf8');
 const newKey=()=>{const k=crypto.generateKeyPairSync('ed25519');return{priv:k.privateKey,raw:k.publicKey.export({format:'der',type:'spki'}).slice(-32)}};
 const signNode=(d,k)=>{fs.writeFileSync(path.join(d,'kves-automanag-cle-publique.txt'),k.raw.toString('base64url'));node(d,'manifeste.js');fs.writeFileSync(path.join(d,'SIGNATURE-KVES.sig'),crypto.sign(null,fs.readFileSync(path.join(d,'SIGNATURE-KVES.txt')),k.priv).toString('base64url'))};
@@ -15,10 +14,9 @@ const MIME={'.js':'text/javascript','.html':'text/html','.css':'text/css','.png'
 const serve=d=>new Promise(r=>{const s=http.createServer((q,res)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(d,p);if(!f.startsWith(d)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);return res.end()}res.writeHead(200,{'content-type':MIME[path.extname(f)]||'application/octet-stream'});res.end(fs.readFileSync(f))});s.listen(0,()=>r({url:'http://localhost:'+s.address().port+'/',close:()=>s.close()}))});
 (async()=>{
 // --- 1. fichiers livrés et outils de contrôle
-T('clé publique du dépôt : format valide',C.readPub()!==null);
-const A=noKey(copy());
+const A=copyNoKey();
 T('plus de cle-publique.js ni d\'ancien outil de clés privées dans le dépôt',!fs.existsSync(path.join(A,'cle-publique.js'))&&!fs.existsSync(path.join(A,'outils','generer-cles.js'))&&!fs.existsSync(path.join(A,'outils','signer.js')));
-T('clé publique : fichier présent (« A-GENERER ») et sans effet',rd(A,'kves-automanag-cle-publique.txt')==='A-GENERER'&&node(A,'verifier.js').code===0);
+T('clé publique : fichier présent (« A-GENERER ») et sans effet',rd(A,'kves-automanag-cle-publique.txt')==='A-GENERER'&&require(path.join(A,'outils','commun.js')).readPub()===null);
 T('verifier.js ignore proprement tant que la clé n\'existe pas',node(A,'verifier.js').code===0);
 const m=node(A,'manifeste.js');const man=rd(A,'SIGNATURE-KVES.txt');const files=man.split('\n').filter(l=>/^[0-9a-f]{64}  /.test(l)).map(l=>l.slice(66));
 T('manifeste.js : liste des empreintes écrite, signature vidée',m.code===0&&files.length>=24&&rd(A,'SIGNATURE-KVES.sig')===''&&/^application: Auto Manag KVES$/m.test(man));
@@ -105,7 +103,7 @@ const errs=[];
 {const X=copy();signNode(X,newKey());fs.writeFileSync(path.join(X,'kves-automanag-cle-publique.txt'),rd(D,'kves-automanag-cle-publique.txt'));const srv=await serve(X);const P=await(await b.newContext({viewport:{width:390,height:844}})).newPage();P.__u=srv.url;P.on('pageerror',e=>errs.push(e.message));await setup(P);
  await P.waitForTimeout(1500);await P.evaluate(()=>nav('more','sgn'));await until(P,()=>/INVALIDE/.test(document.querySelector('#sgs')?.textContent||''),null,{timeout:15000}).catch(()=>{});
  T('signature faite par une autre clé : « Signature INVALIDE »',/INVALIDE/.test(await P.textContent('#sgs')));srv.close()}
-{const X=noKey(copy());const srv=await serve(X);const P=await(await b.newContext({viewport:{width:390,height:844}})).newPage();P.__u=srv.url;P.on('pageerror',e=>errs.push(e.message));await setup(P);
+{const X=copyNoKey();const srv=await serve(X);const P=await(await b.newContext({viewport:{width:390,height:844}})).newPage();P.__u=srv.url;P.on('pageerror',e=>errs.push(e.message));await setup(P);
  await P.evaluate(()=>nav('more','sgn'));await until(P,()=>/non configurée/.test(document.querySelector('#sgs')?.textContent||''),null,{timeout:10000}).catch(()=>{});
  T('sans clé (A-GENERER) : « Signature non configurée », aucune alerte',/non configurée/.test(await P.textContent('#sgs')));
  T('sans clé : les mises à jour restent possibles',await P.evaluate(()=>updVerify('9.9.9','amk-x')));srv.close()}

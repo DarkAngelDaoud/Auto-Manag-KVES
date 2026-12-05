@@ -16,11 +16,11 @@ const KEYS=['enc','dep','decl','exp','ent','act','sim','loi','regles','trad','af
   await P.evaluate(()=>{db.params.periodicite='M';nav('more','sim')});await P.waitForSelector('#sca');
   T('simulateur mensuel : libellés « du mois », pas de tableau trimestriel',await P.evaluate(()=>/du mois/.test(document.body.textContent)&&/par mois/.test(document.body.textContent)&&!document.querySelector('#st')&&!/Droit complémentaire selon/.test(document.body.textContent)));
   await P.fill('#sca','100000');await P.waitForTimeout(200);
-  T('mensuel : impôt 1 % = 1 000 DH, cotisation « À confirmer », reste 99 000 DH',await P.evaluate(()=>{const s=document.querySelector('#so').textContent.replace(/[\s  ]/g,'');return /1000,00DH/.test(s)&&/Àconfirmer/.test(s)&&/99000,00DH/.test(s)}));
+  T('mensuel : impôt 1 % = 1 000 DH, cotisation « À confirmer », reste 99 000 DH',await P.evaluate(()=>{const s=document.querySelector('#so').textContent.replace(/[\s  ]/g,'');return /1000DH/.test(s)&&/Àconfirmer/.test(s)&&/99000DH/.test(s)}));
   await P.fill('#sn','8000');await P.waitForTimeout(200);
   T('mensuel : prix minimum pour 8 000 DH nets = 8 081 DH',await P.evaluate(()=>/8[\s  ]?081/.test(document.querySelector('#sp').textContent)&&/dans le mois/.test(document.querySelector('#sp').textContent)));
   await P.selectOption('#sc','commerce');await P.fill('#sca','100000');await P.waitForTimeout(200);
-  T('mensuel commerce : impôt 0,5 % = 500 DH',await P.evaluate(()=>/(^|[^\d])500,00\sDH/.test(document.querySelector('#so').textContent.replace(/[\u00a0\u202f]/g,' '))));
+  T('mensuel commerce : impôt 0,5 % = 500 DH',await P.evaluate(()=>/(^|[^\d])500\sDH/.test(document.querySelector('#so').textContent.replace(/[\u00a0\u202f]/g,' '))));
   await P.context().close()}
  for(const l of ['en','ar']){const P=await mk(BASE,{width:390,height:844},l);await P.evaluate(()=>{db.params.periodicite='M';nav('more','sim')});await P.waitForSelector('#sca');await P.fill('#sca','100000');await P.fill('#sn','8000');await P.waitForTimeout(200);
   T('simulateur mensuel '+l+' : traduit, sans clé brute, sans débordement',await P.evaluate(()=>!/\bsm\.[a-z.]+/.test(document.body.textContent)&&document.documentElement.scrollWidth<=document.documentElement.clientWidth));await P.context().close()}

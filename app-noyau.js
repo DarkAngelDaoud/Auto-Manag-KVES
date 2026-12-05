@@ -9,7 +9,7 @@ const nowIso=()=>new Date().toISOString();
 
 /* ---- Données et règles légales (modifiables). Montants des opérations en CENTIMES (entiers) ; règles légales en DH. ---- */
 const defaultDb=()=>({v:2,params:JSON.parse(JSON.stringify(DONNEES.params)),
- activites:[],clients:[],prestations:[],taches:[],documents:[],entreprise:{nom:'',adresse:'',ice:'',idae:'',fisc:'',tpro:'',tel:'',mail:'',iban:'',tva:tf('fac.tva.def'),cond:tf('fac.cond.def')},logos:{},verifie:{},encaissements:[],depenses:[],recurrentes:[],devis:[],avoirs:[],catDep:['mat','log','trans','tel','cot','four','form','autre'].map(k=>({id:k,nom:t('dep.c.'+k)})),declarations:[],journal:[{d:nowIso(),e:t('log.create')}],lastBackup:null});
+ activites:[],clients:[],prestations:[],taches:[],documents:[],entreprise:{nom:'',adresse:'',ice:'',idae:'',fisc:'',tpro:'',tel:'',mail:'',iban:'',tva:tf('fac.tva.def'),cond:tf('fac.cond.def')},logos:{},verifie:{},encaissements:[],depenses:[],catDep:['mat','log','trans','tel','cot','four','form','autre'].map(k=>({id:k,nom:t('dep.c.'+k)})),declarations:[],journal:[{d:nowIso(),e:t('log.create')}],lastBackup:null});
 function norm(d){const D=defaultDb();d.v=2;for(const k of Object.keys(D))if(d[k]===undefined)d[k]=D[k];for(const k of Object.keys(D.params))if(d.params[k]===undefined)d.params[k]=D.params[k];return d}
 const log=e=>db.journal.push({d:nowIso(),e});
 async function persist(creating){const run=async()=>{const cur=await kvGet('vault');if(!cur&&!creating){viewConflict();throw new Error('conflict')}if(cur){let u;try{u=JSON.parse(cur).updated}catch{}if(u!==vault.updated){viewConflict();throw new Error('conflict')}}   // une autre fenêtre a écrit entre-temps : on n'écrase jamais
@@ -48,25 +48,18 @@ const yr=()=>new Date().getFullYear();
 const pd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s);return m?new Date(+m[1],+m[2]-1,+m[3]):new Date(s)};   // date locale (évite les décalages de fuseau)
 const yearOf=e=>pd(e.date).getFullYear(),qOf=d=>Math.floor(pd(d).getMonth()/3)+1;
 const localIso=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-let nf2=new Intl.NumberFormat(NFLOC(),{minimumFractionDigits:2,maximumFractionDigits:2}),nfE=new Intl.NumberFormat(NFLOC(),{minimumFractionDigits:2,maximumFractionDigits:8});
-const nfFr2=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}),dhxFr=c=>nfFr2.format(c/100)+' DH',nfFrE=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:8}),fmtFr=d=>d.getDate()+' '+LANGS.fr.m[d.getMonth()]+' '+d.getFullYear();   // documents : toujours en français
-function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=isAr()?'rtl':'ltr';MOIS=t('m');nf=new Intl.NumberFormat(NFLOC());nf2=new Intl.NumberFormat(NFLOC(),{minimumFractionDigits:2,maximumFractionDigits:2});nfE=new Intl.NumberFormat(NFLOC(),{minimumFractionDigits:2,maximumFractionDigits:8})}
+let nf2=new Intl.NumberFormat(NFLOC(),{minimumFractionDigits:2,maximumFractionDigits:2});
+const nfFr2=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}),dhxFr=c=>nfFr2.format(c/100)+' DH',fmtFr=d=>d.getDate()+' '+LANGS.fr.m[d.getMonth()]+' '+d.getFullYear();   // documents : toujours en français
+function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=isAr()?'rtl':'ltr';MOIS=t('m');nf=new Intl.NumberFormat(NFLOC());nf2=new Intl.NumberFormat(NFLOC(),{minimumFractionDigits:2,maximumFractionDigits:2})}
 function setLang(l){if(!LANGS[l])return;LANG=l;try{localStorage.setItem('amk.lang',l)}catch{}applyLang()}
 const langBar=()=>`<div class="seg langbar" dir="ltr">${[['fr','Français'],['en','English'],['ar','العربية'],['ary','Darija']].map(([k,n])=>`<button data-lang="${k}" aria-pressed="${LANG===k}" lang="${k}">${n}</button>`).join('')}</div>`;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lang]');if(!b)return;setLang(b.dataset.lang);if(typeof db!=='undefined'&&db)viewApp();else location.reload()});
 applyLang();
 const dhx=c=>ltr(nf2.format(c/100)+SP()+'DH');   // centimes -> DH avec décimales
-// V2.1.22 : impôt EXACT, sans aucun arrondi. Unité exacte « ue » = 1e-8 DH : centimes × taux (en %, 4 décimales max) = nombre entier.
-// Affichage : au moins 2 décimales, plus seulement si nécessaire (jusqu'à 8). Les montants des opérations restent en centimes.
-const UE=1e8,rateK=r=>Math.round(r*1e4),dhe=m=>ltr(nfE.format(m/UE)+SP()+'DH'),dheFr=m=>nfFrE.format(m/UE)+' DH',
- muStr=m=>{const f=String(m%UE).padStart(8,'0').replace(/0+$/,'').padEnd(2,'0');return Math.floor(m/UE)+','+f},
- payMu=r=>r.mu!=null?r.mu:r.montant*1e6;   // montant payé exact ; anciennes déclarations : centimes -> ue
 const normNum=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٫/g,'.').replace(/٬/g,'');
-function parseMu(s){s=normNum(s).replace(/[\s\u00a0\u202f]/g,'').replace(',','.');if(!/^\d{1,7}(\.\d{1,8})?$/.test(s))return null;const[a,b='']=s.split('.');const m=parseInt(a,10)*UE+parseInt((b+'00000000').slice(0,8),10);return m>0?m:null}
 function parseCts(s){s=normNum(s).replace(/[\s\u00a0\u202f]/g,'').replace(',','.');if(!/^\d{1,8}(\.\d{1,2})?$/.test(s))return null;const[a,b='']=s.split('.');const c=parseInt(a,10)*100+parseInt((b+'00').slice(0,2),10);return c>0?c:null}
 const encPeriode=(y,q)=>db.encaissements.filter(e=>!e.annule&&yearOf(e)===y&&(!q||qOf(e.date)===q));
-// imp et total de taxe() sont en ue (exacts, voir UE)
-function taxe(list){const ca={services:0,commerce:0},p=db.params;list.forEach(e=>{ca[catOf(e)]+=e.montant});const imp={services:ca.services*rateK(p.taux),commerce:ca.commerce*rateK(p.tauxCommerce)};return{ca,imp,caTotal:ca.services+ca.commerce,total:imp.services+imp.commerce}}
+function taxe(list){const ca={services:0,commerce:0},p=db.params;list.forEach(e=>{ca[catOf(e)]+=e.montant});const imp={services:Math.round(ca.services*p.taux/100),commerce:Math.round(ca.commerce*p.tauxCommerce/100)};return{ca,imp,caTotal:ca.services+ca.commerce,total:imp.services+imp.commerce}}
 const cn=id=>(db.clients.find(c=>c.id===id)||{}).nom,an=id=>(db.activites.find(a=>a.id===id)||{}).nom;
 function alertDate(d,jours){const a=new Date(d);a.setDate(a.getDate()-jours);while(a.getDay()===0||a.getDay()===6)a.setDate(a.getDate()-1);return a}
 const decl=(y,q)=>db.declarations.find(d=>d.annee===y&&d.t===q);
@@ -89,21 +82,15 @@ function nextDeadline(now=new Date()){const t0=new Date(now.getFullYear(),now.ge
  best.jours=Math.round((best.date-t0)/DAY);best.alerte=alertDate(best.date,db.params.alerteJours);best.actif=t0>=best.alerte;return best}
 function todoDecl(now=new Date()){const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),o=[];
  for(let y=t0.getFullYear()-1;y<=t0.getFullYear();y++)for(const p of periods()){const due=dueDate(y,p),r=decl(y,p);
-  if(!r){if(!declCov(y,p)&&due<t0&&t0-due<400*DAY&&(taxe(encPer(y,p)).caTotal>0||perCounts(y,p)))o.push({k:'late',annee:y,t:p})}else if(r.statut==='declare')o.push({k:'pay',annee:y,t:p})}
+  if(!r){if(!declCov(y,p)&&due<t0&&t0-due<400*DAY&&taxe(encPer(y,p)).caTotal>0)o.push({k:'late',annee:y,t:p})}else if(r.statut==='declare')o.push({k:'pay',annee:y,t:p})}
  return o}
-// V2.1.21 : une période échue et non déclarée est « en retard » même à zéro (déclaration obligatoire même nulle), à partir de l'inscription.
-// Année d'inscription : seulement à partir de la période du premier encaissement ou de la première facture. Sans année d'inscription : comportement inchangé.
-function perCounts(y,T){const a=+db.params.anneeInscription;if(!a)return false;if(y>a)return true;if(y<a)return false;
- const ds=[...db.encaissements.map(e=>e.date),...db.documents.filter(d=>d.type==='facture').map(d=>d.date)].filter(Boolean).map(d=>String(d).slice(0,10)).sort();
- return ds.length>0&&pd(ds[0])<=perEnd(y,T)}
 const catOf=e=>(db.activites.find(a=>a.id===e.activiteId)||{}).cat||'services';
 const caCat=cat=>db.encaissements.filter(e=>!e.annule&&yearOf(e)===yr()&&catOf(e)===cat).reduce((a,e)=>a+e.montant,0);
 const encClient=id=>db.encaissements.filter(e=>!e.annule&&e.clientId===id&&yearOf(e)===yr()&&catOf(e)==='services').reduce((a,e)=>a+e.montant,0);
 const factClient=id=>db.documents.filter(x=>x.type==='facture'&&!x.annule&&x.clientId===id&&x.annee===yr()&&((db.activites.find(a=>a.id===x.activiteId)||{}).cat||'services')==='services').reduce((a,x)=>a+x.total,0);
 function clState(c){const s=encClient(c.id),S=db.params.seuilClient*100,pct=S?s/S*100:0;return{s,pct,over:s>S,alert:pct>=db.params.alerte}}
 const paye=f=>db.encaissements.filter(e=>!e.annule&&e.factureId===f.id).reduce((s,e)=>s+e.montant,0);
-const avTot=f=>(db.avoirs||[]).filter(a=>a.factureId===f.id&&a.statut!=='annulee').reduce((s,a)=>s+a.total,0);
-const reste=f=>f.statut==='annulee'?0:Math.max(0,f.total-avTot(f)-paye(f));
+const reste=f=>f.statut==='annulee'?0:Math.max(0,f.total-paye(f));
 const unpaid=(key,id)=>db.documents.filter(d=>d[key]===id&&d.type==='facture'&&d.statut!=='annulee'&&reste(d)>0);
 const parseQm=s=>{s=normNum(s).replace(/[\s  ]/g,'').replace(',','.');if(!/^\d{1,6}(\.\d{1,3})?$/.test(s))return null;const q=Math.round(parseFloat(s)*1000);return q>0?q:null};
 const lineCts=(qm,p)=>Math.round(qm*p/1000);
@@ -195,7 +182,6 @@ async function logoFromFile(file){if(!file||!/^image\/(png|jpeg|webp)$/.test(fil
 function gcLogos(){const used=new Set([db.entreprise.logoId,...db.documents.map(d=>d.ent&&d.ent.logoId)].filter(Boolean));for(const k of Object.keys(db.logos))if(!used.has(k))delete db.logos[k]}
 
 // V1.7.0 : alertes de radiation (loi 114-13, art. 8)
-const plafG=()=>{const p=db.params;if(p.plafondGlobal>0)return p.plafondGlobal;return p.activitePrincipale==='services'?p.plafond:p.activitePrincipale==='commerce'?p.plafondCommerce:0};
 const plafOf=cat=>(cat==='commerce'?db.params.plafondCommerce:db.params.plafond)*100;
 const caCatY=(cat,y)=>db.encaissements.filter(e=>!e.annule&&yearOf(e)===y&&catOf(e)===cat).reduce((a,e)=>a+e.montant,0);
 function legalAlerts(now=new Date()){const Y=now.getFullYear(),o=[],p=db.params;
@@ -205,7 +191,7 @@ function legalAlerts(now=new Date()){const Y=now.getFullYear(),o=[],p=db.params;
  for(const cat of ['services','commerce']){const pl=plafOf(cat),ca=caCatY(cat,Y),pv=caCatY(cat,Y-1),nm=t('cat.'+cat);if(!pl)continue;
   if(ca>pl)o.push(pv>pl?{k:'lg.cap2',cls:'bad',a:[Y-1,Y,nm]}:{k:'lg.cap1',cls:'bad',a:[Y,nm,dh(ca),dh(pl)]});
   else if(pv>pl&&ca>0&&ca>=pl*p.alerte/100)o.push({k:'lg.capw',cls:'warn',a:[Y-1,nm,dh(ca),dh(pl)]})}
- {const pg=(plafG()||0)*100;if(!pg&&!p.plafondGlobal&&caCatY('services',Y)>0&&caCatY('commerce',Y)>0)o.push({k:'lg.cumul',cls:'warn',a:[Y]});if(pg>0){if(total>pg)o.push({k:'lg.capg',cls:'bad',a:[Y,dh(total),dh(pg)]});else if(total>=pg*p.alerte/100)o.push({k:'lg.capgw',cls:'warn',a:[Y,dh(total),dh(pg)]})}}
+ {const pg=(p.plafondGlobal||0)*100;if(pg>0){if(total>pg)o.push({k:'lg.capg',cls:'bad',a:[Y,dh(total),dh(pg)]});else if(total>=pg*p.alerte/100)o.push({k:'lg.capgw',cls:'warn',a:[Y,dh(total),dh(pg)]})}}
  return o}
 const legalNotes=()=>legalAlerts().map(x=>`<div class="note ${x.cls}" role="${x.cls==='bad'?'alert':'status'}">${t(x.k,...x.a)}</div>`).join('');
 
@@ -223,9 +209,9 @@ const trCsv=rows=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';return '\ufef
 const DC_GRID=[[499.99,300],[1000,390],[2500,570],[5000,720],[10000,1050],[25000,1500],[50000,2250],[Infinity,3600]];
 const dcOf=annual=>{for(const[u,v]of DC_GRID)if(annual<=u)return v;return 3600};
 const simRate=cat=>(cat==='commerce'?db.params.tauxCommerce:db.params.taux)/100;
-const simCalc=(ca,cat)=>{const imp=ca*simRate(cat),dc=dcOf(imp*4);return{imp,dc,tot:imp+dc,net:ca-imp-dc}};
+const simCalc=(ca,cat)=>{const imp=Math.round(ca*simRate(cat)*100)/100,dc=dcOf(imp*4);return{imp,dc,tot:imp+dc,net:ca-imp-dc}};
 const simMin=(net,cat)=>{if(!(net>0))return 0;const lim=Math.ceil(net*3+20000);for(let ca=Math.ceil(net);ca<=lim;ca++)if(simCalc(ca,cat).net>=net)return ca;return 0};
-const simMinM=(net,cat)=>{if(!(net>0))return 0;const lim=Math.ceil(net*3+20000);for(let ca=Math.ceil(net);ca<=lim;ca++)if(ca-ca*simRate(cat)>=net)return ca;return 0};
+const simMinM=(net,cat)=>{if(!(net>0))return 0;const lim=Math.ceil(net*3+20000);for(let ca=Math.ceil(net);ca<=lim;ca++)if(ca-Math.round(ca*simRate(cat)*100)/100>=net)return ca;return 0};
 const simSteps=cat=>{const r=simRate(cat),out=[];let lo=0;DC_GRID.forEach(([u,v],i)=>{const from=i===0?0:Math.ceil(lo/4/r);out.push({from,dc:v});lo=u<1e9?(i===0?500:u):lo});return out};
 
 // V1.7.2 : santé du coffre (taille, copie de secours, contrôle d'intégrité des données)

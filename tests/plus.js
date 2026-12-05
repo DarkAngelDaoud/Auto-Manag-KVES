@@ -4,8 +4,6 @@ const SRC=path.resolve(__dirname,'..');const BASE=process.env.BASE_LOCAL;let ok=
 const C=require(path.join(SRC,'outils','commun.js'));
 const copy=()=>{const d=fs.mkdtempSync(path.join(os.tmpdir(),'kves-plus-'));fs.cpSync(SRC,d,{recursive:true,filter:s=>!/[\\/](tests|node_modules|\.git)([\\/]|$)/.test(s.slice(SRC.length))});return d};
 const signNode=d=>{const k=crypto.generateKeyPairSync('ed25519');const raw=k.publicKey.export({format:'der',type:'spki'}).slice(-32);fs.writeFileSync(path.join(d,'kves-automanag-cle-publique.txt'),raw.toString('base64url'));cp.execFileSync('node',[path.join(d,'outils','manifeste.js')],{cwd:d});fs.writeFileSync(path.join(d,'SIGNATURE-KVES.sig'),crypto.sign(null,fs.readFileSync(path.join(d,'SIGNATURE-KVES.txt')),k.privateKey).toString('base64url'));return raw};
-// Remet une COPIE dans l'état « sans clé », quel que soit l'état du dépôt
-const noKey=d=>{fs.writeFileSync(path.join(d,'kves-automanag-cle-publique.txt'),'A-GENERER');fs.writeFileSync(path.join(d,'SIGNATURE-KVES.sig'),'');return d};
 const MIME={'.js':'text/javascript','.html':'text/html','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.json':'application/json','.webmanifest':'application/manifest+json','.txt':'text/plain'};
 const serve=d=>new Promise(r=>{const s=http.createServer((q,res)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(d,p);if(!f.startsWith(d)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);return res.end()}res.writeHead(200,{'content-type':MIME[path.extname(f)]||'application/octet-stream'});res.end(fs.readFileSync(f))});s.listen(0,()=>r({url:'http://localhost:'+s.address().port+'/',close:()=>s.close()}))});
 const setup=async(P,u)=>{await P.goto(u+'index.html');await P.fill('#pw',PW);await P.fill('#pw2',PW);await P.click('#go');await P.waitForSelector('#rk');await P.check('#ok');await P.click('#next');await P.waitForSelector('nav')};
@@ -13,7 +11,7 @@ const KEYS=['enc','dep','decl','exp','ent','act','prest','sim','loi','regles','t
 (async()=>{const b=await chromium.launch();const errs=[];
  const mk=async(u,vp,lang)=>{const ctx=await b.newContext({viewport:vp||{width:390,height:844}});if(lang)await ctx.addInitScript(l=>{try{localStorage.setItem('amk.lang',l)}catch{}},lang);const P=await ctx.newPage();P.on('pageerror',e=>errs.push(e.message));await setup(P,u);return P};
  // 1. structure
- {const P=await mk(BASE);await P.click('nav [data-tab=more]');await P.waitForSelector('.ptitle');
+ {const N0=copy();fs.writeFileSync(path.join(N0,'kves-automanag-cle-publique.txt'),'A-GENERER');const srv0=await serve(N0);const P=await mk(srv0.url);await P.click('nav [data-tab=more]');await P.waitForSelector('.ptitle');
   T('Plus : titre avec trait de couleur',await P.evaluate(()=>/^Plus$/.test(document.querySelector('.ptitle').textContent)&&getComputedStyle(document.querySelector('.ptitle'),'::after').height==='6px'));
   T('Plus : 8 cartes (Gestion, Mon activité, Outils, Réglages, Données d\'exemple, À propos, Partager, Légal)',await P.evaluate(()=>document.querySelectorAll('.pcard').length===8&&[...document.querySelectorAll('.pcard .ph')].map(e=>e.textContent).join('|').startsWith('Gestion|Mon activité|Outils et règles|Réglages|Données d\'exemple|À propos|Partager|Légal')));
   T('Plus : les 20 écrans sont tous accessibles par un bouton',await P.evaluate(k=>k.every(x=>document.querySelector('[data-s='+x+']')),KEYS));
@@ -23,15 +21,11 @@ const KEYS=['enc','dep','decl','exp','ent','act','prest','sim','loi','regles','t
   await P.evaluate(()=>nav('more'));await P.waitForSelector('#abs');
   T('À propos : bannière et logo KVES chargés',await P.evaluate(async()=>{const i=[...document.querySelectorAll('.pcard img')];await Promise.all(i.map(x=>x.decode().catch(()=>{})));return i.length===2&&i.every(x=>x.naturalWidth>0)}));
   T('À propos : version affichée',await P.evaluate(()=>document.body.textContent.includes('version '+APP_VERSION+' · © KVES')));
-  T('À propos : droits réservés au nom du titulaire (V2.1.23)',await P.evaluate(()=>{const c=document.querySelector('#copyr');return !!c&&c.textContent==='© 2026 Ernest Stéphane VONDO (KVES Services & Tech). Tous droits réservés.'}));
-  T('Premiers pas : 3 étapes qui se cochent seules, carte masquée quand tout est fait',await P.evaluate(()=>{const sv=[db.documents,db.encaissements,db.depenses,db.lastBackup,db.clients,db.activites];const n=()=>document.querySelectorAll('.steps li').length,d=()=>document.querySelectorAll('.steps li.done').length;try{db.documents=[];db.encaissements=[];db.depenses=[];nav('home');const a=n()===8&&!document.querySelector('.steps li:nth-child(6)').classList.contains('done')&&!document.querySelector('.steps li:nth-child(7)').classList.contains('done')&&!document.querySelector('.steps li:nth-child(8)').classList.contains('done');db.documents=[{type:'facture',statut:'emise',annule:null}];db.encaissements=[{annule:null,date:'2026-01-01',montant:1}];db.depenses=[{annule:null,date:'2026-01-01',montant:1}];db.lastBackup=db.lastBackup||'2026-01-01';if(!db.clients.some(c=>!c.archive))db.clients=[{id:'x',nom:'x',archive:null}];if(!db.activites.some(x=>!x.archive))db.activites=[{id:'y',cat:'services',archive:null}];nav('home');const b=!document.querySelector('.steps');db.documents=[{type:'facture',statut:'annulee',annule:null}];nav('home');const c=!document.querySelector('.steps li:nth-child(6)').classList.contains('done');return a&&b&&c}catch(e){return false}finally{[db.documents,db.encaissements,db.depenses,db.lastBackup,db.clients,db.activites]=sv;nav('more')}}));
-  T('Verrouiller maintenant fonctionne depuis la carte Réglages',await P.evaluate(()=>!!document.querySelector('#lk'))&&(await P.click('#lk'),await P.waitForSelector('#upw',{timeout:5000}).then(()=>true).catch(()=>false)));
-  await P.context().close()}
- // 2. signature affichée dans À propos
- {const D=noKey(copy());const srv=await serve(D);const P=await mk(srv.url);await P.click('nav [data-tab=more]');await P.waitForSelector('#abs');
   await until(P,()=>/non configurée/.test(document.querySelector('#abs').textContent),null,{timeout:8000}).catch(()=>{});
   T('À propos sans clé : « Signature non configurée » en orange, sans empreinte',await P.evaluate(()=>/non configurée/.test(document.querySelector('#abs').textContent)&&document.querySelector('#abs').classList.contains('warn')&&document.querySelector('#abf').textContent===''));
-  srv.close();await P.context().close()}
+  T('Verrouiller maintenant fonctionne depuis la carte Réglages',await P.evaluate(()=>!!document.querySelector('#lk'))&&(await P.click('#lk'),await P.waitForSelector('#upw',{timeout:5000}).then(()=>true).catch(()=>false)));
+  await P.context().close();srv0.close()}
+ // 2. signature affichée dans À propos
  {const D=copy();const raw=signNode(D);const srv=await serve(D);const P=await mk(srv.url);await P.click('nav [data-tab=more]');await P.waitForSelector('#abs');
   await until(P,()=>/vérifiée/.test(document.querySelector('#abs').textContent),null,{timeout:10000}).catch(()=>{});
   T('À propos signé : « Signature KVES vérifiée » en vert',await P.evaluate(()=>/Signature KVES vérifiée : les fichiers sont authentiques/.test(document.querySelector('#abs').textContent)&&document.querySelector('#abs').classList.contains('ok')));

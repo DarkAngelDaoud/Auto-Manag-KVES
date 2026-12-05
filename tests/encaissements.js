@@ -9,9 +9,9 @@ const Y=new Date().getFullYear();
 const r=await p.evaluate(Y=>{const A='a1',C='c1';db.activites=[{id:A,nom:'Conseil',cat:'services'},{id:C,nom:'Vente',cat:'commerce'}];
  const L=[{montant:123457,activiteId:A,date:Y+'-02-10'},{montant:100001,activiteId:C,date:Y+'-02-11'}];const x=taxe(L);
  return{ci:x.imp.services,cc:x.imp.commerce,tot:x.total,q:[qOf(Y+'-03-31'),qOf(Y+'-04-01'),qOf(Y+'-12-31')],p:[parseCts('1500'),parseCts('1 500,50'),parseCts('12,345'),parseCts('0'),parseCts('-5'),parseCts('abc')]}},Y);
-T('impôt services 1 % exact, sans arrondi (1234,57 → 12,3457)',r.ci===1234570000);
-T('impôt commerce 0,5 % exact, sans arrondi (1000,01 → 5,00005)',r.cc===500005000);
-T('total impôt exact',r.tot===1734575000);
+T('impôt services 1 % au centime (1234,57 → 12,35)',r.ci===1235);
+T('impôt commerce 0,5 % au centime (1000,01 → 5,00)',r.cc===500);
+T('total impôt',r.tot===1735);
 T('trimestres (31/03→T1, 01/04→T2, 31/12→T4)',r.q.join()==='1,2,4');
 T('saisie montant : 1500, 1 500,50 ok ; 3 décimales, 0, négatif, texte refusés',r.p.join()==='150000,150050,,,,');
 // saisie par l'interface
