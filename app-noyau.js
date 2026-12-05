@@ -98,8 +98,13 @@ function nextDeadline(now=new Date()){const t0=new Date(now.getFullYear(),now.ge
  best.jours=Math.round((best.date-t0)/DAY);best.alerte=alertDate(best.date,db.params.alerteJours);best.actif=t0>=best.alerte;return best}
 function todoDecl(now=new Date()){const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),o=[];
  for(let y=t0.getFullYear()-1;y<=t0.getFullYear();y++)for(const p of periods()){const due=dueDate(y,p),r=decl(y,p);
-  if(!r){if(!declCov(y,p)&&due<t0&&t0-due<400*DAY&&(taxe(encPer(y,p)).caTotal>0||perCounts(y,p)))o.push({k:'late',annee:y,t:p})}else if(r.statut==='declare')o.push({k:'pay',annee:y,t:p})}
+  if(!r){if(!declCov(y,p)&&due<t0&&t0-due<400*DAY&&(taxe(encPer(y,p)).caTotal>0||perCounts(y,p)))o.push({k:'late',annee:y,t:p})}else if(r.statut==='declare')o.push({k:'pay',annee:y,t:p,due:isoOf(due)})}
  return o}
+/* V2.1.43 : rappel de paiement précis après déclaration (date limite, puis retard et pénalité CGI art. 208-I d'après lateCalc) */
+function todoNote(x,td=localIso()){const tag=perTag(x.t);if(x.k==='late')return{cls:'bad',txt:t('dc.late',tag,x.annee)};
+ const left=lcDiff(x.due,td);if(left>=0)return{cls:'',txt:left===0?t('dc.topay.0',tag,x.annee,fmt(pd(x.due))):t('dc.topay.d',tag,x.annee,fmt(pd(x.due)),left)};
+ const imp=taxe(encPer(x.annee,x.t)).total,c=lateCalc({imp,due:x.due,paid:td});
+ return{cls:'bad',txt:c.pay>0?t('dc.paylate',tag,x.annee,-left,String(c.ppct).replace('.',','),dhe(c.pay)):t('dc.paylate.0',tag,x.annee,-left)}}
 // V2.1.21 : une période échue et non déclarée est « en retard » même à zéro (déclaration obligatoire même nulle), à partir de l'inscription.
 // Année d'inscription : seulement à partir de la période du premier encaissement ou de la première facture. Sans année d'inscription : comportement inchangé.
 function perCounts(y,T){const a=+db.params.anneeInscription;if(!a)return false;if(y>a)return true;if(y<a)return false;
