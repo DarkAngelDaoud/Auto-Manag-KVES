@@ -683,7 +683,7 @@ LANGS.en={
 "dv.emit": "Issue the quote",
 "dv.back": "‹ Quotes",
 "dv.st": "Status",
-"dv.rel.chip": "To follow up","dv.rel.b": "Follow up with the client","dv.rel.last": "Last follow-up: {0}","dv.rel.subj": "Quote no. {0}: follow-up","log.dv.rel": "Follow-up sent for quote {0}","dv.rel.soft": "Hello {0},\n\nI am following up on quote no. {1} dated {2}, for {3}, valid until {4}. Do you have any questions, or would you like to accept it?\n\nKind regards,\n{5}","dv.rel.exp": "Hello {0},\n\nQuote no. {1} dated {2}, for {3}, expired on {4}. If you are still interested in your project, I can prepare a new one for you.\n\nKind regards,\n{5}","dv.s.envoye": "Pending",
+"dv.rel.chip": "To follow up","dv.rel.b": "Follow up with the client","dv.rel.last": "Last follow-up: {0}","dv.rel.subj": "Quote no. {0}: follow-up","log.dv.rel": "Follow-up sent for quote {0}","dv.rel.soft": "Hello {0},\n\nI am following up on quote no. {1} dated {2}, for {3}, valid until {4}. Do you have any questions, or would you like to accept it?\n\nKind regards,\n{5}","dv.rel.exp": "Hello {0},\n\nQuote no. {1} dated {2}, for {3}, expired on {4}. If you are still interested in your project, I can prepare a new one for you.\n\nKind regards,\n{5}","sy.dv.t": "Quotes for {0}","sy.dv.n": "Quotes issued","sy.dv.prop": "Amount quoted","sy.dv.acc": "Accepted or invoiced","sy.dv.rate": "Acceptance rate","sy.dv.wait": "Pending","sy.dv.none": "No quote issued in {0}.","sy.dv.note": "Quotes are not revenue: only payments received count. Acceptance rate = accepted or invoiced quotes out of decided quotes (pending excluded).","dv.s.envoye": "Pending",
 "dv.s.accepte": "Accepted",
 "dv.s.refuse": "Declined",
 "dv.s.expire": "Expired",
