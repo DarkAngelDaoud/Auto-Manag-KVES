@@ -1,1 +1,1 @@
-{"v":"2.1.23","notes":["Déclarations : une ligne « majoration de retard estimée » apparaît sur chaque déclaration en retard (estimation).","Aucun changement sur tes données ni ton mot de passe."]}
+{"v":"2.1.40","notes":["Devis : champ « Conditions du devis » (acompte, délai…) avec texte par défaut réglable dans Mon entreprise, imprimé sur le devis et dans le PDF. Recherche (numéro, client, montant) dans Factures, Mes devis et Avoirs. Export CSV des devis et des avoirs dans Exports. Aucun effet sur les encaissements, les déclarations ni les calculs."]}
