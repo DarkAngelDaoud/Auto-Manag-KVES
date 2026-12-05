@@ -164,7 +164,7 @@ LANGS.en={
 "col.gris": "Charcoal",
 "fac.sig": "Stamp and signature",
 "more.regles": "Legal references",
-"rg.hint": "Each rule in the app with its source. “Verified” rules come from the texts you provided (law 114-13, CGI 2026, DGI guide 2026, decrees 2-15-263, 2-15-942 and 2-22-208, circular note 737), read on 26/11 and 05/12/2026. The others remain to be confirmed with the administration or an accountant.",
+"rg.hint": "Each rule in the app with its source. “Verified” rules come from the texts you provided (law 114-13, CGI 2026, DGI guide 2026, decrees 2-15-263, 2-15-942, 2-15-303, 2-21-928 and 2-22-208, circular note 737), read on 26/11 and 05/12/2026. The others remain to be confirmed with the administration or an accountant.",
 "rg.insc": "Year you registered as auto-entrepreneur",
 "rg.insc.n": "Used to exclude that year from the “year without turnover” alert (law 114-13, art. 8).",
 "rg.ok": "Verified from the texts provided",
