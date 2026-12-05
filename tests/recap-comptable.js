@@ -1,0 +1,31 @@
+// Tests V2.1.44 : récapitulatif CSV pour le comptable. Lancés par run.js
+const {chromium}=require("playwright");const BASE=process.env.BASE_LOCAL;let ok=0,ko=0;const T=(n,c)=>{console.log(c?"OK  ":"FAIL",n);c?ok++:ko++};
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:"block",acceptDownloads:true});const p=await ctx.newPage();
+const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("console",m=>{if(m.type()==="error")errs.push(m.text())});
+await p.goto(BASE+"index.html");
+await p.fill("#pw","Phrase-test-2026!");await p.fill("#pw2","Phrase-test-2026!");await p.click("#go");await p.waitForSelector("#rk");await p.check("#ok");await p.click("#next");await p.waitForSelector("nav");
+const Y=await p.evaluate(()=>{db.params.periodicite='T';db.activites.push({id:"a1",nom:"Conseil",cat:"services",archive:null});const y=yr();
+ db.encaissements.push({id:"e1",date:y+"-02-10",montant:100000,activiteId:"a1",mode:"virement",cree:nowIso()},{id:"e2",date:y+"-05-12",montant:250050,activiteId:"a1",mode:"virement",cree:nowIso()});
+ db.declarations.push({id:"r1",annee:y,t:"T1",statut:"paye",dateDecl:y+"-04-05",datePaie:y+"-04-20",cree:nowIso()},{id:"r2",annee:y,t:"T2",statut:"declare",dateDecl:y+"-07-05",cree:nowIso()});return y});
+const ref=await p.evaluate(()=>{const y=yr(),o={};for(const q of ['T1','T2','T3','T4']){const x=taxe(encPer(y,q));o[q]=[x.caTotal,x.total]}return o});
+await p.evaluate(()=>{route.xy=null;route.xq=0;nav("more","exp")});await p.waitForSelector("#x7");
+const dl=async sel=>{const [d]=await Promise.all([p.waitForEvent("download"),p.click(sel)]);const fs=require("fs");const path=await d.path();return{name:d.suggestedFilename(),txt:fs.readFileSync(path,"utf8")}};
+const a=await dl("#x7");const L=a.txt.replace(/^﻿/,"").split("\r\n");
+T("fichier recapitulatif-AAAA.csv avec BOM et en-têtes",a.name==="recapitulatif-"+Y+".csv"&&a.txt.charCodeAt(0)===0xFEFF&&L[0]==="Période;Échéance;CA encaissé (DH);Impôt dû (DH);Déclaration;Date de déclaration;Date de paiement");
+T("4 périodes + ligne Total",L.length===6&&L[5].startsWith("Total;"));
+T("T1 : CA 1000,00, déclarée et payée avec ses dates",L[1].startsWith("T1;")&&L[1].includes(";1000,00;")&&L[1].includes("Déclarée et payée")&&L[1].includes(Y+"-04-05;"+Y+"-04-20"));
+T("T2 : CA 2500,50, paiement à faire, date de déclaration seulement",L[2].includes(";2500,50;")&&L[2].includes("Déclarée, paiement à faire")&&L[2].endsWith(Y+"-07-05;"));
+T("T3 : non déclarée, CA 0,00",L[3].includes(";0,00;")&&L[3].includes("Non déclarée"));
+const dx=v=>{let s=(v/1e8).toFixed(8).replace(/0+$/,'');if(/\.\d?$/.test(s))s=s.padEnd(s.indexOf('.')+3,'0');return s.replace('.',',')};
+T("impôt exact identique au calcul des déclarations (T1 et T2)",L[1].split(";")[3]===dx(ref.T1[1])&&L[2].split(";")[3]===dx(ref.T2[1])&&ref.T1[1]>0);
+T("total = somme des périodes",L[5].split(";")[2]==="3500,50"&&L[5].split(";")[3]===dx(ref.T1[1]+ref.T2[1]+ref.T3[1]+ref.T4[1]));
+await p.click("[data-q='2']");await p.waitForSelector("#x7");
+const q2=await dl("#x7");const M=q2.txt.replace(/^﻿/,"").split("\r\n");
+T("filtre T2 : seule la période T2 et le total",q2.name==="recapitulatif-"+Y+"-T2.csv"&&M.length===3&&M[1].startsWith("T2;")&&M[2].includes("2500,50"));
+T("autres exports toujours présents, données inchangées",await p.locator("#x1,#x2,#x3,#x4,#x5,#x6").count()===6&&await p.evaluate(()=>db.encaissements.length===2&&db.declarations.length===2));
+await p.evaluate(()=>{db.params.periodicite='M';route.xq=0;nav("more","exp")});await p.waitForSelector("#x7");
+const m=await dl("#x7");const N=m.txt.replace(/^﻿/,"").split("\r\n");
+T("périodicité mensuelle : 12 lignes + Total",N.length===14&&N[1].startsWith("M01;")&&N[12].startsWith("M12;"));
+for(const f of ["langues.js","lang-en.js","lang-ar.js","lang-ary.js"]){const s=await (await fetch(BASE+f)).text();T("clés ex.rec dans "+f,s.includes("ex.rec")&&s.includes("ex.rec.w"))}
+T("aucune erreur JS/CSP",errs.length===0);if(errs.length)console.log(errs);
+console.log(ok+" OK, "+ko+" échecs");await b.close();process.exit(ko?1:0)})();

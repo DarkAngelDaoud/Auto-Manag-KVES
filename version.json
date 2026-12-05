@@ -1,1 +1,1 @@
-{"v":"2.1.43","notes":["Accueil : rappel de paiement précis après une déclaration faite : date limite et jours restants ; si le paiement est en retard, retard en jours et pénalité du CGI (art. 208-I) calculée sur les dates. Aucun calcul d'impôt modifié."]}
+{"v":"2.1.44","notes":["Exporter : nouveau récapitulatif CSV pour le comptable, une ligne par période (chiffre d'affaires, impôt exact, déclaration, paiement). Aucun calcul modifié."]}
