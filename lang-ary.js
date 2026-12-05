@@ -329,7 +329,7 @@ LANGS.ary={
 "dv.emit": "Sdder l-devis",
 "dv.back": "‹ Les devis",
 "dv.st": "L-7ala",
-"dv.s.envoye": "F l-intidar",
+"dv.rel.chip": "Khass t-3awd","dv.rel.b": "3awd tsawwel l-client","dv.rel.last": "Akher tadkir : {0}","dv.rel.subj": "Devis n° {0} : l-moutaba3a","log.dv.rel": "Tadkir dyal devis {0}","dv.rel.soft": "Salam {0},\n\nKan-3awd n-tsawwlek 3la devis n° {1} dyal {2}, b {3}, saliH7 hta l {4}. Wach 3ndek chi s-souâl, wla bghiti t-wafe9 3lih ?\n\nCordialement,\n{5}","dv.rel.exp": "Salam {0},\n\nDevis n° {1} dyal {2}, b {3}, tsala f {4}. Ila mazal l-proje dyalek kay-hemmek, n9der ndir lik wa7ed jdid.\n\nCordialement,\n{5}","dv.s.envoye": "F l-intidar",
 "dv.s.accepte": "Mqboul",
 "dv.s.refuse": "Mrfoud",
 "dv.s.expire": "Salaha7ou safa",
