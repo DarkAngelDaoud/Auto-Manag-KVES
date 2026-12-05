@@ -67,11 +67,15 @@ function parseCts(s){s=normNum(s).replace(/[\s\u00a0\u202f]/g,'').replace(',','.
 const encPeriode=(y,q)=>db.encaissements.filter(e=>!e.annule&&yearOf(e)===y&&(!q||qOf(e.date)===q));
 // imp et total de taxe() sont en ue (exacts, voir UE)
 function taxe(list){const ca={services:0,commerce:0},p=db.params;list.forEach(e=>{ca[catOf(e)]+=e.montant});const imp={services:ca.services*rateK(p.taux),commerce:ca.commerce*rateK(p.tauxCommerce)};return{ca,imp,caTotal:ca.services+ca.commerce,total:imp.services+imp.commerce}}
-/* V2.1.41 : estimation indicative des pénalités de retard, unités 1e-8 DH, entiers (CGI art. 184 et 208-I) */
-function lateCalc(o){const imp=Math.max(0,Math.round(o.imp||0)),jd=Math.max(0,Math.floor(o.jd||0)),jp=Math.max(0,Math.floor(o.jp||0));let maj=0,pay=0,min=false;
- if(jd>0){maj=Math.round(imp*(jd<=30?5:15)/100);if(maj<100*UE){maj=100*UE;min=true}}
- if(jp>0&&imp>0){const k=(jp<=30?50:100)+50+(Math.ceil(jp/30)-1)*5;pay=Math.round(imp*k/1000)}
- return{maj,pay,min}}
+/* V2.1.42 : pénalités de retard calculées sur les dates, entiers en unités 1e-8 DH (CGI art. 184 et 208-I) */
+const lcDay=s=>{const [y,m,d]=String(s).slice(0,10).split('-').map(Number);return Date.UTC(y,m-1,d)/864e5},lcDiff=(a,b)=>Math.round(lcDay(a)-lcDay(b));
+function lcMonths(due,paid){const [y,m,d]=due.slice(0,10).split('-').map(Number);let k=0;for(;;){k++;const t=new Date(Date.UTC(y,m-1+k,1)),dm=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)).getUTCDate(),lim=Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),Math.min(d,dm))/864e5;if(lcDay(paid)<=lim||k>600)return k}}
+function lateCalc(o){const imp=Math.max(0,Math.round(o.imp||0)),r={jd:0,jp:0,maj:0,pct:0,min:false,amende:0,pay:0,ppct:0,mois:0};
+ if(o.due&&o.filed){r.jd=lcDiff(o.filed,o.due);if(r.jd>0){r.pct=o.office?20:r.jd<=30?5:15;r.maj=Math.round(imp*r.pct/100);if(r.maj<100*UE){r.maj=100*UE;r.min=true}}}
+ if(o.due&&o.paid){r.jp=lcDiff(o.paid,o.due);if(r.jp>0&&imp>0){r.mois=lcMonths(o.due,o.paid);const k=(r.jp<=30?50:100)+50+(r.mois-1)*5;r.ppct=k/10;r.pay=Math.round(imp*k/1000)}}
+ if(o.incomplete)r.amende=100*UE;
+ return r}
+function lastDeadline(now=new Date()){const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),L=[];for(let y=t0.getFullYear()-1;y<=t0.getFullYear();y++)for(const p of periods()){const d=dueDate(y,p);if(d<=t0)L.push(d)}L.sort((a,b)=>b-a);return L[0]?isoOf(L[0]):''}
 const cn=id=>(db.clients.find(c=>c.id===id)||{}).nom,an=id=>(db.activites.find(a=>a.id===id)||{}).nom;
 function alertDate(d,jours){const a=new Date(d);a.setDate(a.getDate()-jours);while(a.getDay()===0||a.getDay()===6)a.setDate(a.getDate()-1);return a}
 const decl=(y,q)=>db.declarations.find(d=>d.annee===y&&d.t===q);
