@@ -195,6 +195,7 @@ async function logoFromFile(file){if(!file||!/^image\/(png|jpeg|webp)$/.test(fil
 function gcLogos(){const used=new Set([db.entreprise.logoId,...db.documents.map(d=>d.ent&&d.ent.logoId)].filter(Boolean));for(const k of Object.keys(db.logos))if(!used.has(k))delete db.logos[k]}
 
 // V1.7.0 : alertes de radiation (loi 114-13, art. 8)
+const plafG=()=>{const p=db.params;if(p.plafondGlobal>0)return p.plafondGlobal;return p.activitePrincipale==='services'?p.plafond:p.activitePrincipale==='commerce'?p.plafondCommerce:0};
 const plafOf=cat=>(cat==='commerce'?db.params.plafondCommerce:db.params.plafond)*100;
 const caCatY=(cat,y)=>db.encaissements.filter(e=>!e.annule&&yearOf(e)===y&&catOf(e)===cat).reduce((a,e)=>a+e.montant,0);
 function legalAlerts(now=new Date()){const Y=now.getFullYear(),o=[],p=db.params;
@@ -204,7 +205,7 @@ function legalAlerts(now=new Date()){const Y=now.getFullYear(),o=[],p=db.params;
  for(const cat of ['services','commerce']){const pl=plafOf(cat),ca=caCatY(cat,Y),pv=caCatY(cat,Y-1),nm=t('cat.'+cat);if(!pl)continue;
   if(ca>pl)o.push(pv>pl?{k:'lg.cap2',cls:'bad',a:[Y-1,Y,nm]}:{k:'lg.cap1',cls:'bad',a:[Y,nm,dh(ca),dh(pl)]});
   else if(pv>pl&&ca>0&&ca>=pl*p.alerte/100)o.push({k:'lg.capw',cls:'warn',a:[Y-1,nm,dh(ca),dh(pl)]})}
- {const pg=(p.plafondGlobal||0)*100;if(pg>0){if(total>pg)o.push({k:'lg.capg',cls:'bad',a:[Y,dh(total),dh(pg)]});else if(total>=pg*p.alerte/100)o.push({k:'lg.capgw',cls:'warn',a:[Y,dh(total),dh(pg)]})}}
+ {const pg=(plafG()||0)*100;if(!pg&&!p.plafondGlobal&&caCatY('services',Y)>0&&caCatY('commerce',Y)>0)o.push({k:'lg.cumul',cls:'warn',a:[Y]});if(pg>0){if(total>pg)o.push({k:'lg.capg',cls:'bad',a:[Y,dh(total),dh(pg)]});else if(total>=pg*p.alerte/100)o.push({k:'lg.capgw',cls:'warn',a:[Y,dh(total),dh(pg)]})}}
  return o}
 const legalNotes=()=>legalAlerts().map(x=>`<div class="note ${x.cls}" role="${x.cls==='bad'?'alert':'status'}">${t(x.k,...x.a)}</div>`).join('');
 
