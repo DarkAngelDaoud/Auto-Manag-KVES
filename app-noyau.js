@@ -67,6 +67,11 @@ function parseCts(s){s=normNum(s).replace(/[\s\u00a0\u202f]/g,'').replace(',','.
 const encPeriode=(y,q)=>db.encaissements.filter(e=>!e.annule&&yearOf(e)===y&&(!q||qOf(e.date)===q));
 // imp et total de taxe() sont en ue (exacts, voir UE)
 function taxe(list){const ca={services:0,commerce:0},p=db.params;list.forEach(e=>{ca[catOf(e)]+=e.montant});const imp={services:ca.services*rateK(p.taux),commerce:ca.commerce*rateK(p.tauxCommerce)};return{ca,imp,caTotal:ca.services+ca.commerce,total:imp.services+imp.commerce}}
+/* V2.1.41 : estimation indicative des pénalités de retard, unités 1e-8 DH, entiers (CGI art. 184 et 208-I) */
+function lateCalc(o){const imp=Math.max(0,Math.round(o.imp||0)),jd=Math.max(0,Math.floor(o.jd||0)),jp=Math.max(0,Math.floor(o.jp||0));let maj=0,pay=0,min=false;
+ if(jd>0){maj=Math.round(imp*(jd<=30?5:15)/100);if(maj<100*UE){maj=100*UE;min=true}}
+ if(jp>0&&imp>0){const k=(jp<=30?50:100)+50+(Math.ceil(jp/30)-1)*5;pay=Math.round(imp*k/1000)}
+ return{maj,pay,min}}
 const cn=id=>(db.clients.find(c=>c.id===id)||{}).nom,an=id=>(db.activites.find(a=>a.id===id)||{}).nom;
 function alertDate(d,jours){const a=new Date(d);a.setDate(a.getDate()-jours);while(a.getDay()===0||a.getDay()===6)a.setDate(a.getDate()-1);return a}
 const decl=(y,q)=>db.declarations.find(d=>d.annee===y&&d.t===q);
