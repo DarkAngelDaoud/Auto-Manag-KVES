@@ -1,6 +1,7 @@
 Auto Manag KVES · signé KVES · historique des versions
 (Procédure : une modification par version. Mettre à jour le numéro dans donnees.js, sw.js, version.json et index.html, ajouter une ligne ici, puis déposer les fichiers dans le dépôt.)
 
+V2.1.22 Simulateur : estimation des pénalités de retard
 V2.1.21 Règles légales : amendes de la loi 98-15 (art. 31 et 35)
 V2.1.20 Tests de vérification indépendants de la clé publique du dépôt
 V2.1.19 Vérification GitHub : serveur de test fixé sur Ubuntu 24.04

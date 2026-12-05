@@ -212,6 +212,11 @@ const simRate=cat=>(cat==='commerce'?db.params.tauxCommerce:db.params.taux)/100;
 const simCalc=(ca,cat)=>{const imp=Math.round(ca*simRate(cat)*100)/100,dc=dcOf(imp*4);return{imp,dc,tot:imp+dc,net:ca-imp-dc}};
 const simMin=(net,cat)=>{if(!(net>0))return 0;const lim=Math.ceil(net*3+20000);for(let ca=Math.ceil(net);ca<=lim;ca++)if(simCalc(ca,cat).net>=net)return ca;return 0};
 const simMinM=(net,cat)=>{if(!(net>0))return 0;const lim=Math.ceil(net*3+20000);for(let ca=Math.ceil(net);ca<=lim;ca++)if(ca-Math.round(ca*simRate(cat)*100)/100>=net)return ca;return 0};
+const lateCalc=(o)=>{const r2=x=>Math.round(x*100)/100,imp=+o.imp||0,jd=+o.jd||0,jp=+o.jp||0,co=+o.co||0,mo=+o.mo||0,me=+o.me||0,out={maj:0,pay:0,amo:0};   // KVES : estimations d'après CGI art. 184 et 208-I, loi 98-15 art. 27
+ if(jd>0)out.maj=r2(Math.max(imp*(jd<=30?0.05:0.15),db.params.penalite||0));
+ if(jp>0&&imp>0){const n=Math.ceil(jp/30);out.pay=r2(imp*(jp<=30?0.05:0.10)+imp*(0.05+0.005*(n-1)))}
+ if(mo>0&&co>0){let a=co*0.01*Math.ceil(mo);if(me>0)a=Math.min(a,me);out.amo=r2(a)}
+ return out};
 const simSteps=cat=>{const r=simRate(cat),out=[];let lo=0;DC_GRID.forEach(([u,v],i)=>{const from=i===0?0:Math.ceil(lo/4/r);out.push({from,dc:v});lo=u<1e9?(i===0?500:u):lo});return out};
 
 // V1.7.2 : santé du coffre (taille, copie de secours, contrôle d'intégrité des données)
