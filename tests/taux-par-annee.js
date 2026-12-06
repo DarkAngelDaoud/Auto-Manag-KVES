@@ -1,0 +1,31 @@
+// Tests V2.1.46 : taux et plafonds par année. Lancés par run.js
+const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=0,ko=0;const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();
+const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto(BASE+'index.html');
+await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
+const Y=await p.evaluate(()=>{db.activites.push({id:'a1',nom:'Conseil',cat:'services',archive:null});const y=yr();
+ db.encaissements.push({id:'e0',date:(y-1)+'-02-10',montant:100000,activiteId:'a1',mode:'virement',cree:nowIso()},{id:'e1',date:y+'-02-10',montant:100000,activiteId:'a1',mode:'virement',cree:nowIso()});return y});
+const tax=(y)=>p.evaluate(y=>taxe(encPer(y,null)).total/UE,y);
+T('avant tout changement : 10 DH pour 1000 DH à 1 % (les deux années)',await tax(Y-1)===10&&await tax(Y)===10);
+T('aucune année figée tant que rien ne change',await p.evaluate(()=>!db.paramsAn||Object.keys(db.paramsAn).length===0));
+await p.evaluate(()=>nav('more','loi'));await p.waitForSelector('#p_taux');
+await p.click('#ps');await p.waitForTimeout(300);
+T('enregistrer sans changer les taux : rien n\'est figé',await p.evaluate(()=>!db.paramsAn||Object.keys(db.paramsAn).length===0));
+await p.evaluate(()=>nav('more','loi'));await p.waitForSelector('#p_taux');
+await p.fill('#p_taux','2');await p.fill('#p_plafond','300000');await p.click('#ps');await p.waitForTimeout(400);
+T('année passée figée avec les anciens taux et plafond',await p.evaluate(y=>{const a=db.paramsAn&&db.paramsAn[y-1];return !!a&&a.taux===1&&a.plafond===200000&&a.tauxCommerce===0.5&&a.plafondCommerce===500000},Y));
+T('l\'année en cours n\'est pas figée',await p.evaluate(y=>!db.paramsAn[y],Y));
+T('année passée toujours 10 DH (pas recalculée à 2 %)',await tax(Y-1)===10);
+T('année en cours : 20 DH au nouveau taux de 2 %',await tax(Y)===20);
+T('les deux années ensemble : somme exacte 30 DH',await p.evaluate(()=>taxe(db.encaissements).total/UE)===30);
+T('affichage : le taux de l\'année passée reste 1 %',await p.evaluate(y=>taxe(encPer(y-1,null)).rt.taux===1&&taxe(encPer(y,null)).rt.taux===2,Y));
+T('plafond : année passée 200 000 DH, année en cours 300 000 DH',await p.evaluate(y=>plafOf('services',y-1)===200000*100&&plafOf('services',y)===300000*100,Y));
+await p.evaluate(()=>nav('more','loi'));await p.waitForSelector('#p_taux');
+T('Réglages : note des années conservées',/propres taux/.test(await p.textContent('body'))&&new RegExp(String(Y-1)+' : 1 %').test(await p.textContent('body')));
+await p.fill('#p_taux','3');await p.click('#ps');await p.waitForTimeout(400);
+T('second changement : l\'année déjà figée n\'est pas écrasée',await p.evaluate(y=>db.paramsAn[y-1].taux===1,Y)&&await tax(Y-1)===10&&await tax(Y)===30);
+T('données inchangées',await p.evaluate(()=>db.encaissements.length===2));
+for(const f of['langues.js','lang-en.js','lang-ar.js','lang-ary.js']){const s=await (await fetch(BASE+f)).text();T('clé loi.hist dans '+f,s.includes('loi.hist'))}
+T('aucune erreur JS/CSP',errs.length===0);if(errs.length)console.log(errs);
+console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();

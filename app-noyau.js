@@ -66,7 +66,9 @@ function parseMu(s){s=normNum(s).replace(/[\s\u00a0\u202f]/g,'').replace(',','.'
 function parseCts(s){s=normNum(s).replace(/[\s\u00a0\u202f]/g,'').replace(',','.');if(!/^\d{1,8}(\.\d{1,2})?$/.test(s))return null;const[a,b='']=s.split('.');const c=parseInt(a,10)*100+parseInt((b+'00').slice(0,2),10);return c>0?c:null}
 const encPeriode=(y,q)=>db.encaissements.filter(e=>!e.annule&&yearOf(e)===y&&(!q||qOf(e.date)===q));
 // imp et total de taxe() sont en ue (exacts, voir UE)
-function taxe(list){const ca={services:0,commerce:0},p=db.params;list.forEach(e=>{ca[catOf(e)]+=e.montant});const imp={services:ca.services*rateK(p.taux),commerce:ca.commerce*rateK(p.tauxCommerce)};return{ca,imp,caTotal:ca.services+ca.commerce,total:imp.services+imp.commerce}}
+/* V2.1.46 : taux par année. Une année passée garde les taux qui s'appliquaient alors (db.paramsAn[année]) ; sans entrée, les taux courants s'appliquent */
+const rateY=(y,k)=>{const a=(db.paramsAn||{})[y];return a&&a[k]!=null?a[k]:db.params[k]};
+function taxe(list){const ca={services:0,commerce:0},imp={services:0,commerce:0},ys=new Set();list.forEach(e=>{const c=catOf(e),y=yearOf(e);ys.add(y);ca[c]+=e.montant;imp[c]+=e.montant*rateK(rateY(y,c==='commerce'?'tauxCommerce':'taux'))});const y1=ys.size===1?[...ys][0]:yr();return{ca,imp,caTotal:ca.services+ca.commerce,total:imp.services+imp.commerce,rt:{taux:rateY(y1,'taux'),tauxCommerce:rateY(y1,'tauxCommerce')}}}
 /* V2.1.42 : pénalités de retard calculées sur les dates, entiers en unités 1e-8 DH (CGI art. 184 et 208-I) */
 const lcDay=s=>{const [y,m,d]=String(s).slice(0,10).split('-').map(Number);return Date.UTC(y,m-1,d)/864e5},lcDiff=(a,b)=>Math.round(lcDay(a)-lcDay(b));
 function lcMonths(due,paid){const [y,m,d]=due.slice(0,10).split('-').map(Number);let k=0;for(;;){k++;const t=new Date(Date.UTC(y,m-1+k,1)),dm=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)).getUTCDate(),lim=Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),Math.min(d,dm))/864e5;if(lcDay(paid)<=lim||k>600)return k}}
@@ -210,15 +212,15 @@ function gcLogos(){const used=new Set([db.entreprise.logoId,...db.documents.map(
 
 // V1.7.0 : alertes de radiation (loi 114-13, art. 8)
 const plafG=()=>{const p=db.params;if(p.plafondGlobal>0)return p.plafondGlobal;return p.activitePrincipale==='services'?p.plafond:p.activitePrincipale==='commerce'?p.plafondCommerce:0};
-const plafOf=cat=>(cat==='commerce'?db.params.plafondCommerce:db.params.plafond)*100;
+const plafOf=(cat,y=yr())=>rateY(y,cat==='commerce'?'plafondCommerce':'plafond')*100;
 const caCatY=(cat,y)=>db.encaissements.filter(e=>!e.annule&&yearOf(e)===y&&catOf(e)===cat).reduce((a,e)=>a+e.montant,0);
 function legalAlerts(now=new Date()){const Y=now.getFullYear(),o=[],p=db.params;
  const dates=(db.journal||[]).map(j=>new Date(j.d).getFullYear()).filter(y=>y>2000),start=p.anneeInscription||(dates.length?Math.min(...dates):Y);
  const total=db.encaissements.filter(e=>!e.annule&&yearOf(e)===Y).reduce((a,e)=>a+e.montant,0);
  if(Y>start&&now.getMonth()>=9&&total<=0)o.push({k:'lg.nil',cls:now.getMonth()>=11?'bad':'warn',a:[Y]});
- for(const cat of ['services','commerce']){const pl=plafOf(cat),ca=caCatY(cat,Y),pv=caCatY(cat,Y-1),nm=t('cat.'+cat);if(!pl)continue;
-  if(ca>pl)o.push(pv>pl?{k:'lg.cap2',cls:'bad',a:[Y-1,Y,nm]}:{k:'lg.cap1',cls:'bad',a:[Y,nm,dh(ca),dh(pl)]});
-  else if(pv>pl&&ca>0&&ca>=pl*p.alerte/100)o.push({k:'lg.capw',cls:'warn',a:[Y-1,nm,dh(ca),dh(pl)]})}
+ for(const cat of ['services','commerce']){const pl=plafOf(cat),ca=caCatY(cat,Y),pv=caCatY(cat,Y-1),pl0=plafOf(cat,Y-1),nm=t('cat.'+cat);if(!pl)continue;
+  if(ca>pl)o.push(pv>pl0?{k:'lg.cap2',cls:'bad',a:[Y-1,Y,nm]}:{k:'lg.cap1',cls:'bad',a:[Y,nm,dh(ca),dh(pl)]});
+  else if(pv>pl0&&ca>0&&ca>=pl*p.alerte/100)o.push({k:'lg.capw',cls:'warn',a:[Y-1,nm,dh(ca),dh(pl)]})}
  {const pg=(plafG()||0)*100;if(!pg&&!p.plafondGlobal&&caCatY('services',Y)>0&&caCatY('commerce',Y)>0)o.push({k:'lg.cumul',cls:'warn',a:[Y]});if(pg>0){if(total>pg)o.push({k:'lg.capg',cls:'bad',a:[Y,dh(total),dh(pg)]});else if(total>=pg*p.alerte/100)o.push({k:'lg.capgw',cls:'warn',a:[Y,dh(total),dh(pg)]})}}
  return o}
 const legalNotes=()=>legalAlerts().map(x=>`<div class="note ${x.cls}" role="${x.cls==='bad'?'alert':'status'}">${t(x.k,...x.a)}</div>`).join('');

@@ -1,1 +1,1 @@
-{"v":"2.1.45","notes":["Exporter : récapitulatif annuel imprimable (PDF) pour le comptable, avec le CA, l'impôt exact et l'état de chaque déclaration. Aucun calcul modifié."]}
+{"v":"2.1.46","notes":["Taux et plafonds par année : quand tu changes un taux ou un plafond dans Réglages > Lois, les années passées gardent ceux qui s'appliquaient alors ; l'impôt déjà déclaré n'est plus recalculé avec une règle plus récente."]}
