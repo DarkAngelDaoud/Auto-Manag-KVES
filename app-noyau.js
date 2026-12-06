@@ -110,7 +110,19 @@ function declChecks(Y,T,today=localIso()){const L=encPer(Y,T),o=[],noact=L.filte
  L.forEach(e=>{const k=[String(e.date).slice(0,10),e.montant,e.clientId||''].join('|');g[k]=(g[k]||0)+1});const dup=Object.values(g).filter(n=>n>1).reduce((a,n)=>a+n,0);
  if(noact)o.push({k:'ck.noact',a:[noact,rateY(Y,'taux')]});if(dup)o.push({k:'ck.dup',a:[dup]});if(fut)o.push({k:'ck.fut',a:[fut]});return o}
 /* V2.1.47 : bandeau quand l'année en cours dépasse l'année de la loi de finances intégrée */
-const regleAnNote=()=>yr()>REGLES_AN?`<div class="note warn">${t('rg.old',REGLES_AN,yr())}</div>`:'';
+const regleFichier=y=>(window.REGLES_FICHIERS||{})[y],RK4=['taux','tauxCommerce','plafond','plafondCommerce'];
+const regleAnNote=()=>yr()>REGLES_AN&&!regleFichier(yr())?`<div class="note warn">${t('rg.old',REGLES_AN,yr())}</div>`:'';
+/* V2.1.52 : règles de l'année dans un fichier signé regles-AAAA.js, chargé quand il existe (hors ligne : version en cache) */
+const reglesTente={};
+/* seuls les fichiers listés dans la signature sont chargés (aucune requête vers un fichier absent) */
+async function chargerRegles(){let txt='';try{txt=await(await fetch('SIGNATURE-KVES.txt')).text()}catch{}
+ const ys=[...txt.matchAll(/ {2}regles-(\d{4})\.js\b/g)].map(m=>+m[1]).filter(y=>y<=yr()+1&&!regleFichier(y)&&!reglesTente[y]);
+ for(const y of ys){reglesTente[y]=1;const s=document.createElement('script');s.src='regles-'+y+'.js';s.onload=()=>{appliqueRegles();if(db&&!route.sub&&route.tab==='home')nav('home')};s.onerror=()=>{s.remove()};document.head.appendChild(s)}appliqueRegles()}
+/* même valeurs que les réglages : on note l'année comme appliquée sans rien changer ; sinon c'est une proposition à valider */
+function reglesPropo(){const f=regleFichier(yr());if(!f||!db||!db.params||db.params.reglesAn===yr())return null;return RK4.some(k=>f.params[k]!==db.params[k])?f:null}
+function appliqueRegles(){const f=regleFichier(yr());if(f&&db&&db.params&&db.params.reglesAn!==yr()&&!reglesPropo()){db.params.reglesAn=yr();persist().catch(()=>{})}}
+/* les années passées qui ont des données gardent les valeurs en vigueur avant un changement (V2.1.46) */
+function figerAnnees(){db.paramsAn=db.paramsAn||{};const ys=new Set([...db.encaissements.map(yearOf),...db.depenses.map(yearOf),...db.declarations.map(d=>d.annee)]);for(const y of ys)if(y<yr()&&!db.paramsAn[y]){db.paramsAn[y]={};RK4.forEach(k=>db.paramsAn[y][k]=db.params[k])}}
 /* V2.1.43 : rappel de paiement précis après déclaration (date limite, puis retard et pénalité CGI art. 208-I d'après lateCalc) */
 function todoNote(x,td=localIso()){const tag=perTag(x.t);if(x.k==='late')return{cls:'bad',txt:t('dc.late',tag,x.annee)};
  const left=lcDiff(x.due,td);if(left>=0)return{cls:'',txt:left===0?t('dc.topay.0',tag,x.annee,fmt(pd(x.due))):t('dc.topay.d',tag,x.annee,fmt(pd(x.due)),left)};
@@ -284,7 +296,7 @@ function viewWipe(back,authed){show(`<main class="u9">${bigBrand()}<div class="c
   if(authed){try{await unwrap($('#rspw').value,vault.pw)}catch{return err(t('sec.bad'))}}
   busy(e.target,true);try{await wipeAll($('#rsk').checked)}catch{busy(e.target,false);err(t('se.title'))}}}
 
-function viewApp(){bkMirror();sigCheck(sigLocal).then(r=>{sigRes=r;if(['badsig','tampered','missing'].includes(r.state)&&!route.sub&&route.tab==='home')nav('home')}).catch(()=>{});kvGet('vault').then(x=>{vaultBytes=x?x.length:0}).catch(()=>{});const tabs=['home','clients','inv','ech','more'];
+function viewApp(){bkMirror();chargerRegles();sigCheck(sigLocal).then(r=>{sigRes=r;if(['badsig','tampered','missing'].includes(r.state)&&!route.sub&&route.tab==='home')nav('home')}).catch(()=>{});kvGet('vault').then(x=>{vaultBytes=x?x.length:0}).catch(()=>{});const tabs=['home','clients','inv','ech','more'];
  show(`<main id="m"></main><nav aria-label="Navigation principale">${tabs.map(k=>`<button data-tab="${k}" ${route.tab===k?'aria-current="page"':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>${t('tab.'+k)}</button>`).join('')}</nav>`);
  document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>nav(b.dataset.tab));
  const m=$('#m');({home,clients:clientsView,ech,more,inv:invView})[route.tab](m)}
