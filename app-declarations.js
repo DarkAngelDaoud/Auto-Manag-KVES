@@ -25,6 +25,13 @@ ${pay?`<label>${t('dc.f.amount')}<input id="x_m" type="text" inputmode="decimal"
   if(!pay){const free=tx.total===0;db.declarations.push({id:uid(),annee:Y,t:T,statut:free?'paye':'declare',auto:free||undefined,dateDecl:d,datePaie:free?d:null,montant:free?0:null,mu:free?0:null,ref,cree:nowIso()})}
   else{if(r.dateDecl&&d<r.dateDecl)return err(t('dc.e.order'));const c=parseMu($('#x_m').value);if(!c)return err(t('enc.e.montant'));Object.assign(r,{statut:'paye',datePaie:d,mu:c,montant:Math.round(c/1e6),ref:ref||r.ref})}
   log(t(pay?'log.dc.pay':'log.dc.decl',T,Y));await persist();nav('more','decl')}},
+/* V2.1.45 : récapitulatif annuel imprimable pour le comptable (mêmes calculs que les fiches de déclaration) */
+recan(m){const t=tf,dhx=dhxFr,dhe=dheFr,fmt=fmtFr,Y=(route.arg||{}).annee||yr(),e=db.entreprise;let sc=0,si=0;
+ const R=periods().map(p=>{const x=taxe(encPer(Y,p)),r=decl(Y,p);sc+=x.caTotal;si+=x.total;return`<tr><td>${esc(perTag(p,true))}</td><td class="num">${dhx(x.caTotal)}</td><td class="num">${dhe(x.total)}</td><td>${r?(r.statut==='paye'?t('dc.paidon',fmt(pd(r.datePaie))):t('dc.s.decl')):t('dc.s.todo')}</td></tr>`}).join('');
+ m.innerHTML=`<div class="noprint">${backBtn(t('back'))}</div><article class="card invoice" dir="ltr" lang="fr"><div class="inv-h"><div><b>${esc(e.nom||'')}</b>${e.ice?`<div>${t('fac.ice')} : ${esc(e.ice)}</div>`:''}${e.idae?`<div>${t('fac.idae')} : ${esc(e.idae)}</div>`:''}${e.fisc?`<div>${t('fac.if')} : ${esc(e.fisc)}</div>`:''}</div><div class="inv-n"><b class="inv-t1">${t('dc.recan')}</b><div>${Y}</div></div></div>
+<table class="inv-t"><thead><tr><th>${t('dc.period')}</th><th>${t('tx.ca')}</th><th>${t('enc.tax')}</th><th>${t('dc.stat')}</th></tr></thead><tbody>${R}<tr><td><b>${t('dc.total')}</b></td><td class="num"><b>${dhx(sc)}</b></td><td class="num"><b>${dhe(si)}</b></td><td></td></tr></tbody></table><p class="mute">${t('dc.disc')}</p></article>
+<button id="fp" class="sec noprint">${t('fac.print')}</button>`;
+ wireBack(()=>nav('more','exp'));$('#fp').onclick=()=>{holdLock();printDoc(t('dc.recan')+' '+Y)}},
 declfiche(m){const t=tf,dhx=dhxFr,dhe=dheFr,fmt=fmtFr;const a=route.arg||{},Y=a.annee,T=a.t;if(!Y||!T)return nav('more','decl');
  const L=encPer(Y,T).sort((x,y)=>pd(x.date)-pd(y.date)),tx=taxe(L),r=decl(Y,T),e=db.entreprise,p=db.params,per=perFull(T,true);
  m.innerHTML=`<div class="noprint">${backBtn(t('back'))}</div><article class="card invoice" dir="ltr" lang="fr"><div class="inv-h"><div><b>${esc(e.nom||'')}</b>${e.ice?`<div>${t('fac.ice')} : ${esc(e.ice)}</div>`:''}${e.idae?`<div>${t('fac.idae')} : ${esc(e.idae)}</div>`:''}${e.fisc?`<div>${t('fac.if')} : ${esc(e.fisc)}</div>`:''}${e.tpro?`<div>${t('fac.tp')} : ${esc(e.tpro)}</div>`:''}</div><div class="inv-n"><b class="inv-t1">${t('dc.recap')}</b><div>${esc(perTag(T,true))} ${Y}${per?' · '+esc(per):''}</div></div></div>
@@ -37,7 +44,7 @@ declfiche(m){const t=tf,dhx=dhxFr,dhe=dheFr,fmt=fmtFr;const a=route.arg||{},Y=a.
 exp(m){const Y=route.xy||yr(),Q=route.xq||0,ys=[...new Set([yr(),...db.encaissements.map(yearOf),...db.depenses.map(yearOf),...db.documents.map(d=>d.annee),...(db.devis||[]).map(d=>d.annee),...(db.avoirs||[]).map(d=>d.annee)])].sort((x,y)=>y-x),sfx=Y+(Q?'-T'+Q:'');
  m.innerHTML=`${backBtn(t('back'))}<h1>${t('more.exp')}</h1><p class="mute">${t('ex.hint')}</p><div class="filters">${ys.map(y=>`<button data-y="${y}" aria-pressed="${y===Y}">${y}</button>`).join('')}</div><div class="filters">${[0,1,2,3,4].map(q=>`<button data-q="${q}" aria-pressed="${q===Q}">${q?'T'+q:t('enc.f.all')}</button>`).join('')}</div>
 <div class="card"><button id="x1">${t('ex.enc')}</button><button id="x2" class="sec">${t('ex.fac')}</button><button id="x3" class="sec">${t('ex.dep')}</button><button id="x5" class="sec">${t('ex.dv')}</button><button id="x6" class="sec">${t('ex.av')}</button></div>
-<div class="card"><button id="x7">${t('ex.rec')}</button><p class="mute">${t('ex.rec.w')}</p></div>
+<div class="card"><button id="x7">${t('ex.rec')}</button><button id="x8" class="sec">${t('ex.recp')}</button><p class="mute">${t('ex.rec.w')}</p></div>
 <div class="card"><b>${t('ex.json')}</b><p class="mute">${t('ex.json.w')}</p><button id="x4" class="sec">${t('ex.json.b')}</button></div>`;
  wireBack(toPlus);m.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{route.xy=+b.dataset.y;viewApp()});m.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{route.xq=+b.dataset.q;viewApp()});
  const st=x=>tf(x.annule?'enc.cancelled':'ex.valid'),act=id=>an(id)||'',catT=id=>{const c=(db.activites.find(x=>x.id===id)||{}).cat;return c?tf('cat.'+c):''};
@@ -51,5 +58,6 @@ exp(m){const Y=route.xy||yr(),Q=route.xq||0,ys=[...new Set([yr(),...db.encaissem
   for(const p of periods()){const[a,b]=perMonths(p);if(a<lo||b>hi)continue;const x=taxe(encPer(Y,p)),r=decl(Y,p);sc+=x.caTotal;si+=x.total;
    rows.push([p,isoOf(dueDate(Y,p)),csvDh(x.caTotal),dx(x.total),r?(r.statut==='paye'?'Déclarée et payée':'Déclarée, paiement à faire'):'Non déclarée',r?(r.dateDecl||'').slice(0,10):'',r&&r.statut==='paye'?(r.datePaie||'').slice(0,10):''])}
   rows.push(['Total','',csvDh(sc),dx(si),'','','']);csvFile('recapitulatif-'+sfx+'.csv',['Période','Échéance','CA encaissé (DH)','Impôt dû (DH)','Déclaration','Date de déclaration','Date de paiement'],rows)};
+ $('#x8').onclick=()=>nav('more','recan',{annee:Y});
  $('#x4').onclick=()=>confirmBox(m,t('ex.json.c'),t('ex.json.y'),()=>{saveFile('auto-manag-kves-donnees-'+localIso()+'.json','application/json',JSON.stringify(db,null,1));viewApp()})}
 });

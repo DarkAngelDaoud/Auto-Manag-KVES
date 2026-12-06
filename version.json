@@ -1,1 +1,1 @@
-{"v":"2.1.44","notes":["Exporter : nouveau récapitulatif CSV pour le comptable, une ligne par période (chiffre d'affaires, impôt exact, déclaration, paiement). Aucun calcul modifié."]}
+{"v":"2.1.45","notes":["Exporter : récapitulatif annuel imprimable (PDF) pour le comptable, avec le CA, l'impôt exact et l'état de chaque déclaration. Aucun calcul modifié."]}
