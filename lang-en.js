@@ -835,5 +835,12 @@ LANGS.en={
 "locale": "en-GB",
 "lang.title": "Language",
 "lang.hint": "Invoices, summaries and CSV exports always stay in French, the reference language for legal documents.",
-"more.lang": "Language"
+"more.lang": "Language",
+"aide.btn": "Help for this screen",
+"aide.title": "User guide",
+"aide.close": "Close",
+"aide.search": "Search the user guide",
+"aide.fr": "The user guide is written in French.",
+"aide.none": "No result.",
+"more.aide": "User guide"
 };

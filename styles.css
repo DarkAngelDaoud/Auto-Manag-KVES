@@ -150,3 +150,10 @@ nav button[aria-current=page] svg{background:var(--tint)}
 
 .gd summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}.gd p{margin:.4rem 0 0}
 .srow{display:grid;grid-template-columns:minmax(96px,36%) 1fr auto;gap:.5rem;align-items:center;min-height:32px}.srow progress{width:100%;height:10px;accent-color:var(--pri)}.srow.best b{color:var(--pri)}.srow b{white-space:nowrap}
+.aidebtn{float:right;margin-inline-start:8px;font-weight:700;font-size:20px;border-radius:50%}
+.aidov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.aidbox{background:var(--bg,#fff);color:var(--text);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
+.aidtop{display:flex;justify-content:space-between;align-items:center;gap:8px}.aidtop h2{margin:0}
+.aidl dt{font-weight:700;margin-top:.6rem}.aidl dd{margin:.1rem 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.aidbox input[type=search]{width:100%}
+[dir=rtl] .aidebtn{float:left}

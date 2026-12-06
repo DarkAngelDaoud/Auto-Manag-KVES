@@ -1,1 +1,1 @@
-{"v":"2.1.53","notes":["Mise à jour fiabilisée sur connexion lente : la vérification de la signature d'une nouvelle version attend maintenant que tous ses fichiers soient téléchargés, au lieu de la refuser à tort. Aucun calcul modifié."]}
+{"v":"2.1.54","notes":["Mode d'emploi détaillé intégré : un bouton « ? » sur chaque écran ouvre l'aide de cet écran (chaque bouton et chaque champ expliqués), avec recherche. Aucun calcul modifié."]}

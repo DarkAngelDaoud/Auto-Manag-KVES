@@ -178,7 +178,7 @@ function eyes(){document.querySelectorAll('input[type=password]:not([data-eye])'
 new MutationObserver(eyes).observe(app,{childList:true,subtree:true});
 const err=m=>{const e=$('#err');e.textContent=m;e.hidden=false};
 const busy=(b,on)=>{b.disabled=on;b.dataset.t=b.dataset.t||b.textContent;b.textContent=on?t('busy'):b.dataset.t};
-function nav(tab,sub=null,arg=null){route.tab=tab;route.sub=sub;route.arg=arg;viewApp();scrollTo(0,0)}
+function nav(tab,sub=null,arg=null){document.getElementById('aidov')?.remove();route.tab=tab;route.sub=sub;route.arg=arg;viewApp();scrollTo(0,0)}
 // V2.1.7 : à l'impression, le nom du document est celui de la société (pas le nom de l'application)
 const docOwner=()=>(db&&db.entreprise&&db.entreprise.nom)||'Auto Manag KVES';
 function printDoc(label){const old=document.title;document.title=docOwner()+(label?' · '+label:'');const back=()=>{document.title=old;window.removeEventListener('afterprint',back)};window.addEventListener('afterprint',back);setTimeout(back,60000);window.print()}
@@ -299,5 +299,5 @@ function viewWipe(back,authed){show(`<main class="u9">${bigBrand()}<div class="c
 function viewApp(){bkMirror();chargerRegles();sigCheck(sigLocal).then(r=>{sigRes=r;if(['badsig','tampered','missing'].includes(r.state)&&!route.sub&&route.tab==='home')nav('home')}).catch(()=>{});kvGet('vault').then(x=>{vaultBytes=x?x.length:0}).catch(()=>{});const tabs=['home','clients','inv','ech','more'];
  show(`<main id="m"></main><nav aria-label="Navigation principale">${tabs.map(k=>`<button data-tab="${k}" ${route.tab===k?'aria-current="page"':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>${t('tab.'+k)}</button>`).join('')}</nav>`);
  document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>nav(b.dataset.tab));
- const m=$('#m');({home,clients:clientsView,ech,more,inv:invView})[route.tab](m)}
+ const m=$('#m');({home,clients:clientsView,ech,more,inv:invView})[route.tab](m);if(typeof aideBtn==='function')aideBtn(m)}
 const subs={};
