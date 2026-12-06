@@ -9,8 +9,8 @@ T('par défaut : trimestrielle, 4 périodes',await P.evaluate(()=>db.params.peri
 await set('M');T('mensuelle : 12 périodes',await P.evaluate(()=>periods().length===12&&periods()[0]==='M01'&&periods()[11]==='M12'));
 // échéances : fin du mois suivant
 const dd=await P.evaluate(()=>[dueDate(2026,'M01'),dueDate(2026,'M02'),dueDate(2026,'M11'),dueDate(2026,'M12')].map(d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()));
-T('échéances : janvier → 28 février (2026), nov → 31 déc, déc → 31 janvier suivant',dd.join()==='2026-2-28,2026-3-31,2026-12-31,2027-1-31'.replace('2026-3-31','2026-3-31'));
-await set('T');T('trimestrielle inchangée (T1 → 30 avril, T4 → 31 janvier)',await P.evaluate(()=>[dueDate(2026,'T1'),dueDate(2026,'T4')].map(d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()).join()==='2026-4-30,2027-1-31'));
+T('échéances (report art. 163-I) : janvier → 28 février (samedi) donc 2 mars 2026, nov → 31 déc, déc → 31 janvier 2027 (dimanche) donc 1er février',dd.join()==='2026-3-2,2026-3-31,2026-12-31,2027-2-1');
+await set('T');T('trimestrielle (T1 → 30 avril, T4 → 31 janvier 2027 dimanche donc 1er février)',await P.evaluate(()=>[dueDate(2026,'T1'),dueDate(2026,'T4')].map(d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()).join()==='2026-4-30,2027-2-1'));
 // CA par mois
 await E('2026-03-31',100000);await E('2026-04-01',200000);await E('2026-04-30',300000);await E('2026-05-02',400000);
 T('CA du mois d\'avril (2 encaissements)',await P.evaluate(()=>encPer(2026,'M04').reduce((a,e)=>a+e.montant,0)===500000));
@@ -18,7 +18,7 @@ T('CA du T2 = avril + mai',await P.evaluate(()=>encPer(2026,'T2').reduce((a,e)=>
 T('un encaissement annulé est exclu',await P.evaluate(()=>{db.encaissements.push({id:'z',date:'2026-04-10',montant:999,annule:'2026-04-11'});return encPer(2026,'M04').reduce((a,e)=>a+e.montant,0)===500000}));
 // prochaine échéance et retards en mensuel
 await set('M');
-const nx=await P.evaluate(()=>{const n=nextDeadline(new Date(2026,4,10));return n.t+'|'+n.annee+'|'+n.date.getMonth()+'/'+n.date.getDate()});T('mensuel : au 10 mai, prochaine échéance = avril (30 mai)',nx==='M04|2026|4/31'||nx==='M04|2026|4/31');
+const nx=await P.evaluate(()=>{const n=nextDeadline(new Date(2026,4,10));return n.t+'|'+n.annee+'|'+n.date.getMonth()+'/'+n.date.getDate()});T('mensuel : au 10 mai, prochaine échéance = avril (31 mai, dimanche, donc lundi 1er juin)',nx==='M04|2026|5/1');
 const late=await P.evaluate(()=>todoDecl(new Date(2026,4,10)).filter(x=>x.k==='late').map(x=>x.t).join());T('mensuel : mars (échu fin avril, CA > 0) signalé en retard',late==='M03');
 await P.evaluate(()=>{db.declarations.push({id:'d1',annee:2026,t:'M03',statut:'paye',dateDecl:'2026-04-20',datePaie:'2026-04-20',montant:1000,auto:0})});
 T('mars déclaré : plus de retard',await P.evaluate(()=>todoDecl(new Date(2026,4,10)).filter(x=>x.k==='late').length===0));

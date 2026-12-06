@@ -93,7 +93,10 @@ const perFull=(T,fr)=>String(T)[0]==='M'?'':(fr?tf:t)('ql.'+T);
 const perTitle=(T,Y,fr)=>perTag(T,fr)+' '+Y+(perFull(T,fr)?' · '+perFull(T,fr):'');
 // une période est « couverte » si l'autre option (mensuelle/trimestrielle) l'a déjà déclarée : évite les faux retards après un changement d'option
 const declCov=(y,T)=>{const r=decl(y,T);if(r)return r;if(String(T)[0]==='M')return decl(y,'T'+Math.ceil(+String(T).slice(1)/3));const q=+String(T).slice(1);return[1,2,3].map(i=>decl(y,'M'+String((q-1)*3+i).padStart(2,'0'))).find(Boolean)};
-const dueDate=(y,T)=>{if(String(T)[0]==='M')return new Date(y,+String(T).slice(1)+1,0);const e=db.params.echeances.find(x=>x.t===T),[m,d]=e.md.split('-').map(Number);return new Date(T==='T4'?y+1:y,m-1,d)};
+const dueBase=(y,T)=>{if(String(T)[0]==='M')return new Date(y,+String(T).slice(1)+1,0);const e=db.params.echeances.find(x=>x.t===T),[m,d]=e.md.split('-').map(Number);return new Date(T==='T4'?y+1:y,m-1,d)};
+/* V2.1.51 : report au premier jour ouvrable qui suit (CGI art. 163-I) : samedi, dimanche et fêtes nationales à date fixe */
+const ouvrable=x=>{const g=x.getDay();return g!==0&&g!==6&&!FERIES_FIXES.includes(String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'))};
+const dueDate=(y,T)=>{let x=dueBase(y,T);while(!ouvrable(x))x=new Date(x.getFullYear(),x.getMonth(),x.getDate()+1);return x};
 function nextDeadline(now=new Date()){const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),L=[];
  for(let y=t0.getFullYear()-2;y<=t0.getFullYear()+1;y++)for(const p of periods())L.push({date:dueDate(y,p),t:p,annee:y});
  L.sort((x,y)=>x.date-y.date);const best=L.find(x=>x.date>=t0&&!declCov(x.annee,x.t))||L.find(x=>x.date>=t0);

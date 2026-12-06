@@ -11,7 +11,7 @@ T('constantes : année 2026 et date de relecture',A.an===2026&&/^\d{4}-\d\d-\d\d
 await p.evaluate(()=>nav('home'));await p.waitForTimeout(300);
 T('année couverte : aucun bandeau sur l\'accueil',!/loi de finances/.test(N(await p.textContent('body')))||A.y>A.an);
 await p.evaluate(()=>nav('more','regles'));await p.waitForSelector('#ai');
-T('écran Règles : date de relecture et année affichées',/Règles relues le 5 déc\. 2026, d'après les textes en vigueur pour l'année 2026/.test(N(await p.textContent('body'))));
+T('écran Règles : date de relecture et année affichées',/Règles relues le 6 déc\. 2026, d'après les textes en vigueur pour l'année 2026/.test(N(await p.textContent('body'))));
 T('année couverte : aucun bandeau d\'avertissement',A.y>A.an||!/datent de la loi de finances/.test(await p.textContent('body')));
 T('aucune erreur (année courante)',errs.length===0);
 const q=await boot(b,true);

@@ -11,13 +11,13 @@ const a=await dl(),L=a.txt.split('\r\n');
 T('fichier echeances-AAAA.ics, calendrier valide',a.name==='echeances-'+Y+'.ics'&&L[0]==='BEGIN:VCALENDAR'&&L.includes('VERSION:2.0')&&L[L.length-2]==='END:VCALENDAR'&&L[L.length-1]==='');
 T('4 événements et 4 rappels (trimestriel)',(a.txt.match(/BEGIN:VEVENT/g)||[]).length===4&&(a.txt.match(/BEGIN:VALARM/g)||[]).length===4&&(a.txt.match(/END:VEVENT/g)||[]).length===4);
 T('T1 : échéance 30 avril, journée entière, fin le lendemain',a.txt.includes('DTSTART;VALUE=DATE:'+Y+'0430')&&a.txt.includes('DTEND;VALUE=DATE:'+Y+'0501')&&a.txt.includes('UID:amk-'+Y+'-T1@auto-manag-kves'));
-T('T4 : échéance 31 janvier de l\'année suivante',a.txt.includes('DTSTART;VALUE=DATE:'+(Y+1)+'0131'));
+const iso4=(await p.evaluate(Y=>isoOf(dueDate(Y,'T4')),Y)).replace(/-/g,'');T('T4 : échéance du 31 janvier de l\'année suivante, reportée si jour non ouvrable (art. 163-I)',a.txt.includes('DTSTART;VALUE=DATE:'+iso4)&&iso4.startsWith(String(Y+1)));
 T('rappel 7 jours avant (délai d\'alerte des Réglages)',a.txt.includes('TRIGGER:-P7D'));
 T('titre en français avec période et année',a.txt.includes('SUMMARY:Déclaration et paiement du CA ')&&a.txt.includes(' '+Y+'\r\n'));
-T('mention de vérification du jour non ouvré',a.txt.includes('jour non ouvré'));
+T('mention du report art. 163-I',a.txt.includes('art. 163-I'));
 await p.evaluate(()=>{db.params.periodicite='M';db.params.alerteJours=3;nav('more','exp')});await p.waitForSelector('#x9');
 const m=await dl();
-T('mensuel : 12 événements, rappel 3 jours, M01 au dernier jour de février',(m.txt.match(/BEGIN:VEVENT/g)||[]).length===12&&m.txt.includes('TRIGGER:-P3D')&&/DTSTART;VALUE=DATE:\d{4}02(28|29)/.test(m.txt));
+T('mensuel : 12 événements, rappel 3 jours, M01 à la fin février (reportée si non ouvrable)',(m.txt.match(/BEGIN:VEVENT/g)||[]).length===12&&m.txt.includes('TRIGGER:-P3D')&&m.txt.includes('DTSTART;VALUE=DATE:'+(await p.evaluate(Y=>isoOf(dueDate(Y,'M01')),Y)).replace(/-/g,'')));
 await p.evaluate(()=>{route.xy=null;});
 T('aucune donnée modifiée',await p.evaluate(()=>db.encaissements.length===0&&db.declarations.length===0));
 for(const f of['langues.js','lang-en.js','lang-ar.js','lang-ary.js']){const s=await (await fetch(BASE+f)).text();T('clés ex.ics dans '+f,s.includes('ex.ics')&&s.includes('ex.ics.w'))}

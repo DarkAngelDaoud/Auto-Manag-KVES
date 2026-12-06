@@ -1,1 +1,1 @@
-{"v":"2.1.50","notes":["Déclarations : contrôle de cohérence avant de déclarer une période (encaissements sans activité comptés comme services, doublons probables, dates dans le futur). Informatif, ne bloque rien, aucun calcul modifié."]}
+{"v":"2.1.51","notes":["Échéances : quand la date limite tombe un samedi, un dimanche ou une fête nationale à date fixe, elle est reportée au premier jour ouvrable qui suit (CGI, art. 163-I) ; les échéances, rappels, pénalités et le calendrier en tiennent compte. Les fêtes religieuses à date variable ne sont pas connues de l'appli."]}
