@@ -1,12 +1,12 @@
 'use strict';
 /* Auto Manag KVES · signé KVES · constantes et règles légales par défaut (modifiables dans l'application : Plus, Règles légales). Règles légales en DH ; montants des opérations en centimes. */
 const APP_URL='https://darkangeldaoud.github.io/Auto-Manag-KVES/';
-const APP_VERSION='2.1.47',PW_ITER=600000,RK_ITER=100000,AUTOLOCK_MS=5*60*1000,DAY=864e5;
+const APP_VERSION='2.1.48',PW_ITER=600000,RK_ITER=100000,AUTOLOCK_MS=5*60*1000,DAY=864e5;
 const DONNEES={params:{taux:1,plafond:200000,tauxCommerce:0.5,plafondCommerce:500000,alerte:80,seuilClient:80000,plafondGlobal:0,activitePrincipale:'',retenue:30,penalite:100,alerteJours:7,periodicite:'T',
  echeances:[{t:'T1',l:'Janvier à mars',md:'04-30'},{t:'T2',l:'Avril à juin',md:'07-31'},{t:'T3',l:'Juillet à septembre',md:'10-31'},{t:'T4',l:'Octobre à décembre',md:'01-31'}]}};
 
 // V1.7.0 : références légales (textes consultés le 26/11/2026 : loi 114-13, CGI 2026 ; relus le 05/12/2026 avec le guide DGI 2026, les décrets 2-15-263, 2-15-942 et 2-22-208 et la note circulaire 737)
-/* V2.1.47 : fraîcheur des règles. REGLES_AN = année de la loi de finances intégrée ; REGLES_VERIF = date de la dernière relecture des textes */
+/* V2.1.48 : fraîcheur des règles. REGLES_AN = année de la loi de finances intégrée ; REGLES_VERIF = date de la dernière relecture des textes */
 const REGLES_AN=2026,REGLES_VERIF='2026-12-05';
 const REGLES=[
 {id:'pf1',ok:1,t:"Plafond du chiffre d'affaires annuel encaissé : prestations de services",v:p=>dhp(p.plafond),s:'Loi 114-13, art. 1'},

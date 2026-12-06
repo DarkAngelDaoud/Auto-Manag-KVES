@@ -1,1 +1,1 @@
-{"v":"2.1.47","notes":["Fraîcheur des règles : l'écran Règles légales indique la date de relecture et l'année de loi de finances intégrée ; dès qu'une nouvelle année commence sans mise à jour des règles, un bandeau d'avertissement s'affiche sur l'accueil."]}
+{"v":"2.1.48","notes":["Exporter : les échéances de déclaration et de paiement de l'année s'ajoutent au calendrier du téléphone (fichier .ics) avec un rappel avant chaque date. Aucun calcul modifié."]}
