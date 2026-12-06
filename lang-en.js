@@ -237,7 +237,7 @@ LANGS.en={
 "pl.g2": "My activity",
 "pl.g2d": "Your business details and your activities.",
 "pl.g3": "Tools and rules",
-"pl.g3d": "Simulator, legal rules and translation review.",
+"pl.g3d": "Simulator and legal rules.",
 "pl.g4": "Settings",
 "pl.g4d": "Display, vault security and backup.",
 "pl.demod": "Try the app with fictitious data, erasable in one tap.",

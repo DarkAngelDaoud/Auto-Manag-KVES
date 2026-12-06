@@ -61,7 +61,7 @@ LANGS.ary={
 "pl.g2": "N-nachat dyali",
 "pl.g2d": "M3loumat d ch-cherika dyalek w l-anchita dyalek.",
 "pl.g3": "Adawat w 9awa3id",
-"pl.g3d": "L-mo7akii, l-9awa3id l-9anouniya w mourajaat t-tarjamat.",
+"pl.g3d": "L-mo7akii w l-9awa3id l-9anouniya.",
 "pl.g4": "L-i3dadat",
 "pl.g4d": "L-3ard, aman l-khizana w n-nskha l-i7tiyatiya.",
 "pl.demod": "Jerreb t-tatbiq b m3tayat wahmiya, w t9der tmse7ha b dghta wa7da.",

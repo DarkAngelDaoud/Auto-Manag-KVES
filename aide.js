@@ -48,8 +48,8 @@ window.AIDE=[
 ['Report',"Si la date limite tombe un week-end ou un jour férié fixe, elle est reportée au premier jour ouvrable suivant. Les fêtes religieuses variables ne sont pas connues de l'appli : vérifie le calendrier officiel."]]},
 {k:['more:'],t:'Plus',p:"Menu de tout le reste, en quatre groupes.",b:[
 ['Gestion',"Encaissements, Dépenses, Déclarations, Exports, Mon année."],['Mon activité',"Mon entreprise, Activités, Prestations enregistrées, Factures récurrentes, Guide de démarrage."],
-['Outils et règles',"Simulateur, Règles légales (tes réglages), Références légales (sources), Relecture des traductions."],['Réglages',"Affichage, Sécurité, Sauvegarde, Verrouiller maintenant."],
-['Données d\'exemple',"Charge ou efface des données fictives pour essayer."],['À propos / Vérifier l\'application',"Version, signature KVES et vérification d'authenticité."],
+['Outils et règles',"Simulateur, Règles légales (tes réglages), Références légales (sources)."],['Réglages',"Affichage, Sécurité, Sauvegarde, Verrouiller maintenant."],
+['Données d\'exemple',"Charge ou efface des données fictives pour essayer."],['À propos / Vérifier l\'application / Relecture des traductions',"Version, signature KVES et vérification d'authenticité ; la relecture des traductions (outil de contrôle) est un lien discret en bas de cette carte."],
 ['Mettre à jour vers la version…',"Apparaît quand une nouvelle version est prête ; elle n'est installée qu'après vérification de sa signature."],['Partager / Légal',"Lien et QR code de l'appli (sans données) ; mentions légales, confidentialité, conditions."]]},
 {k:['more:enc','more:encform'],t:'Encaissements',p:"La base de tout : l'impôt et les déclarations se calculent sur le chiffre d'affaires réellement encaissé.",b:[
 ['+ Encaissement',"Nouveau paiement reçu."],['Date de l\'encaissement',"Date où tu as été payé : elle détermine la période de déclaration."],['Client (facultatif)',"Lie le paiement à un client."],
