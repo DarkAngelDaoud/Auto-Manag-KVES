@@ -30,7 +30,9 @@ const sigPinGet=()=>sigPin!==undefined?Promise.resolve(sigPin):sigKeyFrom(sigLoc
 sigPinGet();
 /* Mise à jour : la nouvelle version doit être signée par la même clé, et porter le numéro annoncé. Sans clé configurée, rien n'est exigé. Navigateur trop ancien pour Ed25519 : on ne bloque pas. */
 async function updVerify(v,name){name=name||'amk-v'+v;const pin=await sigPinGet();if(!pin)return true;
- for(let k=0;k<20;k++){try{if(await caches.has(name)){const c=await caches.open(name);if(await c.match('./SIGNATURE-KVES.sig'))break}}catch{}await new Promise(r=>setTimeout(r,k<2?300:1000))}
+ /* V2.1.53 : on attend que tous les fichiers de la liste signée soient dans le cache (connexion lente), pas seulement la signature */
+ const full=async c=>{const m=await c.match('./SIGNATURE-KVES.txt');if(!m||!await c.match('./SIGNATURE-KVES.sig'))return false;for(const x of(await m.text()).matchAll(/^[0-9a-f]{64}  (.+)$/gm))if(!await c.match('./'+x[1]))return false;return true};
+ for(let k=0;k<45;k++){try{if(await caches.has(name)&&await full(await caches.open(name)))break}catch{}await new Promise(r=>setTimeout(r,k<2?300:1000))}
  let r;try{const c=await caches.open(name),get=async p=>{const x=await c.match('./'+p);return x?x.arrayBuffer():null};r=await sigCheck(get,pin);const nk=await sigKeyFrom(get);if(r.state!=='unsupported'&&(!nk||sigHex(nk)!==sigHex(pin)))r={state:'badsig'}}catch{r={state:'badsig'}}
  if(r.state==='unsupported')return true;
  if(r.state==='ok'&&r.v===v)return true;try{await caches.delete(name)}catch{}return false}

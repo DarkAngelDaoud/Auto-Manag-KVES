@@ -1,16 +1,16 @@
 'use strict';
 /* Auto Manag KVES · signé KVES · constantes et règles légales par défaut (modifiables dans l'application : Plus, Règles légales). Règles légales en DH ; montants des opérations en centimes. */
 const APP_URL='https://darkangeldaoud.github.io/Auto-Manag-KVES/';
-const APP_VERSION='2.1.52',PW_ITER=600000,RK_ITER=100000,AUTOLOCK_MS=5*60*1000,DAY=864e5;
+const APP_VERSION='2.1.53',PW_ITER=600000,RK_ITER=100000,AUTOLOCK_MS=5*60*1000,DAY=864e5;
 const DONNEES={params:{taux:1,plafond:200000,tauxCommerce:0.5,plafondCommerce:500000,alerte:80,seuilClient:80000,plafondGlobal:0,activitePrincipale:'',retenue:30,penalite:100,alerteJours:7,periodicite:'T',
  echeances:[{t:'T1',l:'Janvier à mars',md:'04-30'},{t:'T2',l:'Avril à juin',md:'07-31'},{t:'T3',l:'Juillet à septembre',md:'10-31'},{t:'T4',l:'Octobre à décembre',md:'01-31'}]}};
 
 // V1.7.0 : références légales (textes consultés le 26/11/2026 : loi 114-13, CGI 2026 ; relus le 05/12/2026 avec le guide DGI 2026, les décrets 2-15-263, 2-15-942 et 2-22-208 et la note circulaire 737)
-/* V2.1.52 : fraîcheur des règles. REGLES_AN = année de la loi de finances intégrée ; REGLES_VERIF = date de la dernière relecture des textes */
+/* V2.1.53 : fraîcheur des règles. REGLES_AN = année de la loi de finances intégrée ; REGLES_VERIF = date de la dernière relecture des textes */
 const REGLES_AN=2026,REGLES_VERIF='2026-12-06';
-/* V2.1.52 : CGI art. 163-I : un délai qui expire un jour férié ou chômé légal est reporté au premier jour ouvrable qui suit. Fêtes nationales à date fixe (11 janv., 14 janv., 1er mai, 30 juil., 14 août, 20 août, 21 août, 6 nov., 18 nov.) ; les fêtes religieuses, à date variable, ne sont pas connues de l'appli */
+/* V2.1.53 : CGI art. 163-I : un délai qui expire un jour férié ou chômé légal est reporté au premier jour ouvrable qui suit. Fêtes nationales à date fixe (11 janv., 14 janv., 1er mai, 30 juil., 14 août, 20 août, 21 août, 6 nov., 18 nov.) ; les fêtes religieuses, à date variable, ne sont pas connues de l'appli */
 const FERIES_FIXES=['01-11','01-14','05-01','07-30','08-14','08-20','08-21','11-06','11-18'];
-/* V2.1.52 : points à relire chaque année dans la loi de finances (revue annuelle, case à cocher personnelle) */
+/* V2.1.53 : points à relire chaque année dans la loi de finances (revue annuelle, case à cocher personnelle) */
 const REVUE_IDS=['pf1','pf2','tx1','tx2','dc','pen','maj','pay','act','exc','cs','tva'];
 const REGLES=[
 {id:'pf1',ok:1,t:"Plafond du chiffre d'affaires annuel encaissé : prestations de services",v:p=>dhp(p.plafond),s:'Loi 114-13, art. 1'},

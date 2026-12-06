@@ -1,1 +1,1 @@
-{"v":"2.1.52","notes":["Règles de l'année dans un fichier signé regles-AAAA.js : chaque nouvelle loi de finances arrive comme un fichier ajouté, sans changer le code ; l'appli propose d'appliquer les nouveaux taux et plafonds (tu valides), les années passées gardent les leurs."]}
+{"v":"2.1.53","notes":["Mise à jour fiabilisée sur connexion lente : la vérification de la signature d'une nouvelle version attend maintenant que tous ses fichiers soient téléchargés, au lieu de la refuser à tort. Aucun calcul modifié."]}
