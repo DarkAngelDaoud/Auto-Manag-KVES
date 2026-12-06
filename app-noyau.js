@@ -102,6 +102,8 @@ function todoDecl(now=new Date()){const t0=new Date(now.getFullYear(),now.getMon
  for(let y=t0.getFullYear()-1;y<=t0.getFullYear();y++)for(const p of periods()){const due=dueDate(y,p),r=decl(y,p);
   if(!r){if(!declCov(y,p)&&due<t0&&t0-due<400*DAY&&(taxe(encPer(y,p)).caTotal>0||perCounts(y,p)))o.push({k:'late',annee:y,t:p})}else if(r.statut==='declare')o.push({k:'pay',annee:y,t:p,due:isoOf(due)})}
  return o}
+/* V2.1.47 : bandeau quand l'année en cours dépasse l'année de la loi de finances intégrée */
+const regleAnNote=()=>yr()>REGLES_AN?`<div class="note warn">${t('rg.old',REGLES_AN,yr())}</div>`:'';
 /* V2.1.43 : rappel de paiement précis après déclaration (date limite, puis retard et pénalité CGI art. 208-I d'après lateCalc) */
 function todoNote(x,td=localIso()){const tag=perTag(x.t);if(x.k==='late')return{cls:'bad',txt:t('dc.late',tag,x.annee)};
  const left=lcDiff(x.due,td);if(left>=0)return{cls:'',txt:left===0?t('dc.topay.0',tag,x.annee,fmt(pd(x.due))):t('dc.topay.d',tag,x.annee,fmt(pd(x.due)),left)};

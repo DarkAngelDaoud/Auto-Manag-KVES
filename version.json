@@ -1,1 +1,1 @@
-{"v":"2.1.46","notes":["Taux et plafonds par année : quand tu changes un taux ou un plafond dans Réglages > Lois, les années passées gardent ceux qui s'appliquaient alors ; l'impôt déjà déclaré n'est plus recalculé avec une règle plus récente."]}
+{"v":"2.1.47","notes":["Fraîcheur des règles : l'écran Règles légales indique la date de relecture et l'année de loi de finances intégrée ; dès qu'une nouvelle année commence sans mise à jour des règles, un bandeau d'avertissement s'affiche sur l'accueil."]}
