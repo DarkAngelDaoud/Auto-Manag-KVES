@@ -1,0 +1,30 @@
+// Tests V2.1.50 : contrôle de cohérence avant déclaration. Lancés par run.js
+const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=0,ko=0;const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};
+const N=s=>s.replace(/\s/g,' ');
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();
+const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto(BASE+'index.html');
+await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
+const Y=await p.evaluate(()=>{db.params.periodicite='T';db.activites.push({id:'a1',nom:'Conseil',cat:'services',archive:null});const y=yr()-1;
+ db.encaissements.push({id:'e1',date:y+'-02-10',montant:100000,activiteId:'a1',clientId:'c1',mode:'virement',cree:nowIso()});return y});
+const C=(T,today)=>p.evaluate(([T,today])=>declChecks(yr()-1,T,today),[T,today]);
+T('période propre : aucune anomalie',(await C('T1','2030-01-01')).length===0);
+await p.evaluate(y=>{db.encaissements.push({id:'e2',date:y+'-03-05',montant:50000,activiteId:'zzz',mode:'virement',cree:nowIso()},{id:'e3',date:y+'-03-06',montant:70000,activiteId:'a1',clientId:'c2',mode:'virement',cree:nowIso()},{id:'e4',date:y+'-03-06',montant:70000,activiteId:'a1',clientId:'c2',mode:'virement',cree:nowIso()})},Y);
+let r=await C('T1','2030-01-01');
+T('encaissement sans activité détecté (1) avec le taux',r.some(x=>x.k==='ck.noact'&&x.a[0]===1&&x.a[1]===1));
+T('doublon probable détecté (2 encaissements concernés)',r.some(x=>x.k==='ck.dup'&&x.a[0]===2));
+T('pas de date future avec une date d\'aujourd\'hui récente',!r.some(x=>x.k==='ck.fut'));
+r=await C('T1',Y+'-03-01');
+T('dates dans le futur détectées (3 encaissements après le 1er mars)',r.some(x=>x.k==='ck.fut'&&x.a[0]===3));
+T('un autre trimestre n\'est pas concerné',(await C('T2','2030-01-01')).length===0);
+await p.evaluate(y=>nav('more','declform',{annee:y,t:'T1',step:'declare'}),Y);await p.waitForSelector('#sv');
+const tx=N(await p.textContent('body'));
+T('écran Déclarer : avertissements affichés',/1 encaissement\(s\) sans activité : ils sont comptés comme services, au taux de 1 %/.test(tx)&&/2 encaissements semblent en double/.test(tx));
+await p.evaluate(y=>{db.encaissements=db.encaissements.filter(e=>e.id==='e1');nav('more','declform',{annee:y,t:'T1',step:'declare'})},Y);await p.waitForSelector('#sv');
+T('période propre : « aucune anomalie détectée »',/aucune anomalie détectée/.test(await p.textContent('body')));
+T('rien n\'est modifié ni bloqué : bouton Enregistrer présent',await p.evaluate(()=>db.declarations.length===0)&&await p.locator('#sv').count()===1);
+await p.click('#sv');await p.waitForTimeout(500);
+T('enregistrer fonctionne : déclaration créée',await p.evaluate(y=>db.declarations.some(d=>d.annee===y&&d.t==='T1'),Y));
+for(const f of['langues.js','lang-en.js','lang-ar.js','lang-ary.js']){const s=await (await fetch(BASE+f)).text();T('clés ck.* dans '+f,['ck.noact','ck.dup','ck.fut','ck.ok'].every(k=>s.includes(k)))}
+T('aucune erreur JS/CSP',errs.length===0);if(errs.length)console.log(errs);
+console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();

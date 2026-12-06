@@ -1,1 +1,1 @@
-{"v":"2.1.49","notes":["Règles légales : revue annuelle de la loi de finances, une liste de points clés (taux, plafonds, échéances, pénalités, activités) à relire et à cocher chaque année, avec la valeur utilisée par l'app et sa source. Aucun calcul modifié."]}
+{"v":"2.1.50","notes":["Déclarations : contrôle de cohérence avant de déclarer une période (encaissements sans activité comptés comme services, doublons probables, dates dans le futur). Informatif, ne bloque rien, aucun calcul modifié."]}

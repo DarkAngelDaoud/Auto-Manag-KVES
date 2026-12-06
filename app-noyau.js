@@ -102,6 +102,10 @@ function todoDecl(now=new Date()){const t0=new Date(now.getFullYear(),now.getMon
  for(let y=t0.getFullYear()-1;y<=t0.getFullYear();y++)for(const p of periods()){const due=dueDate(y,p),r=decl(y,p);
   if(!r){if(!declCov(y,p)&&due<t0&&t0-due<400*DAY&&(taxe(encPer(y,p)).caTotal>0||perCounts(y,p)))o.push({k:'late',annee:y,t:p})}else if(r.statut==='declare')o.push({k:'pay',annee:y,t:p,due:isoOf(due)})}
  return o}
+/* V2.1.50 : contrôle de cohérence avant de déclarer une période (informatif, ne bloque rien) */
+function declChecks(Y,T,today=localIso()){const L=encPer(Y,T),o=[],noact=L.filter(e=>!db.activites.some(a=>a.id===e.activiteId)).length,fut=L.filter(e=>String(e.date).slice(0,10)>today).length,g={};
+ L.forEach(e=>{const k=[String(e.date).slice(0,10),e.montant,e.clientId||''].join('|');g[k]=(g[k]||0)+1});const dup=Object.values(g).filter(n=>n>1).reduce((a,n)=>a+n,0);
+ if(noact)o.push({k:'ck.noact',a:[noact,rateY(Y,'taux')]});if(dup)o.push({k:'ck.dup',a:[dup]});if(fut)o.push({k:'ck.fut',a:[fut]});return o}
 /* V2.1.47 : bandeau quand l'année en cours dépasse l'année de la loi de finances intégrée */
 const regleAnNote=()=>yr()>REGLES_AN?`<div class="note warn">${t('rg.old',REGLES_AN,yr())}</div>`:'';
 /* V2.1.43 : rappel de paiement précis après déclaration (date limite, puis retard et pénalité CGI art. 208-I d'après lateCalc) */

@@ -15,6 +15,7 @@ ${!r?`<button data-a="declare" data-p="${T}">${t('dc.b.decl')}</button>`:r.statu
   const r=decl(Y,T);confirmBox(m,t('dc.undo.c'),t('dc.undo.y'),async()=>{if(r.statut==='paye'&&!r.auto){r.statut='declare';r.datePaie=null;r.montant=null;r.mu=null}else db.declarations=db.declarations.filter(x=>x!==r);log(t('log.dc.undo',T,Y));await persist();viewApp()})})},
 declform(m){const a=route.arg||{},Y=a.annee,T=a.t,tx=taxe(encPer(Y,T)),today=localIso(),r=decl(Y,T);if(!Y||!T)return nav('more','decl');
  const pay=a.step==='paye';m.innerHTML=`${backBtn(t('back'))}<h1>${t(pay?'dc.f.pay':'dc.f.decl',perTag(T),Y)}</h1><div class="card"><div class="row"><span>${t('dc.calc')}</span><b>${dhe(tx.total)}</b></div>
+${pay?'':(()=>{const c=declChecks(Y,T);return c.length?c.map(x=>`<div class="note warn">${t(x.k,...x.a)}</div>`).join(''):`<div class="note ok">${t('ck.ok')}</div>`})()}
 <label>${t(pay?'dc.f.datep':'dc.f.dated')}<input id="x_d" type="date" value="${today}" max="${today}"></label>
 ${pay?`<label>${t('dc.f.amount')}<input id="x_m" type="text" inputmode="decimal" value="${muStr(tx.total)}"></label>`:''}
 <label>${t('dc.f.ref')}<input id="x_r" type="text" maxlength="100" value="${esc(pay&&r?r.ref||'':'')}"></label>${pay?'':`<span class="mute">${t('dc.f.zero')}</span>`}
