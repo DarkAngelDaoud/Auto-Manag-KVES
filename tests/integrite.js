@@ -31,7 +31,7 @@ await P.evaluate(()=>nav('more','sav'));await P.waitForSelector('#hl');await P.w
 T('écran Sauvegarde fonctionne en gros volume',(await P.textContent('#hl')).includes('aucune anomalie'));
 for(const tab of ['home','clients','ech','inv']){const t0=Date.now();await P.evaluate(x=>nav(x),tab);await P.waitForTimeout(100);T('écran '+tab+' affiché < 3 s en gros volume',Date.now()-t0<3000)}
 // 4. alerte coffre lourd
-await P.evaluate(()=>{vaultBytes=9*1048576;nav('home')});await P.waitForTimeout(200);
+await P.evaluate(()=>{vaultBytes=9*1048576;nav('home')});await P.waitForFunction(()=>document.querySelector('#m').textContent.includes('devient lourd'),null,{timeout:8000}).catch(()=>{});
 T('alerte coffre lourd',(await P.textContent('#m')).includes('devient lourd'));
 T('aucune erreur JS',errs.length===0);if(errs.length)console.log(errs);
 console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();

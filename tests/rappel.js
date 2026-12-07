@@ -4,7 +4,7 @@ const PW='Phrase-test-2026!';
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},timezoneId:'Africa/Casablanca'});const P=await ctx.newPage();const errs=[];P.on('pageerror',e=>errs.push(e.message));
 await P.goto(BASE+'index.html');await P.fill('#pw',PW);await P.fill('#pw2',PW);await P.click('#go');await P.waitForSelector('#rk');await P.check('#ok');await P.click('#next');await P.waitForSelector('nav');
 const setAge=async(days,withBackup)=>{await P.evaluate(async([d,w])=>{const iso=new Date(Date.now()-d*864e5).toISOString();if(w){db.lastBackup=iso}else{db.lastBackup=null;db.journal=[{d:iso,e:'x'}]}await persist();nav('home')},[days,withBackup])};
-const note=()=>P.evaluate(()=>{const n=document.querySelector('#m .note.warn,#m .note.bad');return n?{cls:n.className,txt:n.textContent,btn:!!document.querySelector('#bkgo')}:null});
+const note=()=>P.evaluate(()=>{const n=[...document.querySelectorAll('#m .note.warn,#m .note.bad')].find(x=>x.querySelector('#bkgo')||/sauvegard/i.test(x.textContent));return n?{cls:n.className,txt:n.textContent,btn:!!document.querySelector('#bkgo')}:null});
 await setAge(1,true);T('1 jour : pas de rappel',(await note())===null);
 await setAge(3,true);let n=await note();T('3 jours : rappel orange',n&&n.cls.includes('warn')&&n.txt.includes('3 jours'));
 await setAge(7,true);n=await note();T('7 jours : rappel rouge',n&&n.cls.includes('bad')&&n.txt.includes('7 jours'));

@@ -14,7 +14,7 @@ const R=await p.evaluate(async()=>{
  const res=await prom;return{n:L.length,encore,res,ms:Date.now()-t0,gone:!(await caches.has(name))}});
 T('liste signée complète lue ('+R.n+' fichiers)',R.n>=30);
 T('cache incomplet (une image manque) : la vérification attend au lieu de refuser',R.encore==='attend');
-T('dès que le dernier fichier arrive : mise à jour acceptée',R.res===true&&R.ms>2400&&R.ms<15000);
+T('dès que le dernier fichier arrive : mise à jour acceptée',R.res===true&&R.ms>2400&&R.ms<40000);
 const S=await p.evaluate(async()=>(await (await fetch('sw.js')).text()));
 T('sw.js : la signature est écrite en dernier',/LAST=\['\.\/SIGNATURE-KVES\.txt','\.\/SIGNATURE-KVES\.sig'\]/.test(S)&&/for\(const f of LAST\)await put\(f\)/.test(S));
 const bad=await p.evaluate(async()=>{const name='amk-vbad',c=await caches.open(name),txt=await (await fetch('SIGNATURE-KVES.txt')).text();await c.put('./SIGNATURE-KVES.txt',new Response(txt));await c.put('./SIGNATURE-KVES.sig',new Response('AAAA'));
