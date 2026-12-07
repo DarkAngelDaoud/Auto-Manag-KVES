@@ -1,1 +1,1 @@
-{"v":"2.1.63","notes":["Documentation d'architecture mise à jour ; trois tests rendus moins sensibles à la lenteur de la machine. Aucun changement dans l'appli, aucun calcul modifié."]}
+{"v":"2.1.64","notes":["Menu Plus : les entrées deviennent des lignes avec flèche, plus lisibles et moins hautes. Aucune fonction retirée, aucun calcul modifié."]}

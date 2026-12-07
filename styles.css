@@ -156,3 +156,8 @@ nav button[aria-current=page] svg{background:var(--tint)}
 .aidtop{display:flex;justify-content:space-between;align-items:center;gap:8px}.aidtop h2{margin:0}
 .aidl dt{font-weight:700;margin-top:.6rem}.aidl dd{margin:.1rem 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .aidbox input[type=search]{width:100%}
+/* V2.1.64 : menu Plus en lignes à flèche (plus lisible, moins haut) */
+.pcard button.sec[data-s],.pcard button#lk{display:flex;justify-content:space-between;align-items:center;text-align:start;min-height:56px;border-radius:0;background:none;font-weight:600;font-size:17px;padding:0 4px;border-top:1px solid var(--line)}
+.pcard button.sec[data-s]::after,.pcard button#lk::after{content:"›";font-size:24px;font-weight:400;color:var(--mute);line-height:1}
+:root[dir=rtl] .pcard button.sec[data-s]::after,:root[dir=rtl] .pcard button#lk::after{display:inline-block;transform:scaleX(-1)}
+.pcard button#lk{color:var(--bad,#b3261e)}
