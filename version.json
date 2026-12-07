@@ -1,1 +1,1 @@
-{"v":"2.1.65","notes":["Affichage : le bouton « ? » reste à côté des titres longs (ex. Simulateur) ; les filtres de Clients passent à la ligne au lieu d'être coupés. Aucun calcul modifié."]}
+{"v":"2.1.66","notes":["Correctif : l'écran Encaissements débordait en darija sur petit écran (vérification GitHub en échec sur la 2.1.65) ; le réglage du bouton « ? » sur titres longs est retiré, le réglage des filtres de Clients est conservé. Aucun calcul modifié."]}
