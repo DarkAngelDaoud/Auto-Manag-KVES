@@ -161,3 +161,7 @@ nav button[aria-current=page] svg{background:var(--tint)}
 .pcard button.sec[data-s]::after,.pcard button#lk::after{content:"›";font-size:24px;font-weight:400;color:var(--mute);line-height:1}
 :root[dir=rtl] .pcard button.sec[data-s]::after,:root[dir=rtl] .pcard button#lk::after{display:inline-block;transform:scaleX(-1)}
 .pcard button#lk{color:var(--bad,#b3261e)}
+/* V2.1.65 : le « ? » reste à côté du titre même long ; les puces de filtre passent à la ligne au lieu d'être coupées */
+h1:has(>.aidebtn){display:flex;align-items:center}
+.filters{flex-wrap:wrap;overflow-x:visible}
+
