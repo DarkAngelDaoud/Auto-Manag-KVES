@@ -55,6 +55,7 @@ LANGS.ary={
 "aide.search": "Qelleb f dalil l-isti3mal",
 "aide.fr": "Dalil l-isti3mal mektoub b l-fransawiya.",
 "aide.none": "Walou.",
+"ex.more": "Exports mfassla (CSV w JSON)",
 "more.aide": "Dalil l-isti3mal",
 "pl.g1": "T-tasyir",
 "pl.g1d": "L-motaaba3a d koll nhar: l-flous li twasselti bhom, l-masarif, t-tasarri7at w t-tasdir.",

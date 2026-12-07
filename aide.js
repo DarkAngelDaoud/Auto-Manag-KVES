@@ -65,8 +65,11 @@ window.AIDE=[
 ['Pénalités',"Majorations du CGI affichées à titre indicatif ; l'AMO n'est pas incluse faute de texte d'application."]]},
 {k:['more:recan'],t:'Récapitulatif annuel',p:"Vue imprimable de l'année.",b:[['Imprimer / enregistrer en PDF',"Pour ton comptable ou ton dossier."]]},
 {k:['more:exp'],t:'Exports',p:"Les fichiers CSV s'ouvrent dans Excel. Ils ne sont pas chiffrés : garde-les en lieu sûr.",b:[
-['Encaissements / Factures / Dépenses / devis / avoirs (CSV)',"Une liste par type."],['Récapitulatif pour le comptable (CSV)',"Synthèse prête à transmettre."],
-['Imprimer le récapitulatif annuel',"Ouvre la vue imprimable."],['Échéances dans mon calendrier (.ics)',"Fichier à importer dans ton agenda."],['Exporter en JSON',"Copie technique de tes données, non chiffrée. Pour une vraie sauvegarde, utilise Sauvegarde."]]},
+['Année et trimestre (boutons du haut)',"Choisis la période exportée : une année et un trimestre, ou toute l'année."],
+['Récapitulatif pour le comptable (CSV)',"Une ligne par période déclarative : chiffre d'affaires, impôt, déclaration et paiement. Prêt à transmettre."],
+['Imprimer le récapitulatif annuel',"Ouvre la vue imprimable de l'année (enregistrable en PDF)."],['Échéances dans mon calendrier (.ics)',"Fichier à importer dans ton agenda."],
+['Exports détaillés (CSV et JSON) — section repliée',"Touche le titre pour la déplier."],['Encaissements / Factures / Dépenses / Exporter les devis / Exporter les avoirs (CSV)',"Une liste par type, pour la période choisie."],
+['Exporter en JSON',"Copie technique de tes données, non chiffrée (une confirmation est demandée). Pour une vraie sauvegarde, utilise Sauvegarde."]]},
 {k:['more:stat'],t:'Mon année',p:"Statistiques de l'année choisie, basées sur les encaissements non annulés.",b:[['Année',"Change l'année affichée."],['Totaux, par client, par activité, par mois',"Où ton chiffre d'affaires se concentre."],['Devis',"Taux d'acceptation = devis acceptés ou facturés sur les devis décidés."]]},
 {k:['more:ent'],t:'Mon entreprise',p:"Ces informations apparaissent sur chaque facture.",b:[['Champs d\'identité (nom, ICE, IF, TP, adresse…)',"Figurent sur les documents."],
 ['Mention de TVA',"Texte légal affiché sur les factures."],['Conditions de paiement et pénalités de retard',"Texte par défaut des factures."],['Conditions par défaut des devis',"Texte par défaut des devis."],

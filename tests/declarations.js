@@ -63,13 +63,13 @@ await p.click('[data-a=fiche][data-p="M02"]');await p.waitForSelector('.invoice'
 await p.evaluate(()=>{db.params.periodicite='T';db.declarations=db.declarations.filter(d=>d.t[0]!=='M')});
 // exports
 await p.evaluate(()=>nav('more','exp'));await p.click(`[data-y="${Y}"]`);
-const dl=async sel=>{const [d]=await Promise.all([p.waitForEvent('download'),p.click(sel)]);return{n:d.suggestedFilename(),c:require('fs').readFileSync(await d.path(),'utf8')}};
+const dl=async sel=>{const [d]=await Promise.all([p.waitForEvent('download'),(await p.evaluate(()=>document.querySelectorAll('details.gd').forEach(d=>d.open=true)),p.click(sel))]);return{n:d.suggestedFilename(),c:require('fs').readFileSync(await d.path(),'utf8')}};
 const e1=await dl('#x1');T('CSV encaissements : BOM, séparateur ;, virgule décimale',e1.c.startsWith('﻿')&&e1.c.includes(';1234,57;')&&e1.n.startsWith('encaissements-'));
 T('CSV : formule neutralisée (injection)',e1.c.includes("'=HYPERLINK")&&!/;=HYPERLINK/.test(e1.c));
 const e3=await dl('#x3');T('CSV dépenses',e3.c.includes('Taxi')&&e3.c.includes(';50,00;'));
 await p.evaluate(()=>{db.documents.push({id:'f',type:'facture',annee:new Date().getFullYear()-1,seq:1,numero:'X-001',date:(new Date().getFullYear()-1)+'-03-01',clientId:'c1',activiteId:'a1',lignes:[],total:1000,statut:'emise',cree:nowIso(),cl:{nom:'C',ice:'',adr:'',tel:'',mail:''},ent:{}})});await p.evaluate(()=>viewApp());
 const e2=await dl('#x2');T('CSV factures',e2.c.includes('X-001')&&e2.c.includes(';10,00;'));
-await p.click('#x4');await p.waitForSelector('#cfok');T('JSON : confirmation demandée avant export non chiffré',true&&await p.isVisible('#cfok'));
+await p.evaluate(()=>document.querySelectorAll('details.gd').forEach(d=>d.open=true));await p.click('#x4');await p.waitForSelector('#cfok');T('JSON : confirmation demandée avant export non chiffré',true&&await p.isVisible('#cfok'));
 const [dj]=await Promise.all([p.waitForEvent('download'),p.click('#cfok')]);const js=JSON.parse(require('fs').readFileSync(await dj.path(),'utf8'));
 T('JSON lisible contenant les données',js.clients.length===1&&js.encaissements.length===1&&dj.suggestedFilename().endsWith('.json'));
 T('aucune erreur JS',errs.length===0);if(errs.length)console.log(errs);

@@ -26,7 +26,7 @@ T('arabe : facture imprimable en français (FACTURE, total en lettres, montant f
 T('arabe : bloc facture forcé en LTR/fr',await p.evaluate(()=>{const a=document.querySelector('.invoice');return a.getAttribute('dir')==='ltr'&&a.getAttribute('lang')==='fr'}));
 // export CSV reste français
 await p.evaluate(()=>{db.encaissements.push({id:'e',date:'2026-05-01',clientId:'c1',activiteId:'a1',montant:100,mode:'esp',note:'',annule:null,cree:nowIso()});nav('more','exp')});
-const [d]=await Promise.all([p.waitForEvent('download'),p.click('#x1')]);const csv=fs.readFileSync(await d.path(),'utf8');
+const [d]=await Promise.all([p.waitForEvent('download'),(await p.evaluate(()=>document.querySelectorAll('details.gd').forEach(d=>d.open=true)),p.click('#x1'))]);const csv=fs.readFileSync(await d.path(),'utf8');
 T('arabe : CSV en-têtes et statuts français',csv.includes('Date;Client;Activité')&&csv.includes('Valide')&&csv.includes('Espèces'));
 // bascule vers l'anglais depuis Affichage
 await p.evaluate(()=>nav('more','aff'));await p.click('[data-lang=en]');

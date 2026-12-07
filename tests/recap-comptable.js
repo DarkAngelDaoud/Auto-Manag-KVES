@@ -9,7 +9,7 @@ const Y=await p.evaluate(()=>{db.params.periodicite='T';db.activites.push({id:"a
  db.declarations.push({id:"r1",annee:y,t:"T1",statut:"paye",dateDecl:y+"-04-05",datePaie:y+"-04-20",cree:nowIso()},{id:"r2",annee:y,t:"T2",statut:"declare",dateDecl:y+"-07-05",cree:nowIso()});return y});
 const ref=await p.evaluate(()=>{const y=yr(),o={};for(const q of ['T1','T2','T3','T4']){const x=taxe(encPer(y,q));o[q]=[x.caTotal,x.total]}return o});
 await p.evaluate(()=>{route.xy=null;route.xq=0;nav("more","exp")});await p.waitForSelector("#x7");
-const dl=async sel=>{const [d]=await Promise.all([p.waitForEvent("download"),p.click(sel)]);const fs=require("fs");const path=await d.path();return{name:d.suggestedFilename(),txt:fs.readFileSync(path,"utf8")}};
+const dl=async sel=>{const [d]=await Promise.all([p.waitForEvent("download"),(await p.evaluate(()=>document.querySelectorAll('details.gd').forEach(d=>d.open=true)),p.click(sel))]);const fs=require("fs");const path=await d.path();return{name:d.suggestedFilename(),txt:fs.readFileSync(path,"utf8")}};
 const a=await dl("#x7");const L=a.txt.replace(/^﻿/,"").split("\r\n");
 T("fichier recapitulatif-AAAA.csv avec BOM et en-têtes",a.name==="recapitulatif-"+Y+".csv"&&a.txt.charCodeAt(0)===0xFEFF&&L[0]==="Période;Échéance;CA encaissé (DH);Impôt dû (DH);Déclaration;Date de déclaration;Date de paiement");
 T("4 périodes + ligne Total",L.length===6&&L[5].startsWith("Total;"));

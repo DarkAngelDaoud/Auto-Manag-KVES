@@ -8,8 +8,8 @@ await p.evaluate(()=>{db.entreprise.nom="Ma Société";db.entreprise.ice="001234
 const Y=await p.evaluate(()=>yr());
 await p.evaluate(Y=>{db.devis.push({id:"d1",numero:"D-"+Y+"-001",annee:Y,seq:1,date:Y+"-02-10",valid:Y+"-03-10",statut:"facture",factureId:"f1",facNum:Y+"-001",total:123456,activiteId:"a1",cl:{nom:"Client; \"Spécial\""},ent:{},lignes:[]},{id:"d2",numero:"D-"+Y+"-002",annee:Y,seq:2,date:Y+"-05-02",valid:Y+"-06-02",statut:"refuse",total:50000,activiteId:"a1",cl:{nom:"=cmd()"},ent:{},lignes:[],relanceLe:Y+"-05-20"},{id:"d3",numero:"D-"+(Y-1)+"-001",annee:Y-1,seq:1,date:(Y-1)+"-04-01",valid:(Y-1)+"-05-01",statut:"accepte",total:1000,activiteId:"a1",cl:{nom:"Ancien"},ent:{},lignes:[]});
  db.avoirs.push({id:"v1",numero:"AV-"+Y+"-001",annee:Y,seq:1,date:Y+"-03-15",factureId:"f1",factNum:Y+"-001",statut:"emis",total:20000,motif:"Retour",cl:{nom:"Client X"},ent:{},lignes:[]})},Y);
-await p.evaluate(()=>{route.xy=null;route.xq=0;nav("more","exp")});await p.waitForSelector("#x5");
-const dl=async sel=>{const [d]=await Promise.all([p.waitForEvent("download"),p.click(sel)]);const fs=require("fs");const path=await d.path();return{name:d.suggestedFilename(),txt:fs.readFileSync(path,"utf8")}};
+await p.evaluate(()=>{route.xy=null;route.xq=0;nav("more","exp")});await p.waitForSelector("#x5",{state:"attached"});
+const dl=async sel=>{const [d]=await Promise.all([p.waitForEvent("download"),(await p.evaluate(()=>document.querySelectorAll('details.gd').forEach(d=>d.open=true)),p.click(sel))]);const fs=require("fs");const path=await d.path();return{name:d.suggestedFilename(),txt:fs.readFileSync(path,"utf8")}};
 const a=await dl("#x5");
 T("devis : fichier devis-AAAA.csv avec BOM et en-têtes",a.name==="devis-"+Y+".csv"&&a.txt.charCodeAt(0)===0xFEFF&&a.txt.includes("Numéro;Date;Validité;Client;Activité;Total (DH);Statut;Facture liée;Dernière relance"));
 const L=a.txt.replace(/^﻿/,"").split("\r\n");
@@ -19,10 +19,10 @@ T("champ avec point-virgule et guillemets correctement échappé",L[1].includes(
 T("protection contre l'injection de formule (=cmd())",L[2].includes("'=cmd()")&&L[2].includes("Refusé")&&L[2].includes(Y+"-05-20"));
 const v=await dl("#x6");
 T("avoirs : fichier avoirs-AAAA.csv, en-têtes et ligne",v.name==="avoirs-"+Y+".csv"&&v.txt.includes("Numéro;Date;Facture d'origine;Client;Total (DH);Motif;Statut")&&v.txt.includes("AV-"+Y+"-001;"+Y+"-03-15;"+Y+"-001;Client X;200,00;Retour;"));
-await p.click("[data-q='2']");await p.waitForSelector("#x5");
+await p.click("[data-q='2']");await p.waitForSelector("#x5",{state:"attached"});
 const q2=await dl("#x5");
 T("filtre trimestre T2 : seul le devis de mai",q2.name==="devis-"+Y+"-T2.csv"&&q2.txt.includes("D-"+Y+"-002")&&!q2.txt.includes("D-"+Y+"-001"));
-await p.click("[data-y='"+(Y-1)+"']");await p.waitForSelector("#x5");
+await p.click("[data-y='"+(Y-1)+"']");await p.waitForSelector("#x5",{state:"attached"});
 T("l'année précédente (devis seulement) est proposée et exporte son devis",(await dl("#x5")).txt.includes("Ancien"));
 T("les exports existants (encaissements, factures, dépenses) toujours présents",await p.locator("#x1,#x2,#x3,#x4").count()===4);
 T("aucun effet : devis et avoirs inchangés, aucun encaissement",await p.evaluate(()=>db.devis.length===3&&db.avoirs.length===1&&db.encaissements.length===0));
