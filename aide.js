@@ -1,105 +1,130 @@
 'use strict';
 /* Auto Manag KVES · mode d'emploi détaillé (français) · une section par écran ; k = clés d'écran (onglet:sous-écran) */
 window.AIDE=[
-{k:['home:'],t:'Accueil',p:"Ta vue d'ensemble : où tu en es du plafond de chiffre d'affaires, la prochaine déclaration et les tâches à faire.",b:[
-['Cadenas (en haut à droite)',"Verrouille l'appli tout de suite. Il faudra retaper ton mot de passe pour rouvrir."],
-['Anneau et montant du chiffre d\'affaires',"Chiffre d'affaires encaissé de l'année sur le plafond de tes services (et une 2e jauge pour le commerce si tu as une activité commerciale). Il passe à l'orange à ton seuil d'alerte."],
-['Carte « Prochaine déclaration »',"Période à déclarer, date limite (reportée au jour ouvrable suivant si elle tombe un week-end ou un jour férié fixe), nombre de jours restants et date de l'alerte."],
+{k:['home:'],t:'Accueil',p:"Ta vue d'ensemble. Les cartes ne s'affichent que si elles ont quelque chose à dire.",b:[
+['Cadenas (en haut à droite)',"Verrouille l'appli tout de suite ; il faudra retaper ton mot de passe."],
+['Anneau « Plafond annuel · services »',"Chiffre d'affaires encaissé de l'année sur ton plafond, avec ce qu'il reste et ton seuil d'alerte. Une 2e jauge « commerce » apparaît si tu as une activité commerciale."],
 ['+ Encaissement',"Raccourci pour enregistrer un paiement reçu."],
-['Rappels et notes',"Rappels de paiement, contrôles de la déclaration, avis de mise à jour des règles légales et factures récurrentes à préparer. Chaque rappel a un bouton d'action (Préparer la facture, Suivi des déclarations, Voir les devis…)."],
-['Fait',"Coche une tâche terminée (par exemple après avoir mis à jour une activité sur le portail)."],
-['Ouvrir le guide de démarrage',"Ouvre le guide des premiers pas."]]},
-{k:['clients:'],t:'Clients',p:"La liste de tes clients. Ils sont utilisés dans les encaissements, factures et devis.",b:[
-['+ Client',"Crée un client."],['Une ligne client',"Ouvre sa fiche : coordonnées, encaissements, factures."],
-['Alerte client',"Pour les prestations de services, l'appli te prévient quand un client approche le seuil annuel au-delà duquel une retenue à la source s'applique."]]},
+['Carte « Prochaine échéance »',"Période à déclarer, date limite (reportée au premier jour ouvrable suivant si elle tombe un week-end ou un jour férié fixe), jours restants, date de l'alerte et rappel : à déclarer même à 0 DH sinon pénalité."],
+['Carte « À déclarer »',"Chiffre d'affaires encaissé de la période et impôt estimé."],
+['Notes de règles et de paiement',"Fraîcheur des règles légales, proposition de mise à jour, contrôles avant déclaration, rappel du paiement à faire (date limite, puis retard et pénalité)."],
+['Carte « Résultat »',"Apparaît si tu as des dépenses : encaissé, dépensé et résultat réel de l'année."],
+['Carte « Devis à suivre » + Voir les devis',"Devis en attente ou à relancer ; le bouton ouvre la liste des devis."],
+['Carte « À facturer » + Préparer la facture',"Factures récurrentes arrivées à échéance ; le bouton ouvre la facture préremplie, rien n'est émis sans ton clic."],
+['Carte « Factures à encaisser »',"Nombre de factures impayées et montant total restant."],
+['Notes de sauvegarde (Sauvegarder maintenant)',"Te rappelle d'exporter une sauvegarde quand la dernière est ancienne ou absente."],
+['Carte « À faire » + Fait',"Tâches créées par l'appli (par exemple mettre à jour une activité sur le portail) ; « Fait » la coche."],
+['Carte « Premiers pas »',"Liste de 8 étapes (coffre, clé de récupération, sauvegarde, activité, client, facture, encaissement, dépense). Elle disparaît quand tout est fait. Le bouton « Ouvrir le guide de démarrage » ouvre le guide."]]},
+{k:['clients:'],t:'Clients',p:"La liste de tes clients, utilisés dans les encaissements, factures et devis.",b:[
+['+ Client',"Crée un client."],['Rechercher un client',"Filtre la liste par nom."],
+['Filtres Tous / À surveiller / Inactifs / Archivés',"« À surveiller » : clients proches du seuil annuel ; « Inactifs » : aucun encaissement dans l'année ; « Archivés » : clients retirés de l'usage."],
+['Une ligne client',"Ouvre sa fiche avec une jauge du seuil."],
+['Note du bas',"Seules les prestations de services comptent pour le seuil par client ; au-delà, le surplus subit une retenue à la source (valeurs dans Règles légales)."]]},
 {k:['clients:form'],t:'Nouveau client / modifier un client',p:"Formulaire du client.",b:[
-['Nom du client',"Obligatoire."],['ICE (15 chiffres, facultatif)',"Identifiant commun de l'entreprise, indispensable si ton client est une entreprise : il figure sur la facture."],
+['Nom du client',"Obligatoire."],['ICE (15 chiffres, facultatif)',"Identifiant commun de l'entreprise ; utile si ton client est une entreprise, il figure sur la facture."],
 ['Téléphone, E-mail, Adresse, Note',"Facultatifs. Le téléphone et l'e-mail servent aux messages de relance."],['Enregistrer',"Valide la fiche."]]},
-{k:['clients:fiche'],t:'Fiche client',p:"Tout ce qui concerne un client.",b:[['Modifier',"Rouvre le formulaire."],['Listes de l\'activité',"Encaissements et factures liés à ce client, avec les totaux."]]},
-{k:['inv:'],t:'Factures',p:"Liste de tes factures, avec leur statut (à payer, partiellement payée, payée, annulée).",b:[
-['+ Facture',"Crée une nouvelle facture."],['Mes devis',"Ouvre la liste des devis."],['Mes avoirs',"Ouvre la liste des avoirs."],
-['Une ligne facture',"Ouvre la fiche : lecture, paiement, PDF, relance."]]},
-{k:['inv:form'],t:'Nouvelle facture',p:"Une facture émise garde les informations de son jour (tes coordonnées, ton logo, les conditions) : les modifier ensuite dans Mon entreprise ne change pas les anciennes factures.",b:[
-['Date de la facture',"Date d'émission."],['Client / Nom du client',"Choisis un client enregistré ou tape un nom libre."],['Activité',"Détermine la catégorie (services ou commerce) et donc le taux."],
-['Échéance de paiement',"Date limite de règlement affichée sur la facture."],['Mode de règlement',"Virement, espèces, etc."],
-['Prestation enregistrée (facultatif)',"Remplit automatiquement désignation et prix depuis tes prestations enregistrées."],
-['Désignation, Quantité, Prix unitaire (DH)',"Une ligne de facture ; le total se calcule seul. Tu peux toujours modifier ce que la prestation a rempli."],
-['+ Ajouter une ligne / Retirer cette ligne',"Ajoute ou supprime une ligne."],['Aperçu avant émission',"Montre la facture telle qu'elle sera émise ; tu l'émets ensuite depuis l'aperçu. Une facture émise reçoit un numéro chronologique."],
-['Validité de l\'offre, Conditions du devis',"Champs propres aux devis."]]},
-{k:['inv:apercu'],t:'Aperçu avant émission',p:"Relis ta facture avant de l'émettre.",b:[['Modifier',"Retourne au formulaire pour corriger."],['Émettre (facture, devis ou avoir)',"Crée la facture avec son numéro. Après émission, une erreur se corrige par un avoir ou une annulation, jamais en supprimant."]]},
-{k:['inv:fiche'],t:'Fiche facture',p:"Tout ce que tu peux faire avec une facture émise.",b:[
+{k:['clients:fiche'],t:'Fiche client',p:"Tout ce qui concerne un client.",b:[
+['Encaissé en (année)',"Jauge : ce que ce client t'a payé cette année par rapport au seuil par client, avec des alertes « à surveiller » et « dépassé »."],['Facturé en (année)',"Total facturé hors factures annulées ; alerte si au-dessus du seuil."],
+['Coordonnées',"ICE, téléphone, e-mail, adresse et note, s'ils sont renseignés."],['+ Encaissement',"Ouvre un encaissement déjà lié à ce client."],['Modifier',"Rouvre le formulaire."],
+['Archiver / Restaurer',"Retire le client des listes courantes (ou le remet). S'il a des factures impayées, une confirmation est demandée ; elles restent à encaisser."]]},
+{k:['inv:'],t:'Factures',p:"Liste de tes factures avec leur statut : Reste X (à encaisser), En retard, Payée, Annulée.",b:[
+['+ Facture',"Crée une facture. Il te faut d'abord « Mon entreprise » renseigné et au moins une activité : sinon l'écran te propose de le faire."],
+['Rechercher',"Filtre les factures par numéro ou client."],['Mes devis (n)',"Ouvre la liste des devis."],['Mes avoirs (n)',"Ouvre la liste des avoirs."],['Une ligne facture',"Ouvre la fiche."]]},
+{k:['inv:form'],t:'Nouvelle facture',p:"Tu prépares la facture, tu la vérifies dans l'aperçu, puis tu l'émets.",b:[
+['Date de la facture',"Date d'émission."],['Client',"Choisis un client enregistré ou « Client de passage (sans fiche) » avec un nom libre facultatif."],['Activité',"Détermine la catégorie (services ou commerce) et donc le taux."],
+['Échéance de paiement',"À réception ou sous un nombre de jours ; elle apparaît sur la facture et déclenche « En retard »."],['Mode de règlement',"Virement, espèces, etc. (IBAN / RIB si renseigné dans Mon entreprise)."],
+['Prestation enregistrée (facultatif)',"Remplit la désignation et le prix depuis tes prestations enregistrées ; modifiable."],['Désignation, Quantité, Prix unitaire (DH)',"Une ligne ; le total se calcule seul."],
+['+ Ajouter une ligne / Retirer cette ligne',"Ajoute ou supprime une ligne."],['Aperçu avant émission',"Montre la facture telle qu'elle sera émise."]]},
+{k:['inv:apercu'],t:'Aperçu avant émission',p:"Relis ta facture (ou ton devis, ou ton avoir) avant de l'émettre. Rien n'est créé avant l'émission.",b:[
+['Modifier',"Retourne au formulaire pour corriger."],['Émettre la facture (ou le devis, l\'avoir)',"Crée le document avec son numéro chronologique. Une fois émise, une facture ne peut plus être modifiée : tu pourras seulement l'annuler (le numéro reste utilisé)."]]},
+{k:['inv:fiche'],t:'Fiche facture',p:"Ce que tu peux faire avec une facture émise.",b:[
+['Déjà encaissé / Reste à encaisser',"Suivi des paiements liés à la facture, avec les avoirs déduits."],
 ['Encaisser un paiement',"Enregistre un encaissement lié à la facture (total ou partiel). C'est l'encaissement, et non la facture, qui compte dans le chiffre d'affaires et la déclaration."],
-['Relancer le client',"Prépare un message de relance que tu peux modifier. Rien ne part sans ton clic."],['Envoyer par WhatsApp / par e-mail / Copier le message',"Envoient ou copient ce message."],
-['Créer un avoir',"Corrige la facture : réduit ce qui reste à payer. Voir Avoirs."],['Dupliquer cette facture',"Copie la facture (lignes, client) en brouillon à vérifier."],
-['Répéter cette facture (Chaque mois / Chaque trimestre)',"L'appli te rappelle de préparer la facture à chaque échéance. Rien n'est émis sans ton clic. Gère la liste dans Plus, Factures récurrentes."],
-['Imprimer / enregistrer en PDF, Télécharger en PDF, Partager le PDF',"Les documents sont toujours en français, langue de référence des documents légaux."],
-['Annuler la facture',"Marque la facture annulée (elle reste dans la numérotation)."]]},
-{k:['inv:dlist'],t:'Devis',p:"Un devis est une offre de prix : ce n'est pas une facture et il n'entre dans aucun chiffre d'affaires ni aucune déclaration.",b:[['+ Devis',"Crée un devis."],['Une ligne devis',"Ouvre sa fiche."]]},
+['Relancer le client',"Prépare un message de relance modifiable ; boutons Envoyer par WhatsApp, Envoyer par e-mail, Copier le message. Rien ne part sans ton clic."],
+['Créer un avoir',"Corrige la facture en réduisant ce qui reste à payer (voir Avoirs)."],['Dupliquer cette facture',"Copie en brouillon à vérifier ; la facture d'origine n'est pas modifiée."],
+['Répéter cette facture : Chaque mois / Chaque trimestre',"Programme un rappel de facture récurrente (gérée dans Plus, Factures récurrentes)."],
+['Imprimer / enregistrer en PDF, Télécharger en PDF, Partager le PDF',"Documents toujours en français. Le PDF direct peut remplacer des caractères non latins par « ? » ; « Imprimer » donne le rendu complet."],
+['Annuler la facture',"Après confirmation, elle reste visible, marquée annulée, et son numéro n'est pas réutilisé."]]},
+{k:['inv:dlist'],t:'Devis',p:"Un devis est une offre de prix : ce n'est pas une facture et il n'entre dans aucun chiffre d'affaires ni aucune déclaration.",b:[
+['+ Devis',"Crée un devis (même formulaire que la facture, avec Validité de l'offre et Conditions du devis)."],['Rechercher',"Filtre les devis."],
+['Statuts',"En attente, Accepté, Refusé, Expiré, Facturé ; « À relancer » signale un devis à relancer."],['Une ligne devis',"Ouvre sa fiche."]]},
 {k:['inv:dfiche'],t:'Fiche devis',p:"Suivi d'un devis.",b:[
-['Marquer comme accepté / refusé / Remettre en attente',"Suivi de la décision du client ; alimente le taux d'acceptation dans Mon année."],
-['Transformer en facture',"Crée la facture à partir du devis (étape à vérifier avant émission)."],['Ouvrir la facture',"Apparaît quand le devis est déjà facturé."],['Dupliquer ce devis',"Copie pour un autre client."],
-['Imprimer / PDF / Partager',"Comme pour une facture."]]},
-{k:['inv:alist'],t:'Avoirs',p:"Un avoir corrige une facture déjà émise : il réduit ce qui reste à payer. Il ne modifie ni tes encaissements ni tes déclarations.",b:[['Une ligne avoir',"Ouvre sa fiche."]]},
-{k:['inv:aform'],t:'Nouvel avoir',p:"Créé depuis la fiche d'une facture.",b:[['Motif de l\'avoir',"Pourquoi (erreur, retour, remise)."],['Lignes et montants',"Reprends ce qui est corrigé ; ne dépasse pas la facture."],
-['Si tu as déjà été payé',"Un remboursement réel au client se note comme tel dans tes dépenses/encaissements ; l'effet sur la déclaration n'est pas tranché par un texte précis : vérifie auprès de ton administration."]]},
-{k:['inv:afiche'],t:'Fiche avoir',p:"Lecture d'un avoir.",b:[['Ouvrir la facture d\'origine',"Retourne à la facture corrigée."],['Annuler cet avoir',"Annule l'avoir (la facture retrouve son montant)."],['PDF / Imprimer / Partager',"Comme pour une facture."]]},
-{k:['ech:'],t:'Échéances',p:"Calendrier de tes déclarations et paiements. L'alerte arrive quelques jours avant (au jour ouvré précédent si l'échéance tombe un week-end).",b:[
-['Liste des échéances',"Chaque période avec sa date limite et son état : à déclarer, à payer, terminée."],['Suivi des déclarations',"Ouvre l'écran Déclarations pour marquer déclaré / payé."],
-['Report',"Si la date limite tombe un week-end ou un jour férié fixe, elle est reportée au premier jour ouvrable suivant. Les fêtes religieuses variables ne sont pas connues de l'appli : vérifie le calendrier officiel."]]},
-{k:['more:'],t:'Plus',p:"Menu de tout le reste, en quatre groupes.",b:[
+['Marquer comme accepté / refusé / Remettre en attente',"Suivi de la décision du client ; alimente le taux d'acceptation de Mon année."],
+['Transformer en facture',"Prépare la facture à partir du devis ; vérifie les lignes, choisis l'échéance puis émets-la."],['Ouvrir la facture',"Apparaît quand le devis est déjà facturé."],
+['Relancer le client',"Message de relance modifiable (avec la date de la dernière relance)."],['Dupliquer ce devis',"Copie à vérifier."],['Imprimer / PDF / Partager',"Comme pour une facture."]]},
+{k:['inv:alist'],t:'Avoirs',p:"Un avoir corrige une facture déjà émise : il réduit ce qui reste à payer. Il ne modifie ni tes encaissements ni tes déclarations.",b:[
+['Une ligne avoir',"Ouvre sa fiche."],['Création',"Un avoir se crée depuis la fiche d'une facture émise (bouton Créer un avoir)."]]},
+{k:['inv:aform'],t:'Nouvel avoir',p:"Créé depuis la fiche d'une facture ; la ligne d'en-tête rappelle le reste créditable.",b:[
+['Motif de l\'avoir',"Obligatoire."],['Lignes et montants',"Le total ne peut pas dépasser ce qui reste de la facture ; la date ne peut pas précéder celle de la facture."],
+['Émettre l\'avoir',"Après émission, l'avoir ne peut plus être modifié."],
+['Si le client avait déjà payé',"La fiche indique le surplus encaissé. Si tu rembourses ton client, garde la preuve du virement : tes déclarations ne sont pas modifiées par l'avoir."]]},
+{k:['inv:afiche'],t:'Fiche avoir',p:"Lecture d'un avoir.",b:[['Ouvrir la facture d\'origine',"Retourne à la facture corrigée."],['Annuler cet avoir',"Après confirmation, il reste visible, barré « ANNULÉE », et le reste à payer de la facture est rétabli."],['PDF / Imprimer / Partager',"Comme pour une facture."]]},
+{k:['ech:'],t:'Échéances',p:"Les dates limites de tes déclarations pour l'année. La phrase sous le titre rappelle combien de jours avant l'échéance l'alerte se déclenche.",b:[
+['Liste des périodes',"Chaque trimestre (T1 à T4) ou mois avec sa date limite, reportée au premier jour ouvrable suivant si elle tombe un week-end ou un jour férié fixe. Les fêtes religieuses variables ne sont pas connues de l'appli : vérifie le calendrier officiel."],
+['Suivi des déclarations',"Ouvre l'écran Déclarations pour marquer chaque période déclarée puis payée."]]},
+{k:['more:'],t:'Plus',p:"Menu de tout le reste, en groupes.",b:[
 ['Gestion',"Encaissements, Dépenses, Déclarations, Exports, Mon année."],['Mon activité',"Mon entreprise, Activités, Prestations enregistrées, Factures récurrentes, Mode d'emploi (ouvre cette aide)."],
-['Outils et règles',"Simulateur, Règles légales (réglages et sources réunis)."],['Réglages',"Affichage, Sécurité, Sauvegarde, Verrouiller maintenant."],
-['Données d\'exemple (tout en bas)',"Charge ou efface des données fictives pour essayer l'appli."],['À propos / Vérifier l\'application / Relecture des traductions',"Version, signature KVES et vérification d'authenticité ; la relecture des traductions (outil de contrôle) est un lien discret en bas de cette carte."],
-['Mettre à jour vers la version…',"Apparaît quand une nouvelle version est prête ; elle n'est installée qu'après vérification de sa signature."],['Partager / Légal',"Lien et QR code de l'appli (sans données) ; mentions légales, confidentialité, conditions."]]},
+['Outils et règles',"Simulateur impôt + cotisation, Règles légales (réglages et sources réunis)."],['Réglages',"Affichage, Sécurité, Sauvegarde, Verrouiller maintenant."],
+['À propos',"Version, signature KVES, Vérifier l'application, et un lien discret Relecture des traductions (outil de contrôle)."],['Mettre à jour vers la version…',"Apparaît quand une nouvelle version est prête ; elle n'est installée qu'après vérification de sa signature."],
+['Partager / Légal',"Lien et QR code de l'appli (sans aucune donnée) ; avertissement, confidentialité, conditions."],['Données d\'exemple (tout en bas)',"Charge ou efface des données fictives pour essayer l'appli."]]},
 {k:['more:enc','more:encform'],t:'Encaissements',p:"La base de tout : l'impôt et les déclarations se calculent sur le chiffre d'affaires réellement encaissé.",b:[
-['+ Encaissement',"Nouveau paiement reçu."],['Date de l\'encaissement',"Date où tu as été payé : elle détermine la période de déclaration."],['Client (facultatif)',"Lie le paiement à un client."],
-['Activité',"Services ou commerce : taux et plafond différents. Ajouter une activité si elle manque."],['Montant encaissé (DH)',"Ce que tu as reçu."],['Mode de paiement',"Espèces, virement, etc."],['Note',"Libre."],
-['Enregistrer l\'encaissement',"Valide. Dans la liste, chaque encaissement a un bouton Annuler (il ne compte plus dans les déclarations) puis Restaurer pour le remettre."]]},
+['Filtres année / Toute l\'année, T1 à T4',"Choisis la période affichée."],['+ Encaissement',"Nouveau paiement reçu."],['Date de l\'encaissement',"Date où tu as été payé : elle détermine la période de déclaration."],
+['Client (facultatif)',"« Sans client » si vide."],['Activité',"Services ou commerce : taux et plafond différents. Le bouton « Ajouter une activité » apparaît si aucune n'existe."],['Montant encaissé (DH)',"Ce que tu as reçu."],['Mode de paiement et Note',"Espèces, virement, etc. ; note libre."],
+['Enregistrer l\'encaissement',"Valide."],['Annuler / Rétablir (dans la liste)',"Annuler après confirmation : l'encaissement reste visible, barré, et n'est plus compté dans le chiffre d'affaires ni l'impôt. Rétablir le remet."]]},
 {k:['more:dep','more:depform','more:depcat'],t:'Dépenses',p:"L'impôt se calcule sur le chiffre d'affaires encaissé : les dépenses ne le réduisent pas. Elles servent à connaître ton résultat réel.",b:[
-['+ Dépense',"Nouvelle dépense."],['Date, Montant, Catégorie, Fournisseur, Activité liée, Mode, Note',"Décris la dépense ; seuls date, montant et catégorie sont indispensables."],['Enregistrer la dépense',"Valide."],
-['Catégories de dépenses',"Gère ta liste : « Ajouter la catégorie » (champ Nouvelle catégorie) et « Retirer »."]]},
-{k:['more:decl','more:declfiche','more:declform'],t:'Déclarations',p:"Suivi de chaque période à déclarer puis à payer sur rn.ae.gov.ma. L'appli ne dépose rien à ta place : elle te guide et te rappelle.",b:[
-['Carte d\'une période',"Chiffre d'affaires encaissé de la période, impôt calculé, échéance, retard éventuel avec pénalités indicatives."],['Marquer déclaré',"À utiliser après avoir déclaré sur le portail. L'écran affiche d'abord les contrôles de la déclaration, puis demande la date du dépôt (aujourd'hui par défaut, postérieure à la fin de la période) et une référence facultative. Si l'impôt de la période est à zéro, la période passe directement à « payée »."],
-['Marquer payé',"Demande la date de paiement, le Montant payé (DH, prérempli avec l'impôt calculé) et la Référence ou n° de quittance (facultatif)."],['Annuler le dernier statut',"Corrige une erreur de clic."],
-['Récapitulatif (PDF)',"Page imprimable de la période pour ton dossier."],['Contrôles',"Notes sur les écarts possibles avec ce que tu as saisi (période vide, montant différent…)."],
-['Pénalités',"Majorations du CGI affichées à titre indicatif ; l'AMO n'est pas incluse faute de texte d'application."]]},
+['+ Dépense',"Nouvelle dépense."],['Date, Montant dépensé (DH), Catégorie',"Indispensables."],['Fournisseur, Activité liée, Mode de paiement, Note',"Facultatifs."],['Enregistrer la dépense',"Valide."],
+['Annuler / Rétablir (dans la liste)',"Comme pour les encaissements : la dépense annulée reste visible et n'est plus comptée."],['Catégories de dépenses',"Gère ta liste : champ Nouvelle catégorie + « Ajouter la catégorie », et « Retirer »."]]},
+{k:['more:decl','more:declfiche','more:declform'],t:'Déclarations',p:"Suivi de chaque période à déclarer puis à payer sur rn.ae.gov.ma. L'appli ne déclare rien et ne paie rien à ta place : elle te guide et te rappelle.",b:[
+['Statut d\'une période',"À déclarer, En retard, Déclaré · paiement à faire, Payé."],['Carte d\'une période',"Échéance, impôt calculé, dates de déclaration et de paiement, retard éventuel avec pénalités calculées d'après le CGI (art. 184 et 208-I)."],
+['Marquer déclaré',"Ouvre « Déclaration T… » : contrôles avant déclaration, puis Date de la déclaration (aujourd'hui par défaut, après la fin de la période) et Référence facultative. Si l'impôt est à 0 DH, la période passe directement à « Payé »."],
+['Marquer payé',"Ouvre « Paiement T… » : Date du paiement, Montant payé (DH, prérempli avec l'impôt calculé ; une différence est signalée) et Référence ou n° de quittance (facultatif)."],
+['Récapitulatif (PDF)',"Page imprimable de la période, indicative, à vérifier sur le portail."],['Annuler le dernier statut',"Après confirmation, revient au statut précédent."],
+['Pénalités et AMO',"L'AMO n'est pas incluse dans les pénalités affichées, faute de texte d'application."]]},
 {k:['more:recan'],t:'Récapitulatif annuel',p:"Vue imprimable de l'année.",b:[['Imprimer / enregistrer en PDF',"Pour ton comptable ou ton dossier."]]},
 {k:['more:exp'],t:'Exports',p:"Les fichiers CSV s'ouvrent dans Excel. Ils ne sont pas chiffrés : garde-les en lieu sûr.",b:[
-['Année et trimestre (boutons du haut)',"Choisis la période exportée : une année et un trimestre, ou toute l'année."],
-['Récapitulatif pour le comptable (CSV)',"Une ligne par période déclarative : chiffre d'affaires, impôt, déclaration et paiement. Prêt à transmettre."],
-['Imprimer le récapitulatif annuel',"Ouvre la vue imprimable de l'année (enregistrable en PDF)."],['Échéances dans mon calendrier (.ics)',"Fichier à importer dans ton agenda."],
-['Exports détaillés (CSV et JSON) — section repliée',"Touche le titre pour la déplier."],['Encaissements / Factures / Dépenses / Exporter les devis / Exporter les avoirs (CSV)',"Une liste par type, pour la période choisie."],
-['Exporter en JSON',"Copie technique de tes données, non chiffrée (une confirmation est demandée). Pour une vraie sauvegarde, utilise Sauvegarde."]]},
-{k:['more:stat'],t:'Mon année',p:"Statistiques de l'année choisie, basées sur les encaissements non annulés.",b:[['Année',"Change l'année affichée."],['Totaux, par client, par activité, par mois',"Où ton chiffre d'affaires se concentre."],['Devis',"Taux d'acceptation = devis acceptés ou facturés sur les devis décidés."]]},
-{k:['more:ent'],t:'Mon entreprise',p:"Ces informations apparaissent sur chaque facture.",b:[['Champs d\'identité (nom, ICE, IF, TP, adresse…)',"Figurent sur les documents."],
-['Mention de TVA',"Texte légal affiché sur les factures."],['Conditions de paiement et pénalités de retard',"Texte par défaut des factures."],['Conditions par défaut des devis',"Texte par défaut des devis."],
-['Utiliser le logo KVES Services & Tech / Retirer le logo',"Ou choisis ton fichier PNG, JPEG ou WebP (5 Mo max)."],['Enregistrer',"Valide."]]},
-{k:['more:act','more:actform'],t:'Activités',p:"Tes activités déclarées. Elles déterminent le taux et le plafond (services ou commerce).",b:[['+ Activité / Nom de l\'activité / Catégorie',"Crée une activité."],['Archivées',"Activités retirées de l'usage courant, conservées pour l'historique."],
-['Tâche automatique',"Les activités déclarées sur le portail doivent y être mises à jour : l'appli te crée une tâche à chaque changement."]]},
-{k:['more:prest'],t:'Prestations enregistrées',p:"Tes prestations habituelles, à choisir sur une facture.",b:[['Désignation, Prix unitaire (DH), Activité',"Remplis automatiquement la ligne de facture (modifiable)."]]},
-{k:['more:rec'],t:'Factures récurrentes',p:"L'appli te rappelle de préparer la facture à chaque échéance. Rien n'est émis sans ton clic.",b:[['Supprimer',"Arrête une récurrence."],['Lignes de rappel',"Sur l'Accueil, un rappel ouvre la facture préremplie à vérifier."]]},
+['Année et T1 à T4 (boutons du haut)',"Choisis la période exportée, ou toute l'année."],
+['Récapitulatif pour le comptable (CSV)',"Une ligne par période déclarative : chiffre d'affaires, impôt, déclaration et paiement."],['Imprimer le récapitulatif annuel',"Ouvre la vue imprimable de l'année (enregistrable en PDF)."],
+['Échéances dans mon calendrier (.ics)',"Fichier à importer dans ton agenda."],['Exports détaillés (CSV et JSON) : section repliée',"Touche le titre pour la déplier."],
+['Encaissements / Factures / Dépenses / Exporter les devis / Exporter les avoirs (CSV)',"Une liste par type, pour la période choisie."],['Exporter en JSON',"Copie technique de tes données, non chiffrée ; une confirmation est demandée. Pour une vraie sauvegarde, utilise Sauvegarde."]]},
+{k:['more:stat'],t:'Mon année',p:"Statistiques de l'année choisie, basées sur les encaissements non annulés, par date d'encaissement, comme tes déclarations.",b:[
+['Année',"Change l'année affichée."],['Chiffre d\'affaires encaissé',"Total de l'année et phrase de synthèse (mois le plus fort, meilleur client)."],['Par mois, Meilleurs clients, Par activité',"Répartition de ton chiffre d'affaires."],
+['Devis de l\'année',"Devis émis, montant proposé, acceptés ou facturés, en attente, taux d'acceptation. Les devis ne sont pas du chiffre d'affaires."]]},
+{k:['more:ent'],t:'Mon entreprise',p:"Ces informations apparaissent sur chaque facture. Une facture émise garde les informations de son jour : les modifier ici ne change pas les anciennes factures.",b:[
+['Nom ou raison sociale, adresse, identifiants',"Ton identité légale (ICE, IF, TP, etc.)."],['IBAN / RIB',"Pour les virements."],['Mention de TVA',"Texte légal affiché sur les factures."],
+['Conditions de paiement et pénalités de retard',"Texte par défaut des factures."],['Conditions par défaut des devis',"Texte par défaut des devis."],
+['Logo : Choisir un logo / Utiliser le logo KVES Services & Tech / Retirer le logo',"PNG, JPEG ou WebP, 5 Mo maximum ; réduit et enregistré chiffré. Les factures déjà émises gardent leur logo."],['Couleur de la facture',"Couleur d'accent des documents."],['Enregistrer',"Valide."]]},
+{k:['more:act','more:actform'],t:'Activités',p:"Tes activités déclarées. Elles déterminent le taux et le plafond (services ou commerce).",b:[
+['+ Activité, Nom de l\'activité, Catégorie',"Crée une activité (le nom est obligatoire et unique)."],['Archiver / Restaurer',"Archiver est refusé s'il reste des factures impayées sur l'activité ; sinon une tâche te rappelle de la retirer sur le portail."],
+['Archivées',"Liste des activités retirées, conservées pour l'historique."],['Note sur le portail',"Les activités déclarées sur rn.ae.gov.ma doivent y être mises à jour : l'appli te crée une tâche à chaque changement."]]},
+{k:['more:prest'],t:'Prestations enregistrées',p:"Tes prestations habituelles, à choisir sur une facture ; elles remplissent la désignation et le prix.",b:[
+['Désignation, Prix unitaire (DH), Activité',"Une prestation peut être liée à une activité ou à « Toutes les activités »."],['Supprimer',"Après confirmation ; les factures déjà émises ne changent pas. Limite de 200 prestations."]]},
+{k:['more:rec'],t:'Factures récurrentes',p:"L'appli te rappelle de préparer la facture à chaque échéance. Rien n'est émis sans ton clic.",b:[['Liste',"Chaque récurrence avec sa prochaine échéance ; une récurrence peut être en pause."],['Supprimer',"Arrête une récurrence, après confirmation."],['Rappel sur l\'Accueil',"Carte « À facturer » : Préparer la facture ouvre la facture préremplie à vérifier."]]},
 {k:['more:guide'],get t(){return t('more.guide')},get p(){return t('gd.intro')},get b(){return[1,2,3,4,5].map(i=>[t('gd.h'+i),t('gd.p'+i)])}},
-{k:['more:sim'],t:'Simulateur impôt + cotisation',p:"Calcule ce que coûterait un paiement selon les dates.",b:[['Catégorie, Impôt dû (DH)',"Base du calcul."],['Date d\'échéance, de dépôt, de paiement',"Servent aux pénalités du CGI. Simulation uniquement : rien n'est enregistré."]]},
-{k:['more:loi','more:regles'],t:'Règles légales',p:"Un seul écran : en haut tes réglages de calcul, en dessous les références légales (sources et vérification).",b:[
-['Périodicité de déclaration',"Mensuelle ou trimestrielle, selon ton choix sur le portail."],['Mon activité principale (cumul)',"Pour le suivi du plafond global de cumul."],
-['Taux, plafonds, seuil d\'alerte, pénalité, jours d\'alerte…',"Les valeurs utilisées pour tous les calculs. Enregistrer les applique ; les années passées gardent les valeurs qui s'y appliquaient."],
-['Références légales — fraîcheur des règles',"Date de dernière vérification des règles intégrées et avis quand l'année dépasse la loi de finances connue."],
-['Proposition de mise à jour',"Quand un fichier de règles signé d'une nouvelle année est disponible : « Appliquer ces valeurs » ou « Garder mes valeurs »."],
-['Revue annuelle : loi de finances',"Checklist de points à relire chaque année ; coche chaque point une fois relu."],
-['Année de ton inscription comme auto-entrepreneur',"Détermine le premier exercice."],
-['Vérifié d\'après les textes fournis / À vérifier',"Chaque règle avec sa valeur et sa source ; une règle « À vérifier » n'a pas de texte décisif, ne la considère pas comme certaine (case « marquer comme vérifié » pour ton suivi)."]]},
-{k:['more:trad'],t:'Relecture des traductions',p:"Outil de contrôle des traductions (français, anglais, arabe).",b:[['Rechercher',"Filtre le tableau."],['Exporter le tableau (CSV)',"Pour un relecteur humain."],['Afficher la suite',"Charge plus de lignes."]]},
-{k:['more:aff'],t:'Affichage',p:"Apparence et langue de l'interface.",b:[['Thème (Auto, Clair, Sombre)',"Choisit l'apparence ; Auto suit ton téléphone."],['Langue',"Change la langue de l'interface. Les factures, récapitulatifs et exports CSV restent toujours en français."]]},
-{k:['more:sec'],t:'Sécurité',p:"Ton mot de passe chiffre toutes les données sur ton téléphone. Il ne peut pas être retrouvé s'il est perdu.",b:[
-['Mot de passe actuel / Nouveau mot de passe / Confirme / Modifier',"12 caractères minimum ; une phrase de plusieurs mots est idéale."],
-['Verrouillage en quittant l\'appli',"Appliqué dès que l'écran s'éteint ou que tu changes d'application."],['Réinitialiser tout',"Efface toutes les données de cet appareil après confirmation. À n'utiliser qu'avec une sauvegarde."]]},
-{k:['more:sav'],t:'Sauvegarde',p:"Seule une sauvegarde te permet de retrouver tes données si tu perds ou réinitialises le téléphone.",b:[
-['Exporter une sauvegarde chiffrée',"Télécharge un fichier .kves protégé par un mot de passe. Garde-le ailleurs que dans le téléphone."],['Copier le texte',"Copie la sauvegarde sous forme de texte."],
-['Vérifier une sauvegarde',"Lit le fichier et montre son contenu sans rien remplacer. Teste-la au moins une fois."],['Restaurer / Oui, remplacer / Annuler',"Remplace tes données actuelles par celles de la sauvegarde, après confirmation."],['Relancer le contrôle',"Refait la vérification d'intégrité du coffre."]]},
+{k:['more:sim'],t:'Simulateur impôt + cotisation',p:"Estime ce que coûte un trimestre (ou un mois) et le prix minimum à facturer. Simulation uniquement : rien n'est enregistré.",b:[
+['Catégorie',"Services ou commerce."],['Chiffre d\'affaires encaissé du trimestre (DH)',"Montant à simuler."],['Impôt libératoire, Droit complémentaire, Total à payer, Reste pour toi',"Résultat estimé ; la façon de retenir le droit complémentaire est à confirmer auprès de l'administration."],
+['Montant net voulu par trimestre (DH)',"Calcule le minimum à encaisser et le prix minimum à facturer."],['Tableau du droit complémentaire',"Tranches selon le chiffre d'affaires trimestriel."],
+['Carte Retard',"Impôt dû, date d'échéance, date de dépôt et date de paiement : calcule les pénalités du CGI (art. 184 et 208-I)."]]},
+{k:['more:loi','more:regles'],t:'Règles légales',p:"Un seul écran : en haut tes réglages de calcul, en dessous les références légales (sources et vérification). « Modifiables si la loi change. À vérifier sur rn.ae.gov.ma. »",b:[
+['Périodicité de déclaration',"Trimestrielle ou mensuelle, option choisie à l'inscription ; ne la change que si tu l'as changée sur le portail."],['Mon activité principale (cumul)',"Sert au plafond global de cumul."],
+['Impôt sur les services (%) / Impôt commerce, industrie, artisanat (%)',"Les taux utilisés dans les calculs."],['Plafond annuel services / commerce (DH)',"Les plafonds de chiffre d'affaires."],['Alerte plafond (%)',"Seuil à partir duquel l'anneau de l'Accueil passe à l'alerte."],
+['Seuil par client (DH), Retenue sur le surplus (%)',"Règle des clients dépassant le seuil annuel."],['Pénalité sans déclaration (DH)',"Montant rappelé pour une déclaration à 0 non faite."],['Alerte avant échéance (jours)',"Combien de jours avant la date limite l'alerte se déclenche."],
+['Plafond global services + commerce (DH)',"0 = aucun."],['Enregistrer',"Applique les valeurs ; les années passées gardent celles qui s'y appliquaient."],
+['Fraîcheur et proposition de mise à jour',"Date de dernière vérification des règles intégrées ; quand un fichier signé d'une nouvelle année est disponible : « Appliquer ces valeurs » ou « Garder mes valeurs »."],
+['Revue annuelle : loi de finances',"Checklist de points à relire chaque année, avec un compteur ; coche chaque point une fois relu."],['Année de ton inscription',"Détermine le premier exercice."],
+['Vérifié d\'après les textes fournis / À vérifier',"Chaque règle avec sa valeur et sa source. Une règle « À vérifier » n'a pas de texte décisif : ne la considère pas comme certaine ; la case te sert de suivi."]]},
+{k:['more:trad'],t:'Relecture des traductions',p:"Outil de contrôle des traductions (français, anglais, arabe, darija) ; accessible par un lien en bas de la carte À propos.",b:[['Rechercher',"Filtre le tableau."],['Exporter le tableau (CSV)',"Pour un relecteur humain."],['Afficher la suite',"Charge plus de lignes."]]},
+{k:['more:aff'],t:'Affichage',p:"Apparence et langue de l'interface.",b:[['Thème : Automatique, Clair, Sombre',"Automatique suit le thème de l'appareil."],['Langue',"Change la langue de l'interface. Les factures, récapitulatifs et exports CSV restent toujours en français."]]},
+{k:['more:sec'],t:'Sécurité',p:"Ton mot de passe chiffre toutes les données sur ton téléphone. Il ne peut pas être retrouvé s'il est perdu (la clé de récupération reste valable).",b:[
+['Changer le mot de passe maître',"Mot de passe actuel, Nouveau mot de passe (12 caractères minimum), Confirme, puis Modifier."],['Verrouillage en quittant l\'appli',"Immédiat, après 1 minute ou 5 minutes, dès que l'écran s'éteint ou que tu changes d'application. L'impression, un export ou le choix d'un fichier ne verrouillent pas pendant 90 secondes."],
+['Zone dangereuse',"Case pour afficher « Effacer et recommencer » sur l'écran de connexion (mode test) ; « Réinitialiser tout » efface toutes les données de cet appareil après confirmation (taper le mot demandé), avec l'option de garder thème et langue. À n'utiliser qu'avec une sauvegarde."]]},
+{k:['more:sav'],t:'Sauvegarde',p:"Seule une sauvegarde te permet de retrouver tes données si tu perds ou réinitialises le téléphone : elles sont stockées dans ce navigateur, qui peut les effacer.",b:[
+['Dernière sauvegarde',"Date de la dernière sauvegarde exportée (ou « jamais »)."],['Exporter une sauvegarde chiffrée',"Produit la sauvegarde protégée par ton mot de passe. Boutons Télécharger le fichier et Copier le texte : garde-la hors du téléphone."],
+['Vérifier une sauvegarde',"Choisis le fichier (ou colle le texte), tape le mot de passe ou la clé de récupération : l'appli montre le contenu sans rien remplacer. Teste-la au moins une fois."],
+['Restaurer une sauvegarde',"Remplace toutes les données actuelles par celles du fichier, après confirmation ; le fichier garde le mot de passe et la clé de récupération de son époque."]]},
 {k:['more:demo'],t:'Données d\'exemple',p:"Pour essayer sans risque.",b:[['Charger les données d\'exemple',"Ajoute des clients et encaissements fictifs."],['Effacer les données d\'exemple',"Retire uniquement ces données fictives ; tes vraies données ne sont pas touchées."]]},
-{k:['more:shr'],t:'Partager l\'application',p:"Le lien et le code ne contiennent aucune donnée : seule l'application est partagée.",b:[['Partager le lien / Copier le lien',"Envoie ou copie l'adresse."],['QR code',"À scanner depuis un autre téléphone."]]},
-{k:['more:sgn'],t:'Vérifier l\'application',p:"Contrôle que les fichiers de l'appli sont authentiques (signature KVES).",b:[['Vérifier maintenant',"Relance le contrôle. Si une anomalie s'affiche, ne fais pas confiance à cette copie."],['Empreinte de la clé',"À comparer avec celle publiée par KVES."]]},
-{k:['more:lgw','more:lgp','more:lgc'],t:'Pages légales',p:"Mentions légales, confidentialité et conditions d'utilisation.",b:[['Lecture seule',"Ces pages ne modifient rien."]]}
+{k:['more:shr'],t:'Partager l\'application',p:"Le lien et le code ne contiennent aucune donnée : seule l'application est partagée, jamais tes données.",b:[['Partager le lien / Copier le lien',"Envoie ou copie l'adresse."],['QR code',"À faire scanner par l'appareil photo d'un autre téléphone."]]},
+{k:['more:sgn'],t:'Vérifier l\'application',p:"Chaque fichier de l'application est signé par la clé du propriétaire. Cet écran recalcule les empreintes et contrôle la signature.",b:[['Vérifier maintenant',"Relance le contrôle. En cas d'anomalie, ne saisis pas d'informations sensibles et contacte le propriétaire."],['Empreinte de la clé',"À comparer à celle que tu as notée à la création de la clé."]]},
+{k:['more:lgw','more:lgp','more:lgc'],t:'Pages légales',p:"Avertissement (outil d'aide, pas un conseil), politique de confidentialité (tout reste sur ton appareil) et conditions d'utilisation.",b:[['Lecture seule',"Ces pages ne modifient rien."]]}
 ];
 /* Fenêtre du mode d'emploi : s'ouvre par-dessus l'écran courant (rien n'est perdu), section de l'écran affichée en premier */
 function aideKey(){return route.tab+':'+(route.sub||'')}
