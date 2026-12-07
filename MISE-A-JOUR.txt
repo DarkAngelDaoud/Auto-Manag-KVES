@@ -1,6 +1,7 @@
 Auto Manag KVES · signé KVES · historique des versions
 (Procédure : une modification par version. Mettre à jour le numéro dans donnees.js, sw.js, version.json et index.html, ajouter une ligne ici, puis déposer les fichiers dans le dépôt.)
 
+V2.1.60 Règles légales : les écrans « Règles légales » (réglages) et « Références légales » (sources) sont réunis en un seul, réglages en haut, références dessous. Aucun calcul modifié.
 V2.1.59 Menu Plus : « Données d'exemple » passe tout en bas, après Légal. Aucune fonction retirée, aucun calcul modifié.
 V2.1.58 Exports plus clairs : les trois exports courants (récapitulatif comptable, récapitulatif annuel, calendrier) en haut ; les CSV détaillés et le JSON sont rangés dans « Exports détaillés ». Rien n'est supprimé, aucun calcul modifié.
 V2.1.57 Le guide de démarrage est intégré au mode d'emploi (section « Guide de démarrage », ouverte depuis l'Accueil) : une seule aide, une entrée de moins dans Plus. Aucun calcul modifié.

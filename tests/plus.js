@@ -9,14 +9,14 @@ const noKey=d=>{fs.writeFileSync(path.join(d,'kves-automanag-cle-publique.txt'),
 const MIME={'.js':'text/javascript','.html':'text/html','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.json':'application/json','.webmanifest':'application/manifest+json','.txt':'text/plain'};
 const serve=d=>new Promise(r=>{const s=http.createServer((q,res)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(d,p);if(!f.startsWith(d)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);return res.end()}res.writeHead(200,{'content-type':MIME[path.extname(f)]||'application/octet-stream'});res.end(fs.readFileSync(f))});s.listen(0,()=>r({url:'http://localhost:'+s.address().port+'/',close:()=>s.close()}))});
 const setup=async(P,u)=>{await P.goto(u+'index.html');await P.fill('#pw',PW);await P.fill('#pw2',PW);await P.click('#go');await P.waitForSelector('#rk');await P.check('#ok');await P.click('#next');await P.waitForSelector('nav')};
-const KEYS=['enc','dep','decl','exp','ent','act','prest','sim','loi','regles','trad','aff','sec','sav','demo','sgn','shr','lgw','lgp','lgc'];
+const KEYS=['enc','dep','decl','exp','ent','act','prest','sim','loi','trad','aff','sec','sav','demo','sgn','shr','lgw','lgp','lgc'];
 (async()=>{const b=await chromium.launch();const errs=[];
  const mk=async(u,vp,lang)=>{const ctx=await b.newContext({viewport:vp||{width:390,height:844}});if(lang)await ctx.addInitScript(l=>{try{localStorage.setItem('amk.lang',l)}catch{}},lang);const P=await ctx.newPage();P.on('pageerror',e=>errs.push(e.message));await setup(P,u);return P};
  // 1. structure
  {const P=await mk(BASE);await P.click('nav [data-tab=more]');await P.waitForSelector('.ptitle');
   T('Plus : titre avec trait de couleur',await P.evaluate(()=>/^Plus$/.test(document.querySelector('.ptitle').textContent)&&getComputedStyle(document.querySelector('.ptitle'),'::after').height==='6px'));
   T('Plus : 8 cartes (Gestion, Mon activité, Outils, Réglages, À propos, Partager, Légal, Données d\'exemple en dernier)',await P.evaluate(()=>document.querySelectorAll('.pcard').length===8&&[...document.querySelectorAll('.pcard .ph')].map(e=>e.textContent).join('|').startsWith('Gestion|Mon activité|Outils et règles|Réglages|À propos|Partager|Légal|Données d\'exemple')));
-  T('Plus : les 20 écrans sont tous accessibles par un bouton',await P.evaluate(k=>k.every(x=>document.querySelector('[data-s='+x+']')),KEYS));
+  T('Plus : les 19 écrans sont tous accessibles par un bouton',await P.evaluate(k=>k.every(x=>document.querySelector('[data-s='+x+']')),KEYS));
   T('Plus : boutons larges en gros (hauteur ≥ 56 px, pleine largeur)',await P.evaluate(()=>[...document.querySelectorAll('.pcard button[data-s]')].every(x=>x.getBoundingClientRect().height>=55&&x.getBoundingClientRect().width>300)));
   let all=true;for(const k of KEYS){await P.click('[data-s='+k+']');await P.waitForTimeout(120);const back=await P.evaluate(()=>!!document.querySelector('main h1')&&!document.querySelector('.ptitle'));if(!back)all=false;await P.evaluate(()=>nav('more'));await P.waitForSelector('.ptitle')}
   T('chaque bouton ouvre son écran et on revient à Plus',all);

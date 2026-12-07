@@ -31,7 +31,7 @@ T('l\'accueil affiche l\'alerte avec sa référence',(await P.textContent('#m'))
 // 4. écran Références légales
 await P.evaluate(()=>{REGLES.push({id:'tst',ok:0,t:'Règle de test à vérifier',s:'test'});nav('more','regles')});await P.waitForSelector('#ai');
 const nOk=await P.evaluate(()=>REGLES.filter(r=>r.ok).length),nChk=await P.evaluate(()=>REGLES.filter(r=>!r.ok).length);
-T('toutes les règles sont affichées',(await P.locator('#m .card').count())===nOk+nChk+1+12);
+T('toutes les règles sont affichées',(await P.locator('#m .card').count())===nOk+nChk+1+12+3);
 T('cases « Je l\'ai vérifié » seulement sur les règles à vérifier',(await P.locator('[data-r]').count())===nChk);
 await P.locator('[data-r]').first().check();await until(P,()=>Object.values(db.verifie).some(Boolean));
 T('vérification enregistrée avec la date',await P.evaluate(()=>/^2026-12-10/.test(Object.values(db.verifie).find(Boolean))));
