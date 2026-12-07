@@ -1,4 +1,4 @@
-// Tests V2.1.28 : guide de démarrage (lecture seule). Lancés par run.js
+// Tests V2.1.57 : guide de démarrage intégré au mode d'emploi (lecture seule). Lancés par run.js
 const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=0,ko=0;const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
@@ -6,15 +6,11 @@ await p.goto(BASE+'index.html');
 await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
 const snap=await p.evaluate(()=>JSON.stringify(db));
 T('accueil : lien vers le guide dans « Premiers pas »',await p.isVisible('#gdl'));
-await p.click('#gdl');await p.waitForSelector('details.gd');
-T('le lien ouvre le guide avec 5 rubriques',(await p.$$('details.gd')).length===5&&(await p.textContent('h1')).includes('Guide'));
-T('rubriques repliées au départ',await p.evaluate(()=>[...document.querySelectorAll('details.gd')].every(d=>!d.open)));
-await p.click('details.gd:nth-of-type(1) summary');
-T('une rubrique s\'ouvre et affiche son texte',await p.evaluate(()=>document.querySelector('details.gd').open&&document.querySelector('details.gd p').textContent.includes('écran d\'accueil')));
-T('texte : Sauvegarde et Vérifier une sauvegarde cités',await p.evaluate(()=>{const x=document.body.textContent;return x.includes('Exporter une sauvegarde chiffrée')&&x.includes('Vérifier une sauvegarde')&&x.includes('Restaurer une sauvegarde')}));
-await p.click('[data-tab=more]');await p.waitForSelector('[data-s=guide]');
-T('Plus : entrée « Guide de démarrage » ouvre le guide',await p.isVisible('[data-s=guide]')&&(await p.textContent('[data-s=guide]')).includes('Guide'));
-await p.click('[data-s=guide]');await p.waitForSelector('details.gd');await p.click('#m .back, #m [data-back], #m button');
+await p.click('#gdl');await p.waitForSelector('#aidov');
+T('le lien ouvre le mode d\'emploi sur « Premiers pas » avec 5 rubriques',await p.evaluate(()=>{const d=document.querySelector('#aidl details');return d.open&&d.querySelector('summary').textContent.includes('Guide')&&d.querySelectorAll('dt').length===5}));
+T('texte : installation, Sauvegarde et Vérifier une sauvegarde cités',await p.evaluate(()=>{const x=document.querySelector('#aidl details').textContent;return x.includes('écran d\'accueil')&&x.includes('Exporter une sauvegarde chiffrée')&&x.includes('Vérifier une sauvegarde')&&x.includes('Restaurer une sauvegarde')}));
+await p.keyboard.press('Escape');await p.click('[data-tab=more]');await p.waitForSelector('[data-s=aide]');
+T('Plus : plus d\'entrée « Guide de démarrage », « Mode d\'emploi » présent',await p.locator('[data-s=guide]').count()===0&&(await p.textContent('[data-s=aide]')).includes('Mode d\'emploi'));
 T('lecture seule : les données sont inchangées',await p.evaluate(s=>JSON.stringify(db)===s,snap));
 T('aucune erreur JS/CSP',errs.length===0);if(errs.length)console.log(errs);
 console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();

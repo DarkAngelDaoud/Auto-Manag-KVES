@@ -47,7 +47,7 @@ window.AIDE=[
 ['Liste des échéances',"Chaque période avec sa date limite et son état : à déclarer, à payer, terminée."],['Suivi des déclarations',"Ouvre l'écran Déclarations pour marquer déclaré / payé."],
 ['Report',"Si la date limite tombe un week-end ou un jour férié fixe, elle est reportée au premier jour ouvrable suivant. Les fêtes religieuses variables ne sont pas connues de l'appli : vérifie le calendrier officiel."]]},
 {k:['more:'],t:'Plus',p:"Menu de tout le reste, en quatre groupes.",b:[
-['Gestion',"Encaissements, Dépenses, Déclarations, Exports, Mon année."],['Mon activité',"Mon entreprise, Activités, Prestations enregistrées, Factures récurrentes, Guide de démarrage."],
+['Gestion',"Encaissements, Dépenses, Déclarations, Exports, Mon année."],['Mon activité',"Mon entreprise, Activités, Prestations enregistrées, Factures récurrentes, Mode d'emploi (ouvre cette aide)."],
 ['Outils et règles',"Simulateur, Règles légales (tes réglages), Références légales (sources)."],['Réglages',"Affichage, Sécurité, Sauvegarde, Verrouiller maintenant."],
 ['Données d\'exemple',"Charge ou efface des données fictives pour essayer."],['À propos / Vérifier l\'application / Relecture des traductions',"Version, signature KVES et vérification d'authenticité ; la relecture des traductions (outil de contrôle) est un lien discret en bas de cette carte."],
 ['Mettre à jour vers la version…',"Apparaît quand une nouvelle version est prête ; elle n'est installée qu'après vérification de sa signature."],['Partager / Légal',"Lien et QR code de l'appli (sans données) ; mentions légales, confidentialité, conditions."]]},
@@ -75,7 +75,7 @@ window.AIDE=[
 ['Tâche automatique',"Les activités déclarées sur le portail doivent y être mises à jour : l'appli te crée une tâche à chaque changement."]]},
 {k:['more:prest'],t:'Prestations enregistrées',p:"Tes prestations habituelles, à choisir sur une facture.",b:[['Désignation, Prix unitaire (DH), Activité',"Remplis automatiquement la ligne de facture (modifiable)."]]},
 {k:['more:rec'],t:'Factures récurrentes',p:"L'appli te rappelle de préparer la facture à chaque échéance. Rien n'est émis sans ton clic.",b:[['Supprimer',"Arrête une récurrence."],['Lignes de rappel',"Sur l'Accueil, un rappel ouvre la facture préremplie à vérifier."]]},
-{k:['more:guide'],t:'Guide de démarrage',p:"Installer l'appli, où sont tes données, sauvegarder, vérifier, changer de téléphone.",b:[['Sections dépliables',"Touche un titre pour lire. La page ne modifie rien."]]},
+{k:['more:guide'],get t(){return t('more.guide')},get p(){return t('gd.intro')},get b(){return[1,2,3,4,5].map(i=>[t('gd.h'+i),t('gd.p'+i)])}},
 {k:['more:sim'],t:'Simulateur impôt + cotisation',p:"Calcule ce que coûterait un paiement selon les dates.",b:[['Catégorie, Impôt dû (DH)',"Base du calcul."],['Date d\'échéance, de dépôt, de paiement',"Servent aux pénalités du CGI. Simulation uniquement : rien n'est enregistré."]]},
 {k:['more:loi'],t:'Règles légales (tes réglages)',p:"Les paramètres de calcul de l'appli.",b:[['Périodicité de déclaration',"Mensuelle ou trimestrielle, selon ton choix sur le portail."],['Mon activité principale (cumul)',"Pour le suivi des plafonds."],
 ['Année de ton inscription',"Détermine le premier exercice."],['Taux et plafonds',"Services et commerce ; les années passées gardent leurs valeurs."],['Revue annuelle : loi de finances',"Checklist à parcourir quand la loi de finances change : « Appliquer ces valeurs » ou « Garder mes valeurs »."]]},
