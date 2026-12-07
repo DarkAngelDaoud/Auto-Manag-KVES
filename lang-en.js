@@ -842,6 +842,7 @@ LANGS.en={
 "aide.search": "Search the user guide",
 "aide.fr": "The user guide is written in French.",
 "aide.tr": "Translation of the French user guide; if in doubt, the French text prevails.",
+"ph.ex": "E.g.",
 "aide.none": "No result.",
 "ex.more": "Detailed exports (CSV and JSON)",
 "more.aide": "User guide"

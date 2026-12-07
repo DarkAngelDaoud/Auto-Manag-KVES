@@ -163,4 +163,9 @@ nav button[aria-current=page] svg{background:var(--tint)}
 .pcard button#lk{color:var(--bad,#b3261e)}
 /* V2.1.65 : les puces de filtre passent à la ligne au lieu d'être coupées (V2.1.66 : règle sur le « ? » retirée, elle faisait déborder l'écran Encaissements en darija à 320 px) */
 .filters{flex-wrap:wrap;overflow-x:visible}
+/* V2.1.67 : Factures (devis et avoirs côte à côte), phrases sans mot orphelin, alerte rouge adaptée au mode sombre */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}.duo button{min-width:0;min-height:48px;white-space:normal;font-size:15px;padding:8px 10px;line-height:1.25}
+.card .mute,.note{text-wrap:pretty}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .note.bad{background:#3A1814;color:#FFB4A8}}
+:root[data-theme=dark] .note.bad{background:#3A1814;color:#FFB4A8}
 

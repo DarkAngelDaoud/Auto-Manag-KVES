@@ -1,6 +1,7 @@
 Auto Manag KVES · signé KVES · historique des versions
 (Procédure : une modification par version. Mettre à jour le numéro dans donnees.js, sw.js, version.json et index.html, ajouter une ligne ici, puis déposer les fichiers dans le dépôt.)
 
+V2.1.67 Affichage : devis et avoirs côte à côte dans Factures, exemples du simulateur précédés de « Ex. : », phrases sans mot orphelin, alerte rouge adaptée au mode sombre. Aucun calcul modifié.
 V2.1.66 Correctif : l'écran Encaissements débordait en darija sur petit écran (vérification GitHub en échec sur la 2.1.65) ; le réglage du bouton « ? » sur titres longs est retiré, le réglage des filtres de Clients est conservé. Aucun calcul modifié.
 V2.1.65 Affichage : le bouton « ? » reste à côté des titres longs (ex. Simulateur) ; les filtres de Clients passent à la ligne au lieu d'être coupés. Aucun calcul modifié.
 V2.1.64 Menu Plus : les entrées deviennent des lignes avec flèche, plus lisibles et moins hautes. Aucune fonction retirée, aucun calcul modifié.

@@ -1,1 +1,1 @@
-{"v":"2.1.66","notes":["Correctif : l'écran Encaissements débordait en darija sur petit écran (vérification GitHub en échec sur la 2.1.65) ; le réglage du bouton « ? » sur titres longs est retiré, le réglage des filtres de Clients est conservé. Aucun calcul modifié."]}
+{"v":"2.1.67","notes":["Affichage : devis et avoirs côte à côte dans Factures, exemples du simulateur précédés de « Ex. : », phrases sans mot orphelin, alerte rouge adaptée au mode sombre. Aucun calcul modifié."]}
