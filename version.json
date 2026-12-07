@@ -1,1 +1,1 @@
-{"v":"2.1.68","notes":["Affichage : le titre de l'écran Simulateur est raccourci pour que le bouton « ? » reste à côté. Le nom complet reste dans le menu Plus. Aucun calcul modifié."]}
+{"v":"2.1.69","notes":["Correctif : si la vérification de signature échoue (fichier incomplet ou modifié), l'écran d'accueil ne se redessine plus en boucle ; l'alerte s'affiche une seule fois. Aucun calcul ni donnée modifié."]}

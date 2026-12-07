@@ -296,7 +296,7 @@ function viewWipe(back,authed){show(`<main class="u9">${bigBrand()}<div class="c
   if(authed){try{await unwrap($('#rspw').value,vault.pw)}catch{return err(t('sec.bad'))}}
   busy(e.target,true);try{await wipeAll($('#rsk').checked)}catch{busy(e.target,false);err(t('se.title'))}}}
 
-function viewApp(){bkMirror();chargerRegles();sigCheck(sigLocal).then(r=>{sigRes=r;if(['badsig','tampered','missing'].includes(r.state)&&!route.sub&&route.tab==='home')nav('home')}).catch(()=>{});kvGet('vault').then(x=>{vaultBytes=x?x.length:0}).catch(()=>{});const tabs=['home','clients','inv','ech','more'];
+function viewApp(){bkMirror();chargerRegles();sigCheck(sigLocal).then(r=>{const pr=sigRes&&sigRes.state;sigRes=r;if(['badsig','tampered','missing'].includes(r.state)&&pr!==r.state&&!route.sub&&route.tab==='home')nav('home')}).catch(()=>{});kvGet('vault').then(x=>{vaultBytes=x?x.length:0}).catch(()=>{});const tabs=['home','clients','inv','ech','more'];
  show(`<main id="m"></main><nav aria-label="Navigation principale">${tabs.map(k=>`<button data-tab="${k}" ${route.tab===k?'aria-current="page"':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>${t('tab.'+k)}</button>`).join('')}</nav>`);
  document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>nav(b.dataset.tab));
  const m=$('#m');({home,clients:clientsView,ech,more,inv:invView})[route.tab](m);if(typeof aideBtn==='function')aideBtn(m)}
