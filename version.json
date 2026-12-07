@@ -1,1 +1,1 @@
-{"v":"2.1.67","notes":["Affichage : devis et avoirs côte à côte dans Factures, exemples du simulateur précédés de « Ex. : », phrases sans mot orphelin, alerte rouge adaptée au mode sombre. Aucun calcul modifié."]}
+{"v":"2.1.68","notes":["Affichage : le titre de l'écran Simulateur est raccourci pour que le bouton « ? » reste à côté. Le nom complet reste dans le menu Plus. Aucun calcul modifié."]}
