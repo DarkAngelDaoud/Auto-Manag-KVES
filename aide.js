@@ -128,10 +128,11 @@ window.AIDE=[
 ];
 /* Fenêtre du mode d'emploi : s'ouvre par-dessus l'écran courant (rien n'est perdu), section de l'écran affichée en premier */
 function aideKey(){return route.tab+':'+(route.sub||'')}
-function aideOpen(key){const A=window.AIDE||[];const cur=A.find(x=>x.k.includes(key))||A.find(x=>x.k.includes(route.tab+':'))||A[0];document.getElementById('aidov')?.remove();
+function aideLoc(A){const T=(window.AIDE_T||{})[typeof LANG==='string'?LANG:'fr'];if(!T)return A;return A.map((x,i)=>{const y=T[i];return y?{k:x.k,t:y[0],p:y[1],b:y[2]}:x})}
+function aideOpen(key){const A0=window.AIDE||[],A=aideLoc(A0),TR=A!==A0;const cur=A.find(x=>x.k.includes(key))||A.find(x=>x.k.includes(route.tab+':'))||A[0];document.getElementById('aidov')?.remove();
  const sec=(x,open)=>`<details class="gd" ${open?'open':''} data-k="${esc(x.k[0])}"><summary>${esc(x.t)}</summary><p class="lgp">${esc(x.p)}</p><dl class="aidl">${x.b.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></details>`;
  const o=document.createElement('div');o.id='aidov';o.className='aidov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',t('aide.title'));
- o.innerHTML=`<div class="aidbox"><div class="aidtop"><h2>${t('aide.title')}</h2><button class="sec" id="aidx">${t('aide.close')}</button></div><p class="mute">${t('aide.fr')}</p><label><span class="sr">${t('aide.search')}</span><input id="aids" type="search" placeholder="${esc(t('aide.search'))}"></label><div id="aidl">${sec(cur,true)}${A.filter(x=>x!==cur).map(x=>sec(x,false)).join('')}</div><p class="mute" id="aidn" hidden>${t('aide.none')}</p></div>`;
+ o.innerHTML=`<div class="aidbox"><div class="aidtop"><h2>${t('aide.title')}</h2><button class="sec" id="aidx">${t('aide.close')}</button></div><p class="mute">${TR?t('aide.tr'):t('aide.fr')}</p><label><span class="sr">${t('aide.search')}</span><input id="aids" type="search" placeholder="${esc(t('aide.search'))}"></label><div id="aidl">${sec(cur,true)}${A.filter(x=>x!==cur).map(x=>sec(x,false)).join('')}</div><p class="mute" id="aidn" hidden>${t('aide.none')}</p></div>`;
  document.body.appendChild(o);const close=()=>{o.remove();document.removeEventListener('keydown',esc_)},esc_=e=>{if(e.key==='Escape')close()};
  document.addEventListener('keydown',esc_);$('#aidx').onclick=close;$('#aidx').focus();
  $('#aids').oninput=e=>{const q=e.target.value.trim().toLowerCase();let n=0;o.querySelectorAll('#aidl details').forEach(d=>{const ok=!q||d.textContent.toLowerCase().includes(q);d.hidden=!ok;if(ok)n++;if(q&&ok)d.open=true});$('#aidn').hidden=n>0}}

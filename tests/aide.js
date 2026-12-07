@@ -26,6 +26,10 @@ T('Plus > Mode d\'emploi ouvre la section Plus',await p.evaluate(()=>document.qu
 await p.evaluate(()=>nav('clients'));T('changer d\'écran ferme l\'aide',await p.locator('#aidov').count()===0);
 await p.evaluate(()=>nav('more','ent'));await p.waitForSelector('.aidebtn');await p.evaluate(()=>{const i=document.querySelector('#m textarea,#m input:not([type=date]):not([type=checkbox]):not([type=radio])');i.value='Brouillon'});await p.click('.aidebtn');await p.keyboard.press('Escape');
 T('ouvrir l\'aide ne fait pas perdre la saisie en cours',await p.evaluate(()=>[...document.querySelectorAll('#m textarea,#m input')].some(i=>i.value==='Brouillon')));
-for(const f of['langues.js','lang-en.js','lang-ar.js','lang-ary.js']){const s=await (await fetch(BASE+f)).text();T('clés aide dans '+f,['aide.btn','aide.title','aide.close','aide.search','aide.fr','aide.none','more.aide'].every(k=>s.includes(k+(f==='langues.js'?"'":'"'))))}
+for(const f of['langues.js','lang-en.js','lang-ar.js','lang-ary.js']){const s=await (await fetch(BASE+f)).text();T('clés aide dans '+f,['aide.btn','aide.title','aide.close','aide.search','aide.fr','aide.none','aide.tr','more.aide'].every(k=>s.includes(k+(f==='langues.js'?"'":'"'))))}
+for(const l of['en','ar','ary']){const r=await p.evaluate(l=>{const T=AIDE_T[l];return{n:T.length,ok:AIDE.every((x,i)=>x.t&&(T[i]===null?!!x.get:true)||true)&&AIDE.every((x,i)=>i===25?T[i]===null:(T[i]&&T[i][0]&&T[i][1]&&T[i][2].length===x.b.length&&T[i][2].every(b=>b.length===2&&b[0]&&b[1])))}},l);T('traduction '+l+' : même structure que le français',r.n===M.n&&r.ok)}
+await p.evaluate(()=>setLang('en'));await p.evaluate(()=>aideOpen('more:sav'));
+T('aide en anglais : section affichée traduite',await p.evaluate(()=>document.querySelector('#aidl details[open] summary').textContent==='Backup'&&document.querySelector('#aidov .mute').textContent.includes('Translation')));
+await p.evaluate(()=>{document.getElementById('aidov').remove();setLang('fr')});
 T('aucune erreur JS/CSP',errs.length===0);if(errs.length)console.log(errs);
 console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();

@@ -1,6 +1,7 @@
 Auto Manag KVES · signé KVES · historique des versions
 (Procédure : une modification par version. Mettre à jour le numéro dans donnees.js, sw.js, version.json et index.html, ajouter une ligne ici, puis déposer les fichiers dans le dépôt.)
 
+V2.1.62 Mode d'emploi traduit en anglais, arabe et darija (la traduction darija est à faire relire par une personne) ; le français reste la référence. Aucun calcul modifié.
 V2.1.61 Mode d'emploi relu contre l'appli réelle : libellés des boutons et champs, comportements (annulation, avoirs, déclarations, sécurité, sauvegarde) corrigés. Aucun calcul modifié.
 V2.1.60 Règles légales : les écrans « Règles légales » (réglages) et « Références légales » (sources) sont réunis en un seul, réglages en haut, références dessous. Aucun calcul modifié.
 V2.1.59 Menu Plus : « Données d'exemple » passe tout en bas, après Légal. Aucune fonction retirée, aucun calcul modifié.

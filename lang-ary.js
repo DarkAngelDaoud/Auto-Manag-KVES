@@ -54,6 +54,7 @@ LANGS.ary={
 "aide.close": "Sedd",
 "aide.search": "Qelleb f dalil l-isti3mal",
 "aide.fr": "Dalil l-isti3mal mektoub b l-fransawiya.",
+"aide.tr": "Tarjama dyal dalil l-isti3mal l-fransawi (khassha mraje3a b bachar); ila chkiti, l-fransawiya hiya lli kat-tqa3.",
 "aide.none": "Walou.",
 "ex.more": "Exports mfassla (CSV w JSON)",
 "more.aide": "Dalil l-isti3mal",
