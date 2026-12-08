@@ -169,3 +169,16 @@ nav button[aria-current=page] svg{background:var(--tint)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .note.bad{background:#3A1814;color:#FFB4A8}}
 :root[data-theme=dark] .note.bad{background:#3A1814;color:#FFB4A8}
 
+
+/* V2.1.70 : paysage sur téléphone (hauteur courte) */
+@media (orientation:landscape) and (max-height:520px){
+  .u9{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;row-gap:10px;align-items:start;align-content:center}
+  .u9>:nth-child(-n+3){grid-column:1}
+  .u9>:nth-child(n+4){grid-column:2}
+  .u9>:nth-child(4){grid-row:1 / span 3}
+  .u5{padding:8px 16px}.u5 img{max-height:56px;width:auto}
+  .u9 h1{font-size:1.4rem}
+  nav{border-radius:14px 14px 0 0}
+  nav button{min-height:48px;font-size:11px}
+  nav button svg{padding:2px 12px}
+}

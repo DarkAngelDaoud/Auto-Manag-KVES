@@ -1,1 +1,1 @@
-{"v":"2.1.69","notes":["Correctif : si la vérification de signature échoue (fichier incomplet ou modifié), l'écran d'accueil ne se redessine plus en boucle ; l'alerte s'affiche une seule fois. Aucun calcul ni donnée modifié."]}
+{"v":"2.1.70","notes":["Paysage : sur téléphone tenu à l'horizontale, l'écran de déverrouillage tient en entier (logo à gauche, mot de passe à droite) et la barre du bas est plus compacte. Aucun calcul ni donnée modifié."]}
