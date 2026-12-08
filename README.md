@@ -4,7 +4,7 @@
 
 Le gestionnaire de poche de l'auto-entrepreneur marocain : clients, factures PDF, encaissements, dépenses, déclarations et simulateur d'impôt, **hors ligne**, **chiffré** et **sans compte**.
 
-Version 2.1.78 · © KVES · Application web installable (PWA) · Toutes tes données restent sur ton téléphone
+Version 2.1.79 · © KVES · Application web installable (PWA) · Toutes tes données restent sur ton téléphone
 
 **Langues du README :** Français · [English](README.en.md) · [العربية](README.ar.md) · [Darija](README.darija.md)
 
@@ -16,7 +16,7 @@ Version 2.1.78 · © KVES · Application web installable (PWA) · Toutes tes don
 ## En bref
 
 - **Hors ligne** : après la première ouverture, tout fonctionne sans internet.
-- **Chiffré** : tes données sont protégées par un mot de passe maître (AES-256) et une clé de récupération. Aucun compte, aucune publicité, aucun suivi, aucun envoi de données.
+- **Chiffré** : tes données sont toujours chiffrées (AES-256) ; le mot de passe maître est facultatif (tu peux l'activer ou le désactiver dans Plus > Sécurité) et une clé de récupération protège tes sauvegardes. Aucun compte, aucune publicité, aucun suivi, aucun envoi de données.
 - **Pensé pour le régime auto-entrepreneur marocain** : plafond annuel, impôt de 1 % ou 0,5 %, échéances des déclarations, droit complémentaire, règles de retard.
 - **Trois langues** : français, English, العربية (écriture de droite à gauche).
 
@@ -62,7 +62,7 @@ L'installation se fait une seule fois, avec internet. L'adresse de l'application
 ## Utiliser l'application
 
 **1. Premier lancement (3 minutes)**
-- Crée ton **mot de passe maître** (12 caractères minimum, un indicateur de force t'aide).
+- Crée ton **mot de passe maître** (12 caractères minimum, un indicateur de force t'aide) ou choisis « Continuer sans mot de passe » : tu pourras en activer un plus tard.
 - **Note ta clé de récupération** et garde-la hors du téléphone : c'est la seule solution si tu oublies le mot de passe.
 - Dans **Plus**, renseigne **Mon entreprise** (nom, ICE, adresse) et ton **activité**. Tu peux d'abord essayer avec les **données de démonstration** (Plus > Données d'exemple), effaçables en un geste.
 
@@ -84,7 +84,7 @@ L'installation se fait une seule fois, avec internet. L'adresse de l'application
 
 | Protection | Détail |
 |---|---|
-| Chiffrement | Mot de passe maître, PBKDF2 (600 000 itérations), AES-256-GCM |
+| Chiffrement | Mot de passe maître facultatif (PBKDF2, 600 000 itérations) ou clé d'appareil, AES-256-GCM |
 | Verrouillage | Automatique après 5 minutes d'inactivité ; en arrière-plan : immédiat, 1 min ou 5 min (au choix) |
 | Mot de passe oublié | Clé de récupération ; sans mot de passe ni clé, les données sont irrécupérables |
 | Essais répétés | Après 5 échecs, un délai d'attente s'allonge à chaque nouvel échec |

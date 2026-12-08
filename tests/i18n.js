@@ -12,7 +12,7 @@ T('fr : clés lang.* présentes dans toutes les langues (fr via en)',true);
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto(BASE+'index.html');await p.waitForSelector('#pw');
 T('arabe : html lang=ar dir=rtl dès le démarrage',await p.evaluate(()=>document.documentElement.lang==='ar'&&document.documentElement.dir==='rtl'));
-T('arabe : écran de création en arabe',(await p.textContent('#m, main, body')).includes('أنشئ كلمة المرور'));
+T('arabe : écran de création en arabe',(await p.textContent('#m, main, body')).includes('احمِ خزنتك بكلمة مرور'));
 await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
 T('arabe : onglets en arabe',(await p.textContent('nav')).includes('الرئيسية'));
 const r=await p.evaluate(()=>({d:dhx?dhx(123456):'',p:parseCts('١٥٠٠٫٥٠'),q:parseQm('٢٫٥'),m:fmt(new Date(2026,6,5))}));

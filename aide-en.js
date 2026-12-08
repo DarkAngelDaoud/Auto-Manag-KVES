@@ -2,7 +2,7 @@
 window.AIDE_T=window.AIDE_T||{};
 window.AIDE_T.en=[
 ["Home","Your overview. Cards only appear when they have something to say.",[
-["Padlock (top right)","Locks the app right away; you will have to type your password again."],
+["Padlock (top right)","Locks the app right away; you will have to type your password again. If the password is turned off, it opens Security to offer you one."],
 ["Ring “Annual ceiling · services”","Revenue collected this year against your ceiling, with what is left and your alert threshold. A second “trade” gauge appears if you have a trading activity."],
 ["+ Collection","Shortcut to record a payment received."],
 ["“Next deadline” card","Period to declare, deadline (moved to the next working day if it falls on a weekend or a fixed public holiday), days left, alert date and a reminder: declare even at 0 DH or you get a penalty."],
@@ -12,7 +12,9 @@ window.AIDE_T.en=[
 ["“Quotes to follow” card + See quotes","Quotes waiting or to chase; the button opens the quotes list."],
 ["“To invoice” card + Prepare the invoice","Recurring invoices that are due; the button opens the pre-filled invoice, nothing is issued without your click."],
 ["“Invoices to collect” card","Number of unpaid invoices and total amount left."],
-["Backup notes (Back up now)","Reminds you to export a backup when the last one is old or missing."],
+["Backup notes (Back up now)","Reminds you to export a backup when the last one is old or missing (from 2 days if the app has no password). The button creates the file and opens your phone's share menu (email, Drive, WhatsApp) in one tap."],
+["Card \"Revenue, last 12 months\"","A chart by month, with the 12-month total and the best month. It appears from the first payment; cancelled payments are not counted."],
+["Card \"Overdue invoices to chase\"","The 3 most overdue invoices. \"Chase\" opens the invoice with the reminder message ready (WhatsApp, email or copy)."],
 ["“To do” card + Done","Tasks created by the app (for example update an activity on the portal); “Done” ticks it."],
 ["“First steps” card","A list of 8 steps (vault, recovery key, backup, activity, client, invoice, collection, expense). It disappears when all are done. “Open the getting-started guide” opens the guide."]]],
 ["Clients","The list of your clients, used in collections, invoices and quotes.",[
@@ -114,6 +116,7 @@ null,
 ["Translation review","Tool to check translations (French, English, Arabic, Darija); reached through a link at the bottom of the About card.",[["Search","Filters the table."],["Export the table (CSV)","For a human reviewer."],["Show more","Loads more rows."]]],
 ["Display","Look and language of the interface.",[["Theme: Automatic, Light, Dark","Automatic follows the device theme."],["Language","Changes the interface language. Invoices, summaries and CSV exports always stay in French."]]],
 ["Security","Your password encrypts all data on your phone. It cannot be recovered if lost (the recovery key remains valid).",[
+["Turn the password on or off","Without a password: type one twice to turn it on. With a password: \"Turn off\" asks for the current password. Backups stay encrypted either way and only open elsewhere with the recovery key."],
 ["Change the master password","Current password, New password (12 characters minimum), Confirm, then Change."],["Lock when leaving the app","Immediately, after 1 minute or 5 minutes, as soon as the screen turns off or you switch app. Printing, an export or choosing a file do not lock for 90 seconds."],
 ["Danger zone","Checkbox to show “Erase and start over” on the login screen (test mode); “Reset everything” erases all data on this device after confirmation (type the requested word), with the option to keep theme and language. Use only with a backup."]]],
 ["Backup","Only a backup lets you recover your data if you lose or reset your phone: it is stored in this browser, which can erase it.",[

@@ -2,7 +2,7 @@
 window.AIDE_T=window.AIDE_T||{};
 window.AIDE_T.ary=[
 ["L-Ra2issiya","Nadra 3amma. Les cartes kayban ghir ila 3andhom chi haja ykhabrouk biha.",[
-["L-qefl (foq l-limen)","Kayqfel t-tatbiq f-ssa3, khassek tkteb l-mot de passe men jdid."],
+["L-qefl (foq l-limen)","Kayqfel t-tatbiq f-ssa3, khassek tkteb l-mot de passe men jdid. Ila l-mot de passe mwa9af, kayhel Sécurité bach y-9tarah 3lik wa7ed."],
 ["Ḥalqa «Plafond sanawi · services»","Chiffre d'affaires lli t-t7assel had l-3am 3la l-plafond dyalek, m3a lli b9a w 3atabat t-tanbih. Kayban 2e mi9yas «commerce» ila 3andek activité tijariya."],
 ["+ Encaissement","Raccourci bach tsejjel flous lli jawbouk."],
 ["Carte «Prochaine échéance»","L-fatra lli khassek tsarreh biha, l-ajal (kaytferr l l-nhar l-khedma lli morah ila jat f week-end wla 3ṭla rasmiya tabita), l-iyam lli b9aw, nhar t-tanbih w tadkir: sarreh hta b 0 DH wlla katkhelles ghrama."],
@@ -12,7 +12,9 @@ window.AIDE_T.ary=[
 ["Carte «Devis à suivre» + Voir les devis","Devis lli mazal ma tjaweb 3lihom wla khassek t3awd tdkkerhom; z-zorr kayfte7 lista dyal d-devis."],
 ["Carte «À facturer» + Préparer la facture","Les factures répétitives lli jat l-wa9t dyalhom; z-zorr kayfte7 l-facture m3emra men 9bel, walou kayt9ayyed bla ma tdghet."],
 ["Carte «Factures à encaisser»","3dad l-factures lli ma t-khellsouch w l-mablagh lli b9a."],
-["Mulahazat dyal sauvegarde (Sauvegarder maintenant)","Kaydekkrek tsawwb sauvegarde ila l-akhira 9dima wla ma kaynach."],
+["Mulahazat dyal sauvegarde (Sauvegarder maintenant)","Kaydekkrek tsawwb sauvegarde ila l-akhira 9dima wla ma kaynach (men yomayn ila t-tatbiq bla mot de passe). Z-zorr kaykhleq l-fichier w kayhel l-partage dyal téléphone (e-mail, Drive, WhatsApp) b dghta wa7da."],
+["Carte \"Chiffre d'affaires dyal akhir 12 chhar\"","Graphique l-kol chhar m3a l-majmou3 f 12 chhar w ahsan chhar. Katban men awwal encaissement ; l-encaissements l-mlghiyin ma kay-t7asbouch."],
+["Carte \"Fwater mt2akhrin bach t-dkker fihom\"","Ghir 3 d l-fwater l-akthar t2akhkhor. \"Dekker\" kayhel l-factoura m3a message dyal tadkir wajed (WhatsApp, e-mail wla copie)."],
 ["Carte «À faire» + Fait","Mouhimmat lli kaysawwabhom t-tatbiq (b-mital t-tahdith dyal activité f l-portail); «Fait» kay3alleem 3liha."],
 ["Carte «Premiers pas»","Lista dyal 8 merahil (coffre, clé de récupération, sauvegarde, activité, client, facture, encaissement, dépense). Katkhtafa mnin kolchi kaytkemmel. «Ouvrir le guide de démarrage» kayfte7 d-dalil."]]],
 ["Les clients","Lista dyal les clients dyalek, kat-tst3mel f les encaissements, les factures w d-devis.",[
@@ -114,6 +116,7 @@ null,
 ["Relecture des traductions","Adat l-mourakaba dyal t-tarjamat (fransawiya, inglizia, 3arbiya, darija); kat-wsel liha b rabit lteht f carte À propos.",[["Qelleb","Kaysaffi j-jadwal."],["Exporter le tableau (CSV)","L moraje3 bachari."],["Afficher la suite","Kayjib ṣouf zayda."]]],
 ["Affichage","Chakl w logha dyal l-wajiha.",[["Thème : Automatique, Clair, Sombre","Automatique kayt-bb3 thème dyal l-jihaz."],["Langue","Kat-beddel logha dyal l-wajiha. L-factures, r-récapitulatifs w exports CSV dima b l-fransawiya."]]],
 ["Sécurité","L-mot de passe dyalek kaychaffer kol les données f telephone dyalek. Ma momkinch yt-3awd ila tdy3at (clé de récupération kat-b9a salha).",[
+["Activi wla wa99af l-mot de passe","Bla mot de passe : kteb wa7ed joj merrat bach t-activih. M3a mot de passe : \"Wa99af\" kaytleb l-mot de passe l-7ali. Les sauvegardes kat-b9a mchaffra f l-7altayn w ma kat-t7el f blasa khra ghir b la clé de récupération."],
 ["Changer le mot de passe maître","Mot de passe l-7ali, Nouveau mot de passe (12 7arf 3la l-a9el), Confirme, morah Modifier."],["Verrouillage en quittant l'appli","Fawran, mn b3d dqiqa wla 5 dqayeq, men l-wa9t lli kaytfa l-ecran wla kat-beddel t-tatbiq. T-tba3a, export wla ikhtiyar fichier ma kayqeflouch f 90 tania."],
 ["Zone dangereuse","Mouraba3 bach yban «Effacer et recommencer» f ecran dyal l-dkhoul (mode test); «Réinitialiser tout» kaymse7 kol les données f had l-jihaz mn b3d ta2kid (ktheb l-kelma lli kay-tlebo), m3a khiyar t-7ebs thème w logha. Ma tst3mlou ghir m3a sauvegarde."]]],
 ["Sauvegarde","Ghir sauvegarde katkhlli-k tjib données dyalek ila d3ti telephone wla t-3awd t-7edded: hiya m7foudha f had l-navigateur lli momkin ymse7ha.",[

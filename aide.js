@@ -2,7 +2,7 @@
 /* Auto Manag KVES · mode d'emploi détaillé (français) · une section par écran ; k = clés d'écran (onglet:sous-écran) */
 window.AIDE=[
 {k:['home:'],t:'Accueil',p:"Ta vue d'ensemble. Les cartes ne s'affichent que si elles ont quelque chose à dire.",b:[
-['Cadenas (en haut à droite)',"Verrouille l'appli tout de suite ; il faudra retaper ton mot de passe."],
+['Cadenas (en haut à droite)',"Verrouille l'appli tout de suite ; il faudra retaper ton mot de passe. Si le mot de passe est désactivé, il ouvre Sécurité pour t'en proposer un."],
 ['Anneau « Plafond annuel · services »',"Chiffre d'affaires encaissé de l'année sur ton plafond, avec ce qu'il reste et ton seuil d'alerte. Une 2e jauge « commerce » apparaît si tu as une activité commerciale."],
 ['+ Encaissement',"Raccourci pour enregistrer un paiement reçu."],
 ['Carte « Prochaine échéance »',"Période à déclarer, date limite (reportée au premier jour ouvrable suivant si elle tombe un week-end ou un jour férié fixe), jours restants, date de l'alerte et rappel : à déclarer même à 0 DH sinon pénalité."],
@@ -12,7 +12,9 @@ window.AIDE=[
 ['Carte « Devis à suivre » + Voir les devis',"Devis en attente ou à relancer ; le bouton ouvre la liste des devis."],
 ['Carte « À facturer » + Préparer la facture',"Factures récurrentes arrivées à échéance ; le bouton ouvre la facture préremplie, rien n'est émis sans ton clic."],
 ['Carte « Factures à encaisser »',"Nombre de factures impayées et montant total restant."],
-['Notes de sauvegarde (Sauvegarder maintenant)',"Te rappelle d'exporter une sauvegarde quand la dernière est ancienne ou absente."],
+['Notes de sauvegarde (Sauvegarder maintenant)',"Te rappelle d'exporter une sauvegarde quand la dernière est ancienne ou absente (dès 2 jours si l'appli n'a pas de mot de passe). Le bouton crée le fichier et ouvre le partage du téléphone (e-mail, Drive, WhatsApp) en un geste."],
+['Carte « Chiffre d\'affaires des 12 derniers mois »',"Un graphique par mois, avec le total sur 12 mois et le meilleur mois. Elle apparaît dès le premier encaissement ; les encaissements annulés ne comptent pas."],
+['Carte « Factures en retard à relancer »',"Les 3 factures les plus en retard. « Relancer » ouvre la facture avec le message de relance prêt (WhatsApp, e-mail ou copie)."],
 ['Carte « À faire » + Fait',"Tâches créées par l'appli (par exemple mettre à jour une activité sur le portail) ; « Fait » la coche."],
 ['Carte « Premiers pas »',"Liste de 8 étapes (coffre, clé de récupération, sauvegarde, activité, client, facture, encaissement, dépense). Elle disparaît quand tout est fait. Le bouton « Ouvrir le guide de démarrage » ouvre le guide."]]},
 {k:['clients:'],t:'Clients',p:"La liste de tes clients, utilisés dans les encaissements, factures et devis.",b:[
@@ -114,7 +116,8 @@ window.AIDE=[
 ['Vérifié d\'après les textes fournis / À vérifier',"Chaque règle avec sa valeur et sa source. Une règle « À vérifier » n'a pas de texte décisif : ne la considère pas comme certaine ; la case te sert de suivi."]]},
 {k:['more:trad'],t:'Relecture des traductions',p:"Outil de contrôle des traductions (français, anglais, arabe, darija) ; accessible par un lien en bas de la carte À propos.",b:[['Rechercher',"Filtre le tableau."],['Exporter le tableau (CSV)',"Pour un relecteur humain."],['Afficher la suite',"Charge plus de lignes."]]},
 {k:['more:aff'],t:'Affichage',p:"Apparence et langue de l'interface.",b:[['Thème : Automatique, Clair, Sombre',"Automatique suit le thème de l'appareil."],['Langue',"Change la langue de l'interface. Les factures, récapitulatifs et exports CSV restent toujours en français."]]},
-{k:['more:sec'],t:'Sécurité',p:"Ton mot de passe chiffre toutes les données sur ton téléphone. Il ne peut pas être retrouvé s'il est perdu (la clé de récupération reste valable).",b:[
+{k:['more:sec'],t:'Sécurité',p:"Tes données sont toujours chiffrées sur ton téléphone. Le mot de passe est facultatif : sans lui, l'appli s'ouvre directement ; avec lui, il ne peut pas être retrouvé s'il est perdu (la clé de récupération reste valable).",b:[
+['Activer ou désactiver le mot de passe',"Sans mot de passe : saisis-en un deux fois pour l'activer. Avec un mot de passe : « Désactiver » demande le mot de passe actuel. Les sauvegardes restent chiffrées dans les deux cas et ne s'ouvrent ailleurs qu'avec la clé de récupération."],
 ['Changer le mot de passe maître',"Mot de passe actuel, Nouveau mot de passe (12 caractères minimum), Confirme, puis Modifier."],['Verrouillage en quittant l\'appli',"Immédiat, après 1 minute ou 5 minutes, dès que l'écran s'éteint ou que tu changes d'application. L'impression, un export ou le choix d'un fichier ne verrouillent pas pendant 90 secondes."],
 ['Zone dangereuse',"Case pour afficher « Effacer et recommencer » sur l'écran de connexion (mode test) ; « Réinitialiser tout » efface toutes les données de cet appareil après confirmation (taper le mot demandé), avec l'option de garder thème et langue. À n'utiliser qu'avec une sauvegarde."]]},
 {k:['more:sav'],t:'Sauvegarde',p:"Seule une sauvegarde te permet de retrouver tes données si tu perds ou réinitialises le téléphone : elles sont stockées dans ce navigateur, qui peut les effacer.",b:[

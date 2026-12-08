@@ -4,7 +4,7 @@
 
 The pocket manager for Moroccan auto-entrepreneurs: clients, PDF invoices, receipts, expenses, tax declarations and a tax simulator, **offline**, **encrypted** and **with no account**.
 
-Version 2.1.78 · © KVES · Installable web app (PWA) · All your data stays on your phone
+Version 2.1.79 · © KVES · Installable web app (PWA) · All your data stays on your phone
 
 **README languages:** [Français](README.md) · English · [العربية](README.ar.md) · [Darija](README.darija.md)
 
@@ -16,7 +16,7 @@ Version 2.1.78 · © KVES · Installable web app (PWA) · All your data stays on
 ## In short
 
 - **Offline**: after the first opening, everything works without internet.
-- **Encrypted**: your data is protected by a master password (AES-256) and a recovery key. No account, no ads, no tracking, no data sent anywhere.
+- **Encrypted**: your data is always encrypted (AES-256); the master password is optional (turn it on or off in More > Security) and a recovery key protects your backups. No account, no ads, no tracking, no data sent anywhere.
 - **Built for the Moroccan auto-entrepreneur regime**: annual ceiling, 1 % or 0.5 % tax, declaration deadlines, complementary right, late-payment rules.
 - **Three languages**: French, English, العربية (right-to-left).
 
@@ -62,7 +62,7 @@ Installation is done once, with internet. The app address:
 ## Use the app
 
 **1. First launch (3 minutes)**
-- Create your **master password** (12 characters minimum, a strength indicator helps you).
+- Create your **master password** (12 characters minimum, a strength indicator helps you) or choose "Continue without a password": you can turn one on later.
 - **Write down your recovery key** and keep it away from the phone: it is the only way back if you forget the password.
 - In **More**, fill in **My business** (name, ICE, address) and your **activity**. You can first try the **sample data** (More > Sample data), which can be erased in one tap.
 
@@ -84,7 +84,7 @@ Installation is done once, with internet. The app address:
 
 | Protection | Detail |
 |---|---|
-| Encryption | Master password, PBKDF2 (600,000 iterations), AES-256-GCM |
+| Encryption | Optional master password (PBKDF2, 600,000 iterations) or device key, AES-256-GCM |
 | Locking | Automatic after 5 minutes of inactivity; in the background: immediately, 1 min or 5 min (your choice) |
 | Forgotten password | Recovery key; without password or key, the data cannot be recovered |
 | Repeated attempts | After 5 failures, a waiting delay grows with each new failure |
