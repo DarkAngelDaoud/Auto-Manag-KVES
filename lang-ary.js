@@ -385,6 +385,7 @@ LANGS.ary={
 "fac.paid": "Li t7essel",
 "fac.rest": "Li bagi",
 "fac.sig": "T-tabi3 w t-tawqi3",
+"more.vit": "Kchef KVES (site dyal t-ta3rif)",
 "err.pw8": "L-mot de passe khassu ykoun 12 7rouf 3la l-a9all (jomla men chi kelmat hiya l-ahssan).",
 "err.pwweak": "Mot de passe sahl bzzaf: zid 7rouf mokhtalifa wla dir jomla.",
 "rk.title": "Clé dyal r-récupération dyalek",

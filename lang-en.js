@@ -239,6 +239,7 @@ LANGS.en={
 "sm.tab": "Supplementary duty by quarterly turnover",
 "sm.from": "From {0}",
 "more.trad": "Translation review",
+"more.vit": "Discover KVES (showcase site)",
 "tr.hint": "Compares French, English and Arabic. Alerts are automatic (missing text, missing variable, odd length) and do not replace a human reviewer. Export the CSV table to give to someone who reads Arabic.",
 "tr.total": "{0} texts compared",
 "tr.bad": "{0} text(s) with an automatic alert.",
