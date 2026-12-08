@@ -1,6 +1,7 @@
 Auto Manag KVES · signé KVES · historique des versions
 (Procédure : une modification par version. Mettre à jour le numéro dans donnees.js, sw.js, version.json et index.html, ajouter une ligne ici, puis déposer les fichiers dans le dépôt.)
 
+V2.1.77 Sauvegarde en un geste (creation du fichier + partage du telephone), rappel plus precoce sans mot de passe, cadenas de l'accueil adapte. Aucun calcul modifie.
 V2.1.76 Mot de passe facultatif : activable et desactivable dans Plus > Securite ; creation du coffre possible sans mot de passe. Donnees toujours chiffrees ; cle de recuperation inchangee.
 V2.1.75 Animation d'ouverture identique a Coach-Mass (environ 3 secondes, un toucher la passe). Aucun calcul ni donnee modifie.
 V2.1.74 QR de partage aux couleurs KVES (marine + vert, logo au centre, correction H), faisceau anime, Scanne-moi et plein ecran Montrer a un ami. Aucun calcul ni donnee modifie.

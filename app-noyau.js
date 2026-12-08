@@ -24,6 +24,8 @@ const FAIL_KEY='amk.fail',failGet=()=>{try{const o=JSON.parse(localStorage.getIt
 async function unlock(pw){const w=failWait();if(w)throw{wait:w};const v=JSON.parse(await getVault());try{await load(v,await unwrap(pw,v.pw))}catch(e){failAdd();throw e}failClr()}
 async function recover(rk,npw){const w=failWait();if(w)throw{wait:w};const v=JSON.parse(await getVault());let raw;try{raw=await unwrap(normRk(rk),v.rk);await load(v,raw)}catch(e){failAdd();throw e}failClr();if(npw)vault.pw=await wrap(npw,PW_ITER,raw);else{vault.pw=null;vault.dk=await devWrap(raw)}log(t('log.pwr'));await persist()}
 async function changePw(old,npw){const raw=await unwrap(old,vault.pw);vault.pw=await wrap(npw,PW_ITER,raw);log(t('log.pw'));await persist()}
+async function quickBackup(){const x=JSON.stringify(expV()),name='auto-manag-kves-sauvegarde-'+localIso()+'.kves';holdLock();let shared=false;try{const f=new File([x],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Auto Manag KVES'});shared=true}}catch(e){if(e&&e.name==='AbortError')return false}
+ if(!shared)saveFile(name,'application/json',x);db.lastBackup=nowIso();log(t('log.bk'));await persist();bkMirror();return true}
 const noPw=()=>!!vault&&!vault.pw;
 const expV=()=>{const r={...vault};delete r.dk;return r};
 async function enablePw(npw){const raw=new Uint8Array(await crypto.subtle.exportKey('raw',dek));vault.pw=await wrap(npw,PW_ITER,raw);delete vault.dk;log(t('log.pwon'));await persist();arm()}
@@ -218,7 +220,7 @@ function viewLocked(np){show(`<main class="u9">${bigBrand()}<div class="card"><b
 
 // V1.5.4 : ancienneté de la dernière sauvegarde (ou du début d'utilisation si aucune)
 function bkInfo(){if(!db)return null;const ref=db.lastBackup||(db.journal&&db.journal[0]&&db.journal[0].d);if(!ref)return null;const days=Math.floor((Date.now()-new Date(ref))/DAY);return{days:Math.max(days,0),never:!db.lastBackup}}
-function bkNote(i,btn){if(!i||i.days<3)return'';const crit=i.days>=7,txt=i.never?t('bk.nev',i.days):t(crit?'bk.crit':'bk.warn',i.days);return`<div class="note ${crit?'bad':'warn'}" role="${crit?'alert':'status'}">${txt}${btn?`<button class="sec u5" id="bkgo">${t('bk.now')}</button>`:''}</div>`}
+function bkNote(i,btn){if(!i||i.days<(noPw()?2:3))return'';const crit=i.days>=7,txt=i.never?t('bk.nev',i.days):t(crit?'bk.crit':'bk.warn',i.days);return`<div class="note ${crit?'bad':'warn'}" role="${crit?'alert':'status'}">${txt}${btn?`<button class="sec u5" id="bkgo">${t('bk.now')}</button>`:''}</div>`}
 function bkMirror(){try{const i=bkInfo();if(i)localStorage.setItem('amk.bkd',String(i.days>=0?Date.now()-i.days*DAY:Date.now()))}catch{}}
 
 // V1.6.0 : ouvrir une sauvegarde sans rien modifier (mot de passe ou clé de récupération)
