@@ -18,6 +18,7 @@ const KEYS=['enc','dep','decl','exp','ent','act','sim','loi','regles','trad','af
   T('nouvelles icônes dans le cache hors ligne',['icon-maskable-512.png','apple-touch-icon.png','icon-192.png','icon-512.png','logo-kves.png','logo-kves-mark.png'].every(f=>sw.includes("'./"+f+"'")));
   T('logos et icônes dans la liste signée',['icon-maskable-512.png','apple-touch-icon.png','logo-kves.png','logo-kves-mark.png'].every(f=>new RegExp('  '+f.replace('.','\\.')+'$','m').test(sig)));
   T('logo haute définition (≥ 1200 px de large) et léger (< 250 Ko)',png('logo-kves.png').w>=1200&&fs.statSync(path.join(R,'logo-kves.png')).size<250000);
+  T('garde-fou : aucune image de l\'application ne dépasse 250 Ko (chargement rapide, cache hors ligne léger)',fs.readdirSync(R).filter(f=>/\.(png|jpe?g|webp)$/i.test(f)).every(f=>fs.statSync(path.join(R,f)).size<250000));
   const P=await mk(BASE);await P.evaluate(()=>nav('more'));await P.waitForSelector('.pcard img');
   T('À propos : logo affiché net (taille naturelle ≥ taille affichée)',await P.evaluate(async()=>{const i=[...document.querySelectorAll('.pcard img')].filter(x=>/logo/.test(x.src));await Promise.all(i.map(x=>x.decode().catch(()=>{})));return i.length>0&&i.every(x=>x.naturalWidth>=x.clientWidth)}));
   await P.context().close()}
