@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
-const M={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.json':'application/json','.webmanifest':'application/json'};
+const M={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.jpg':'image/jpeg','.json':'application/json','.webmanifest':'application/json'};
 function serve(R){return new Promise(r=>{const s=http.createServer((q,res)=>{let u=q.url.split('?')[0];if(u==='/')u='/index.html';const f=path.join(R,u);if(!fs.existsSync(f)){res.writeHead(404);return res.end()}res.writeHead(200,{'Content-Type':M[path.extname(f)]||'text/plain'});res.end(fs.readFileSync(f))});s.listen(0,()=>r(s))})}
 (async()=>{const b=await chromium.launch();
 const cs=await serve('/tmp/claude-0/cm1914');const c=await b.newContext({viewport:{width:390,height:800},serviceWorkers:'block',deviceScaleFactor:3});

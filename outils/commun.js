@@ -4,7 +4,7 @@ const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const repo=path.resolve(__dirname,'..');
 const KEYFILE='kves-automanag-cle-publique.txt';
 // fichiers livrés à l'utilisateur : ils sont tous couverts par la signature (la clé publique et les fichiers de signature n'y figurent pas)
-const listFiles=()=>fs.readdirSync(repo).filter(f=>/^(index\.html|sw\.js|manifest\.webmanifest|[\w-]+\.(js|css|png|jpg))$/.test(f)&&fs.statSync(path.join(repo,f)).isFile()).sort();
+const listFiles=()=>fs.readdirSync(repo).filter(f=>/^(index\.html|sw\.js|manifest\.webmanifest|[\w-]+\.(js|css|png|jpg|svg))$/.test(f)&&fs.statSync(path.join(repo,f)).isFile()).sort();
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const version=()=>(fs.readFileSync(path.join(repo,'donnees.js'),'utf8').match(/APP_VERSION='([^']+)'/)||[])[1]||'?';
 const buildManifest=date=>{const L=listFiles();return ['KVES-SIGNATURE-V1','application: Auto Manag KVES','version: '+version(),'date: '+date,'fichiers: '+L.length,'',...L.map(f=>sha(fs.readFileSync(path.join(repo,f)))+'  '+f)].join('\n')+'\n'};

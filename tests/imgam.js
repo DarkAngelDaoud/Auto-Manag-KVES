@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');const R='/tmp/claude-0/am2171';
-const M={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.json':'application/json','.webmanifest':'application/json'};
+const M={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.jpg':'image/jpeg','.json':'application/json','.webmanifest':'application/json'};
 const s=http.createServer((q,res)=>{let u=q.url.split('?')[0];if(u==='/')u='/index.html';const f=path.join(R,u);if(!fs.existsSync(f)){res.writeHead(404);return res.end()}res.writeHead(200,{'Content-Type':M[path.extname(f)]||'text/plain'});res.end(fs.readFileSync(f))});
 s.listen(0,async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block',deviceScaleFactor:3});const p=await c.newPage();
 await p.goto('http://localhost:'+s.address().port+'/index.html');await p.waitForTimeout(400);

@@ -170,9 +170,9 @@ const facSorted=()=>db.documents.filter(d=>d.type==='facture').sort((x,y)=>y.ann
 const task=txt=>db.taches.push({id:uid(),texte:txt,date:nowIso(),fait:false});
 
 /* ---- Interface ---- */
-const logo=n=>`<img class="mk" src="logo-kves-mark.png" height="${n}" alt="Logo KVES">`;
+const logo=n=>`<img class="mk" src="logo-kves-symbole.svg" height="${n}" alt="Logo KVES">`;
 const brand=n=>`<div class="brand">${logo(n)}<div><b>Auto Manag</b><small>KVES</small></div></div>`;
-const bigBrand=()=>`<div class="logobox u5"><img src="logo-kves.png" alt="KVES Services & Tech"></div><div><h1>Auto Manag KVES</h1><small class="mute u6">${t('tagline')}</small></div>${langBar()}`;
+const bigBrand=()=>`<div class="logobox u5"><img src="logo-kves.svg" alt="KVES Services & Tech" width="2400" height="844"></div><div><h1>Auto Manag KVES</h1><small class="mute u6">${t('tagline')}</small></div>${langBar()}`;
 function ring(p,al){const r=40,c=2*Math.PI*r,a=(al/100*360-90)*Math.PI/180,P=Math.min(p,100);return`<svg class="u7" width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="${t('hero.aria',Math.round(p))}"><circle cx="52" cy="52" r="${r}" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="10"/>${P>0?`<circle cx="52" cy="52" r="${r}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c*P/100} ${c}" transform="rotate(-90 52 52)"/>`:''}<line x1="${52+33*Math.cos(a)}" y1="${52+33*Math.sin(a)}" x2="${52+47*Math.cos(a)}" y2="${52+47*Math.sin(a)}" stroke="#18B169" stroke-width="4" stroke-linecap="round"/><text x="52" y="58" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">${Math.round(p)} %</text></svg>`}
 const route={tab:'home',sub:null,arg:null,f:'all',q:''};
 const ic={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',clients:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/>',inv:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',ech:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'};

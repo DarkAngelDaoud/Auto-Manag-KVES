@@ -11,7 +11,7 @@ const node=(d,script,args)=>{try{const o=cp.execFileSync('node',[path.join(d,'ou
 const rd=(d,f)=>fs.readFileSync(path.join(d,f),'utf8');
 const newKey=()=>{const k=crypto.generateKeyPairSync('ed25519');return{priv:k.privateKey,raw:k.publicKey.export({format:'der',type:'spki'}).slice(-32)}};
 const signNode=(d,k)=>{fs.writeFileSync(path.join(d,'kves-automanag-cle-publique.txt'),k.raw.toString('base64url'));node(d,'manifeste.js');fs.writeFileSync(path.join(d,'SIGNATURE-KVES.sig'),crypto.sign(null,fs.readFileSync(path.join(d,'SIGNATURE-KVES.txt')),k.priv).toString('base64url'))};
-const MIME={'.js':'text/javascript','.html':'text/html','.css':'text/css','.png':'image/png','.json':'application/json','.webmanifest':'application/manifest+json','.txt':'text/plain'};
+const MIME={'.js':'text/javascript','.html':'text/html','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.json':'application/json','.webmanifest':'application/manifest+json','.txt':'text/plain'};
 const serve=d=>new Promise(r=>{const s=http.createServer((q,res)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(d,p);if(!f.startsWith(d)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);return res.end()}res.writeHead(200,{'content-type':MIME[path.extname(f)]||'application/octet-stream'});res.end(fs.readFileSync(f))});s.listen(0,()=>r({url:'http://localhost:'+s.address().port+'/',close:()=>s.close()}))});
 (async()=>{
 // --- 1. fichiers livrés et outils de contrôle
