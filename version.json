@@ -1,1 +1,1 @@
-{"v":"2.1.75","notes":["Nouvelle animation d'ouverture, la même que Coach-Mass (environ 3 secondes) : le logo, le nom puis KVES Services & Tech apparaissent en douceur. Un toucher la passe tout de suite."]}
+{"v":"2.1.76","notes":["Le mot de passe devient facultatif : tu peux créer ton coffre sans mot de passe, puis l'activer ou le désactiver dans Plus > Sécurité. Tes données restent chiffrées et la clé de récupération reste indispensable pour restaurer une sauvegarde. Les utilisateurs existants gardent leur mot de passe."]}

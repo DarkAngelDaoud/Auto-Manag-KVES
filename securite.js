@@ -9,7 +9,13 @@ const openDb=name=>new Promise((res,rej)=>{const r=indexedDB.open(name,1);r.onup
 const idb=()=>openDb(DBN);
 const kvGet=async(k,name)=>{const d=await(name?openDb(name):idb());try{return await new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}finally{d.close()}};
 const kvSet=async(k,v)=>{const d=await idb();try{return await new Promise((res,rej)=>{const x=d.transaction('kv','readwrite');x.objectStore('kv').put(v,k);x.oncomplete=()=>res();x.onerror=()=>rej(x.error)})}finally{d.close()}};
-const kvClear=async()=>{const d=await idb();try{return await new Promise((res,rej)=>{const x=d.transaction('kv','readwrite'),o=x.objectStore('kv');o.delete('vault');o.delete('vault.bak');x.oncomplete=()=>res();x.onerror=()=>rej(x.error);x.onabort=()=>rej(x.error)})}finally{d.close()}};
+const kvClear=async()=>{await devDrop();const d=await idb();try{return await new Promise((res,rej)=>{const x=d.transaction('kv','readwrite'),o=x.objectStore('kv');o.delete('vault');o.delete('vault.bak');x.oncomplete=()=>res();x.onerror=()=>rej(x.error);x.onabort=()=>rej(x.error)})}finally{d.close()}};
+const DEVN='amk-dev-v1';
+const devPut=async(k,v)=>{const d=await openDb(DEVN);try{await new Promise((res,rej)=>{const x=d.transaction('kv','readwrite');v===undefined?x.objectStore('kv').delete(k):x.objectStore('kv').put(v,k);x.oncomplete=()=>res();x.onerror=()=>rej(x.error)})}finally{d.close()}};
+const devKey=async create=>{let k=await kvGet('dk',DEVN);if(!k&&create){k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);await devPut('dk',k)}return k};
+const devDrop=async()=>{try{await devPut('dk')}catch{}};
+const devWrap=async raw=>seal(await devKey(true),raw);
+const devOpen=async o=>{const k=await devKey(false);if(!k)throw new Error('nodevkey');return open(k,o)};
 async function getVault(){let s=await kvGet('vault');if(!s&&await kvGet('vault.bak'))return null;return s}
 
 /* ---- Chiffrement : mot de passe -> clé qui protège la clé des données (AES-256-GCM) ---- */

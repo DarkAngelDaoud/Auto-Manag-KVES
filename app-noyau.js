@@ -16,16 +16,20 @@ async function persist(creating){const run=async()=>{const cur=await kvGet('vaul
  vault.data=await seal(dek,enc.encode(JSON.stringify(db)));vault.updated=nowIso();if(cur)await kvSet('vault.bak',cur);const str=JSON.stringify(vault);await kvSet('vault',str);vaultBytes=str.length};
  return navigator.locks?navigator.locks.request('amk-vault',run):run()}
 addEventListener('unhandledrejection',e=>{if(e.reason&&e.reason.message==='conflict')e.preventDefault()});
-async function setup(pw){if(await getVault())throw new Error('exists');const raw=crypto.getRandomValues(new Uint8Array(32)),rk=newRk();vault={v:1,app:'KVES',pw:await wrap(pw,PW_ITER,raw),rk:await wrap(normRk(rk),RK_ITER,raw)};dek=await importDek(raw);db=defaultDb();await persist(true);return rk}
+async function setup(pw){if(await getVault())throw new Error('exists');const raw=crypto.getRandomValues(new Uint8Array(32)),rk=newRk();vault={v:1,app:'KVES',pw:pw?await wrap(pw,PW_ITER,raw):null,rk:await wrap(normRk(rk),RK_ITER,raw)};if(!pw)vault.dk=await devWrap(raw);dek=await importDek(raw);db=defaultDb();await persist(true);return rk}
 async function load(v,raw){vault=v;dek=await importDek(raw);db=norm(JSON.parse(dec.decode(await open(dek,v.data))));}
 // V1.8.1 : délai croissant après 5 échecs (protection contre l'essai à la main ; le coût PBKDF2 reste la vraie barrière)
 const FAIL_KEY='amk.fail',failGet=()=>{try{const o=JSON.parse(localStorage.getItem(FAIL_KEY));return o&&o.n>=0?o:{n:0,u:0}}catch{return{n:0,u:0}}},failWait=()=>Math.max(0,Math.ceil((failGet().u-Date.now())/1000)),
  failAdd=()=>{const o=failGet();o.n++;o.u=o.n>=5?Date.now()+Math.min(900,30*2**(o.n-5))*1000:0;try{localStorage.setItem(FAIL_KEY,JSON.stringify(o))}catch{}},failClr=()=>{try{localStorage.removeItem(FAIL_KEY)}catch{}};
 async function unlock(pw){const w=failWait();if(w)throw{wait:w};const v=JSON.parse(await getVault());try{await load(v,await unwrap(pw,v.pw))}catch(e){failAdd();throw e}failClr()}
-async function recover(rk,npw){const w=failWait();if(w)throw{wait:w};const v=JSON.parse(await getVault());let raw;try{raw=await unwrap(normRk(rk),v.rk);await load(v,raw)}catch(e){failAdd();throw e}failClr();vault.pw=await wrap(npw,PW_ITER,raw);log(t('log.pwr'));await persist()}
+async function recover(rk,npw){const w=failWait();if(w)throw{wait:w};const v=JSON.parse(await getVault());let raw;try{raw=await unwrap(normRk(rk),v.rk);await load(v,raw)}catch(e){failAdd();throw e}failClr();if(npw)vault.pw=await wrap(npw,PW_ITER,raw);else{vault.pw=null;vault.dk=await devWrap(raw)}log(t('log.pwr'));await persist()}
 async function changePw(old,npw){const raw=await unwrap(old,vault.pw);vault.pw=await wrap(npw,PW_ITER,raw);log(t('log.pw'));await persist()}
-function lock(){dek=null;db=null;vault=null;clearTimeout(lockTimer);route.tab='home';route.sub=null;route.arg=null;boot()}
-function arm(){clearTimeout(lockTimer);if(db)lockTimer=setTimeout(lock,AUTOLOCK_MS)}
+const noPw=()=>!!vault&&!vault.pw;
+const expV=()=>{const r={...vault};delete r.dk;return r};
+async function enablePw(npw){const raw=new Uint8Array(await crypto.subtle.exportKey('raw',dek));vault.pw=await wrap(npw,PW_ITER,raw);delete vault.dk;log(t('log.pwon'));await persist();arm()}
+async function disablePw(cur){const raw=await unwrap(cur,vault.pw);vault.dk=await devWrap(raw);vault.pw=null;log(t('log.pwoff'));await persist();clearTimeout(lockTimer)}
+function lock(force){if(!force&&noPw())return;dek=null;db=null;vault=null;clearTimeout(lockTimer);route.tab='home';route.sub=null;route.arg=null;boot()}
+function arm(){clearTimeout(lockTimer);if(db&&vault&&vault.pw)lockTimer=setTimeout(lock,AUTOLOCK_MS)}
 ['pointerdown','keydown','scroll'].forEach(e=>addEventListener(e,arm,{passive:true}));
 // V1.5.3 : verrouillage dès que l'appli passe en arrière-plan (réglable)
 const lockBg=()=>{try{const s=localStorage.getItem('amk.lockbg');if(s===null)return 60000;const v=+s;return v===0||v===60000||v===300000?v:60000}catch{return 60000}};
@@ -186,16 +190,16 @@ function confirmBox(m,msg,okLabel,onOk){const old=$('#cfb');if(old)old.remove();
 const backBtn=(label,fn)=>`<button class="link u8" id="bk">${esc(label)}</button>`;
 const wireBack=fn=>{$('#bk').onclick=fn};
 
-async function boot(){applyTheme();navigator.storage&&navigator.storage.persist&&navigator.storage.persist();let v=null;try{v=await getVault()}catch{return viewStorageError()}if(v)return viewLocked();let bak=null;try{bak=await kvGet('vault.bak')}catch{}bak?viewRestoreBak(bak):viewSetup()}
+async function boot(){applyTheme();navigator.storage&&navigator.storage.persist&&navigator.storage.persist();let v=null;try{v=await getVault()}catch{return viewStorageError()}if(v){let o=null;try{o=JSON.parse(v)}catch{}if(o&&!o.pw){if(o.dk){try{await load(o,await devOpen(o.dk));return viewApp()}catch{}}return viewLocked(true)}return viewLocked()}let bak=null;try{bak=await kvGet('vault.bak')}catch{}bak?viewRestoreBak(bak):viewSetup()}
 function viewConflict(){clearTimeout(lockTimer);dek=null;db=null;vault=null;show(`<main class="u9">${bigBrand()}<div class="card"><b>${t('cf2.title')}</b><p>${t('cf2.text')}</p><button id="cfreload">${t('cf2.btn')}</button></div></main>`);$('#cfreload').onclick=boot}
 function viewStorageError(){show(`<main class="u9">${bigBrand()}<div class="card"><b>${t('se.title')}</b><p>${t('se.text')}</p><button id="retry">${t('upd.retry')}</button></div></main>`);$('#retry').onclick=boot}
 function viewRestoreBak(bak){show(`<main class="u9">${bigBrand()}<div class="card"><b>${t('rb.title')}</b><p>${t('rb.text')}</p><button id="rbok">${t('rb.yes')}</button><button class="sec" id="rbno">${t('rb.no')}</button></div></main>`);$('#rbok').onclick=async()=>{await kvSet('vault',bak);boot()};$('#rbno').onclick=viewSetup}
 function viewSetup(){show(`<main class="u9">${bigBrand()}<p class="mute">${t('intro')}</p>
 <div class="card"><b>${t('setup.title')}</b><label>${t('setup.pw')}<input id="pw" type="password" autocomplete="new-password"></label><label>${t('setup.pw2')}<input id="pw2" type="password" autocomplete="new-password"></label>
-<div id="err" class="note bad" role="alert" hidden></div><button id="go">${t('setup.go')}</button></div>
-<div class="note">${t('setup.warn')}</div><button class="link" id="have">${t('setup.have')}</button></main>`);$('#have').onclick=viewImportStart;
+<div id="err" class="note bad" role="alert" hidden></div><button id="go">${t('setup.go')}</button><button class="link" id="nopw">${t('setup.nopw')}</button></div>
+<div class="note">${t('setup.warn')}</div><div class="note">${t('setup.nopwn')}</div><button class="link" id="have">${t('setup.have')}</button></main>`);$('#have').onclick=viewImportStart;$('#nopw').onclick=async e=>{busy(e.target,true);try{const rk=await setup(null);viewRecovery(rk)}catch{busy(e.target,false);err(t('setup.exists'))}};
  meter('pw');$('#go').onclick=async e=>{const pw=$('#pw').value;{const k=pwCheck(pw);if(k)return err(t(k))}if(pw!==$('#pw2').value)return err(t('err.pwdiff'));busy(e.target,true);try{const rk=await setup(pw);viewRecovery(rk)}catch{busy(e.target,false);err(t('setup.exists'))}}}
-const okBackup=x=>{try{const v=JSON.parse(x);return v.app==='KVES'&&v.v===1&&!!v.pw&&!!v.rk&&!!v.data}catch{return false}};
+const okBackup=x=>{try{const v=JSON.parse(x);return v.app==='KVES'&&v.v===1&&!!v.rk&&!!v.data}catch{return false}};
 function viewImportStart(){show(`<main class="u9">${bigBrand()}<div class="card"><b>${t('rs.title')}</b><p class="mute">${t('rs.t')}</p><input type="file" id="impfile" accept=".kves,application/json,text/plain"><textarea id="imptxt" placeholder="${t('sav.ph')}" aria-label="${t('sav.ph')}"></textarea><div id="err" class="note bad" role="alert" hidden></div><button id="imp">${t('sav.restore')}</button><button class="link" id="back">${t('back')}</button></div></main>`);
  $('#back').onclick=viewSetup;$('#imp').onclick=async()=>{const f=$('#impfile').files[0];let x=$('#imptxt').value.trim();if(!x&&f)x=(await f.text()).trim();if(!x)return err(t('sav.none'));if(!okBackup(x))return err(t('sav.invalid'));
   try{if(await getVault())return err(t('setup.exists'));await kvSet('vault',x);boot()}catch{err(t('se.title'))}}}
@@ -203,13 +207,14 @@ function viewRecovery(rk){show(`<main><h1>${t('rk.title')}</h1><p>${t('rk.text')
 <div class="key" id="rk">${rk}</div><button class="sec noprint" id="print">${t('rk.copy')}</button>
 <label class="noprint u10"><input class="u11" type="checkbox" id="ok"> ${t('rk.ok')}</label><button id="next" class="noprint" disabled>${t('continue')}</button></main>`);
  $('#ok').onchange=e=>$('#next').disabled=!e.target.checked;$('#print').onclick=async e=>{try{await navigator.clipboard.writeText(rk);e.target.textContent=t('rk.copied')}catch{const r=document.createRange();r.selectNodeContents($('#rk'));getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent=t('rk.sel')}};$('#next').onclick=()=>{arm();viewApp()}}
-function viewLocked(){show(`<main class="u9">${bigBrand()}<div class="card"><b>${t('lock.title')}</b><label>${t('lock.pw')}<input id="upw" type="password" autocomplete="current-password"></label>
+function viewLocked(np){show(`<main class="u9">${bigBrand()}<div class="card"><b>${t('lock.title')}</b><label>${t('lock.pw')}<input id="upw" type="password" autocomplete="current-password"></label>
 <div id="err" class="note bad" role="alert" hidden></div><button id="ugo">${t('lock.title')}</button><button class="link" id="lost">${t('lock.lost')}</button>${lockBk()}${rstLink()?`<button class="link" id="wipe">${t('rs.lost')}</button>`:''}</div></main>`);
  if(rstLink())$('#wipe').onclick=()=>viewWipe(viewLocked,false);
  const go=async()=>{const b=$('#ugo');busy(b,true);try{await unlock($('#upw').value);arm();viewApp()}catch(e){busy(b,false);const f=$('#upw');f.value='';f.focus();err(e&&e.wait?t('lock.wait',e.wait):t('lock.bad'))}};$('#ugo').onclick=go;$('#upw').onkeydown=e=>{if(e.key==='Enter')go()};
- $('#lost').onclick=()=>{show(`<main><h1>${t('rec.title')}</h1><div class="card"><label>${t('rec.key')}<input id="rkin" type="text" autocapitalize="characters" autocomplete="off"></label><label>${t('rec.new')}<input id="npw" type="password" autocomplete="new-password"></label><label>${t('rec.confirm')}<input id="npw2" type="password" autocomplete="new-password"></label>
+ $('#lost').onclick=()=>{show(`<main><h1>${t('rec.title')}</h1><div class="card">${np?`<div class="note">${t('rec.nopwintro')}</div>`:''}<label>${t('rec.key')}<input id="rkin" type="text" autocapitalize="characters" autocomplete="off"></label><label>${t('rec.new')}<input id="npw" type="password" autocomplete="new-password"></label> <label>${t('rec.confirm')}<input id="npw2" type="password" autocomplete="new-password"></label>${np?`<div class="note">${t('rec.nopw')}</div>`:''}
 <div id="err" class="note bad" role="alert" hidden></div><button id="rgo">${t('rec.go')}</button><button class="link" id="back">${t('back')}</button></div></main>`);
-  meter('npw');$('#back').onclick=viewLocked;$('#rgo').onclick=async e=>{const n=$('#npw').value;{const k=pwCheck(n);if(k)return err(t(k))}if(n!==$('#npw2').value)return err(t('err.pwdiff'));busy(e.target,true);try{await recover($('#rkin').value,n);arm();viewApp()}catch(x){busy(e.target,false);err(x&&x.wait?t('lock.wait',x.wait):t('rec.bad'))}}}}
+  meter('npw');if(np)$('#back').hidden=true;else $('#back').onclick=()=>viewLocked();$('#rgo').onclick=async e=>{const n=$('#npw').value;if(!(np&&!n)){{const k=pwCheck(n);if(k)return err(t(k))}if(n!==$('#npw2').value)return err(t('err.pwdiff'))}busy(e.target,true);try{await recover($('#rkin').value,n||null);arm();viewApp()}catch(x){busy(e.target,false);err(x&&x.wait?t('lock.wait',x.wait):t('rec.bad'))}}}
+ if(np)$('#lost').onclick()}
 
 // V1.5.4 : ancienneté de la dernière sauvegarde (ou du début d'utilisation si aucune)
 function bkInfo(){if(!db)return null;const ref=db.lastBackup||(db.journal&&db.journal[0]&&db.journal[0].d);if(!ref)return null;const days=Math.floor((Date.now()-new Date(ref))/DAY);return{days:Math.max(days,0),never:!db.lastBackup}}
@@ -290,10 +295,10 @@ async function wipeAll(keep){const run=async()=>{await kvClear();if(!keep)try{['
  dek=null;db=null;vault=null;clearTimeout(lockTimer);location.reload()}
 const lockBk=()=>{try{const v=+localStorage.getItem('amk.bkd');if(!v)return'';const d=Math.floor((Date.now()-v)/DAY);return bkNote({days:d,never:false},false)}catch{return''}};
 const rstLink=()=>{try{return localStorage.getItem('amk.rstlink')!=='0'}catch{return true}};
-function viewWipe(back,authed){show(`<main class="u9">${bigBrand()}<div class="card"><b>${t('rs.title')}</b><p>${t('rs.warn')}</p>${authed?`<button class="sec" id="rsb">${t('rs.bak')}</button><label>${t('rs.pw')}<input id="rspw" type="password" autocomplete="current-password"></label>`:''}<label>${t('rs.type',t('rs.word'))}<input id="rsw" type="text" autocomplete="off" autocapitalize="characters"></label><label class="u10"><input class="u11" type="checkbox" id="rsk" checked> ${t('rs.keep')}</label><div id="err" class="note bad" role="alert" hidden></div><button class="danger" id="rsgo">${t('rs.go')}</button><button class="link" id="rsno">${t('cancel')}</button></div></main>`);
+function viewWipe(back,authed){show(`<main class="u9">${bigBrand()}<div class="card"><b>${t('rs.title')}</b><p>${t('rs.warn')}</p>${authed?`<button class="sec" id="rsb">${t('rs.bak')}</button>${vault&&vault.pw?`<label>${t('rs.pw')}<input id="rspw" type="password" autocomplete="current-password"></label>`:''}`:''}<label>${t('rs.type',t('rs.word'))}<input id="rsw" type="text" autocomplete="off" autocapitalize="characters"></label><label class="u10"><input class="u11" type="checkbox" id="rsk" checked> ${t('rs.keep')}</label><div id="err" class="note bad" role="alert" hidden></div><button class="danger" id="rsgo">${t('rs.go')}</button><button class="link" id="rsno">${t('cancel')}</button></div></main>`);
  $('#rsno').onclick=back;if(authed)$('#rsb').onclick=()=>saveFile('auto-manag-kves-donnees-'+localIso()+'.json','application/json',JSON.stringify(db,null,1));
  $('#rsgo').onclick=async e=>{if($('#rsw').value.trim().toUpperCase()!==t('rs.word').toUpperCase())return err(t('rs.badw'));
-  if(authed){try{await unwrap($('#rspw').value,vault.pw)}catch{return err(t('sec.bad'))}}
+  if(authed&&vault&&vault.pw){try{await unwrap($('#rspw').value,vault.pw)}catch{return err(t('sec.bad'))}}
   busy(e.target,true);try{await wipeAll($('#rsk').checked)}catch{busy(e.target,false);err(t('se.title'))}}}
 
 function viewApp(){bkMirror();chargerRegles();sigCheck(sigLocal).then(r=>{const pr=sigRes&&sigRes.state;sigRes=r;if(['badsig','tampered','missing'].includes(r.state)&&pr!==r.state&&!route.sub&&route.tab==='home')nav('home')}).catch(()=>{});kvGet('vault').then(x=>{vaultBytes=x?x.length:0}).catch(()=>{});const tabs=['home','clients','inv','ech','more'];

@@ -2,6 +2,7 @@
 
 ## Principes
 - **Hors ligne, local** : aucune donnée n'est envoyée sur Internet. Elles restent dans le stockage du navigateur de l'appareil.
+- **Mot de passe facultatif (2.1.76)** : sans mot de passe, la clé de données est protégée par une clé d'appareil non exportable (IndexedDB) ; les sauvegardes exportées restent chiffrées par la clé de récupération et ne contiennent jamais la clé d'appareil.
 - **Chiffrement** : mot de passe maître -> PBKDF2 (600 000 itérations, SHA-256) -> clé qui protège une clé de données aléatoire AES-256-GCM. Une clé de récupération protège la même clé de données.
 - **Politique de sécurité de contenu (CSP)** : aucun script, style en ligne ni connexion externe autorisé (style-src 'self').
 - **Verrouillage automatique** après 5 minutes d'inactivité.
