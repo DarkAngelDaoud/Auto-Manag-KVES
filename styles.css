@@ -182,3 +182,10 @@ nav button[aria-current=page] svg{background:var(--tint)}
   nav button{min-height:48px;font-size:11px}
   nav button svg{padding:2px 12px}
 }
+
+/* QR KVES : animation superposée (les modules ne bougent jamais), coupée si « réduire les animations » */
+.qrbeam{animation:qrsweep 3.2s ease-in-out infinite}.qrlogo{transform-box:fill-box;transform-origin:center;animation:qrpulse 2.4s ease-in-out infinite}
+.qrcta{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 0;font-weight:700;color:var(--pri)}.qrcta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:qrbob 1.2s ease-in-out infinite}
+.qrfull{position:fixed;inset:0;z-index:200;background:#054571;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;cursor:pointer}.qrfull .qrsvg{width:min(88vw,62vh);height:auto;border-radius:16px}.qrfull .qrcta{color:#fff;font-size:1.25rem}.qrfullsub{margin:0;color:#cfe2ee;font-size:.85rem}
+@keyframes qrsweep{0%{transform:translateY(0)}100%{transform:translateY(41px)}}@keyframes qrpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}@keyframes qrbob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.qrbeam,.qrlogo,.qrcta svg{animation:none}.qrbeam{display:none}}
