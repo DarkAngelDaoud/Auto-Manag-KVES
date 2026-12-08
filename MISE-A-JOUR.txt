@@ -1,6 +1,7 @@
 Auto Manag KVES · signé KVES · historique des versions
 (Procédure : une modification par version. Mettre à jour le numéro dans donnees.js, sw.js, version.json et index.html, ajouter une ligne ici, puis déposer les fichiers dans le dépôt.)
 
+V2.1.75 Animation d'ouverture identique a Coach-Mass (environ 3 secondes, un toucher la passe). Aucun calcul ni donnee modifie.
 V2.1.74 QR de partage aux couleurs KVES (marine + vert, logo au centre, correction H), faisceau anime, Scanne-moi et plein ecran Montrer a un ami. Aucun calcul ni donnee modifie.
 V2.1.73 Allegement des logos HD (461 Ko a 81 Ko), sans perte visible. Aucun calcul ni donnee modifie.
 V2.1.72 Nettete : le logo KVES Services & Tech (2400 px) et le symbole seul (960 px) passent en haute definition. Aucun calcul ni donnee modifie.

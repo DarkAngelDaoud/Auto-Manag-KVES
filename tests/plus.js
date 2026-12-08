@@ -81,6 +81,10 @@ const KEYS=['enc','dep','decl','exp','ent','act','prest','sim','loi','trad','aff
   T('QR KVES : l\'animation ne modifie pas le tracé des modules',await P.evaluate(()=>{const s=document.querySelector('#qr svg'),d=s.querySelector('path').getAttribute('d');document.getAnimations().forEach(a=>{a.currentTime=1500});return s.querySelector('path').getAttribute('d')===d}));
   await P.click('#shq');
   T('Montrer à un ami : QR plein écran, se ferme avec Échap',await P.evaluate(()=>!!document.querySelector('.qrfull svg path')&&document.querySelector('.qrfull').textContent.includes(t('shr.cta')))&&await (async()=>{await P.keyboard.press('Escape');return !(await P.$('.qrfull'))})());
+  {const c2=await b.newContext({viewport:{width:390,height:844}}),Q=await c2.newPage();await Q.goto(BASE+'?intro');await Q.waitForTimeout(1800);
+   T('ouverture : animation encore affichée à 1,8 s (même durée que Coach-Mass)',!!(await Q.$('.introscr'))&&await Q.evaluate(()=>document.querySelector('.introscr').textContent.includes('KVES Services & Tech')));
+   await Q.click('.introscr');await Q.waitForTimeout(1000);T('ouverture : un toucher la passe',!(await Q.$('.introscr')));await c2.close();
+   const c3=await b.newContext({viewport:{width:390,height:844}}),R=await c3.newPage();await R.goto(BASE+'?intro');await R.waitForTimeout(4200);T('ouverture : disparaît seule après environ 3 s',!(await R.$('.introscr')));await c3.close()}
   T('QR : des textes de longueurs différentes sont encodés (1 à 100 octets), trop long refusé',await P.evaluate(()=>{try{for(const l of [1,20,50,80,100])QR.make('a'.repeat(l));}catch{return false}try{QR.make('a'.repeat(200));return false}catch{return true}}));
   T('Partager : pas de bouton Partager sans navigator.share (ordinateur), bouton copier présent',await P.evaluate(()=>!navigator.share?document.querySelector('#shs').hidden===true:true)&&!!await P.$('#shc'));
   await P.click('#shc');await until(P,()=>/copié/.test(document.querySelector('#shm').textContent),null,{timeout:3000}).catch(()=>{});

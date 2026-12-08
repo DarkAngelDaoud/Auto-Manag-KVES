@@ -16,4 +16,8 @@ function updRefuse(v){const b=updBox(`<b>${t('sg.refuse.t')}</b><span>${t('sg.re
 async function checkUpd(){try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j&&j.v&&newer(j.v,APP_VERSION)){upd.p=j;try{await upd.reg.update()}catch{}if(!await updVerify(j.v)){upd.p=null;return updRefuse(j.v)}if(!upd.ign&&!document.getElementById('upd'))updStep(1)}}catch{}}
 function swInit(){if(!('serviceWorker' in navigator))return;navigator.serviceWorker.register('sw.js').then(r=>{upd.reg=r;checkUpd()}).catch(()=>{})}
-boot();swInit();
+/* animation d'ouverture (même durée que Coach-Mass : ~3 s, un toucher la passe), une seule fois au lancement */
+function introShow(){if(navigator.webdriver&&!/[?&]intro\b/.test(location.search))return;const el=document.createElement('div'),b=document.createElement('div'),ic=document.createElement('img'),nm=document.createElement('p'),k=document.createElement('b'),bd=document.createElement('p');
+ el.className='introscr';el.setAttribute('aria-hidden','true');b.className='introbrand';ic.className='introico';ic.src='icon-512.png';ic.alt='';ic.width=96;ic.height=96;nm.className='introname';nm.append('Auto Manag ');k.textContent='KVES';nm.appendChild(k);bd.className='introbadge';bd.textContent='KVES Services & Tech';
+ b.append(ic,nm,bd);el.appendChild(b);document.body.appendChild(el);const bye=()=>{if(!el.parentNode)return;el.classList.add('out');setTimeout(()=>el.remove(),800)};el.addEventListener('click',bye);setTimeout(bye,3000)}
+introShow();boot();swInit();
