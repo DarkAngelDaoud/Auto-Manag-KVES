@@ -26,6 +26,12 @@ async function recover(rk,npw){const w=failWait();if(w)throw{wait:w};const v=JSO
 async function changePw(old,npw){const raw=await unwrap(old,vault.pw);vault.pw=await wrap(npw,PW_ITER,raw);log(t('log.pw'));await persist()}
 async function quickBackup(){const x=JSON.stringify(expV()),name='auto-manag-kves-sauvegarde-'+localIso()+'.kves';holdLock();let shared=false;try{const f=new File([x],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Auto Manag KVES'});shared=true}}catch(e){if(e&&e.name==='AbortError')return false}
  if(!shared)saveFile(name,'application/json',x);db.lastBackup=nowIso();log(t('log.bk'));await persist();bkMirror();return true}
+function chart12(){const now=new Date(),a=[];for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);a.push({y:d.getFullYear(),m:d.getMonth(),v:0})}
+ for(const e of db.encaissements){if(e.annule)continue;const d=pd(e.date),x=a.find(k=>k.y===d.getFullYear()&&k.m===d.getMonth());if(x)x.v+=e.montant}
+ const tot=a.reduce((s,k)=>s+k.v,0);if(!tot)return'';const mx=Math.max(...a.map(k=>k.v)),W=340,bw=22,g=(W-12*bw)/11;
+ const bars=a.map((k,i)=>{const h=Math.max(2,Math.round(k.v/mx*80)),x=Math.round(i*(bw+g));return`<rect class="${i===11?'c12n':'c12'}" x="${x}" y="${88-h}" width="${bw}" height="${h}" rx="4"><title>${esc(MOIS[k.m])} ${k.y} : ${dhx(k.v)}</title></rect><text class="c12t" x="${x+bw/2}" y="104" text-anchor="middle" font-size="9">${esc(String(MOIS[k.m]).slice(0,3))}</text>`}).join('');
+ const best=a.reduce((p,k)=>k.v>p.v?k:p,a[0]);
+ return`<div class="card" id="c12"><b>${t('c12.t')}</b><svg viewBox="0 0 ${W} 110" width="100%" role="img" aria-label="${esc(t('c12.t'))}">${bars}</svg><div class="row"><span>${t('c12.tot')}</span><b>${dhx(tot)}</b></div><div class="row"><span>${t('c12.best')}</span><b>${esc(MOIS[best.m])} · ${dhx(best.v)}</b></div></div>`}
 const noPw=()=>!!vault&&!vault.pw;
 const expV=()=>{const r={...vault};delete r.dk;return r};
 async function enablePw(npw){const raw=new Uint8Array(await crypto.subtle.exportKey('raw',dek));vault.pw=await wrap(npw,PW_ITER,raw);delete vault.dk;log(t('log.pwon'));await persist();arm()}

@@ -95,6 +95,7 @@ ${!ann&&r>0?`<button id="fe" class="noprint">${t('fac.enc')}</button>`:''}${!ann
   if($('#rlw'))$('#rlw').onclick=()=>{holdLock();window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(tx()),'_blank','noopener')};
   if($('#rlm'))$('#rlm').onclick=()=>{holdLock();location.href='mailto:'+encodeURIComponent(ml).replace(/%40/g,'@')+'?subject='+encodeURIComponent(tf('rel.subj',f.numero))+'&body='+encodeURIComponent(tx())};
   $('#rlc').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(tx());ok=true}catch{try{$('#rlt').select();ok=document.execCommand('copy')}catch{}}$('#rls').textContent=ok?t('rel.copied'):t('rel.copyfail')}};
+ if(route.rl){route.rl=0;if($('#frl'))$('#frl').click()}
  if($('#fe'))$('#fe').onclick=()=>{route.ret={tab:'inv',sub:'fiche',arg:f.id};route.pre={factureId:f.id,clientId:f.clientId,activiteId:f.activiteId,montant:r,numero:f.numero};nav('more','encform')};
  if($('#fx'))$('#fx').onclick=()=>{if(p>0)return err(t('fac.e.paid'));confirmBox(m,t('fac.cancel.c'),t('fac.cancel.yes'),async()=>{f.statut='annulee';f.annule=nowIso();log(t('log.fac.cancel',f.numero));await persist();viewApp()})}}
 

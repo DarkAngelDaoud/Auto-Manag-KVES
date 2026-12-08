@@ -196,3 +196,5 @@ nav button[aria-current=page] svg{background:var(--tint)}
 .introname{margin:0;font-size:1.6rem;font-weight:300;letter-spacing:.04em;text-transform:uppercase}.introname b{color:var(--acc);font-weight:800}.introbadge{margin:2px 0 0;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 @media (prefers-reduced-motion:no-preference){.introico{animation:introIco 1.4s cubic-bezier(.2,.8,.2,1) both}.introname{animation:introNm 1.1s .7s ease-out both}.introbadge{animation:introNm 1.1s 1.1s ease-out both}
 @keyframes introIco{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}@keyframes introNm{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+
+.c12{fill:var(--pri);opacity:.45}.c12n{fill:var(--acc)}.c12t{fill:var(--mute)}
