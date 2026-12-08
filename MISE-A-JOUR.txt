@@ -1,6 +1,7 @@
 Auto Manag KVES · signé KVES · historique des versions
 (Procédure : une modification par version. Mettre à jour le numéro dans donnees.js, sw.js, version.json et index.html, ajouter une ligne ici, puis déposer les fichiers dans le dépôt.)
 
+V2.1.73 Allegement des logos HD (461 Ko a 81 Ko), sans perte visible. Aucun calcul ni donnee modifie.
 V2.1.72 Nettete : le logo KVES Services & Tech (2400 px) et le symbole seul (960 px) passent en haute definition. Aucun calcul ni donnee modifie.
 
 V2.1.71 Icone : nouvelle tuile bleu marine avec le logo sur carte blanche (icones 192, 512, maskable et iOS), meme famille visuelle que Coach-Mass. Aucun calcul ni donnee modifie.

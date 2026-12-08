@@ -1,1 +1,1 @@
-{"v":"2.1.72","notes":["Netteté : le logo KVES Services & Tech (2400 px) et le symbole seul (960 px) passent en haute définition, pour des bords plus nets sur les écrans haute résolution. Aucun calcul ni donnée modifié."]}
+{"v":"2.1.73","notes":["Les logos KVES HD sont allégés (461 Ko → 81 Ko) sans perte visible : l'application se charge plus vite et prend moins de place hors ligne. Aucun calcul ni donnée modifié."]}
