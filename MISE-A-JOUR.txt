@@ -1,6 +1,7 @@
 Auto Manag KVES · signé KVES · historique des versions
 (Procédure : une modification par version. Mettre à jour le numéro dans donnees.js, sw.js, version.json et index.html, ajouter une ligne ici, puis déposer les fichiers dans le dépôt.)
 
+V2.1.83 Audit design (lots 1 et 2) : montants inseparables de DH, bordures de champs contrastees (3:1), mois du graphique en entier et a taille fixe, boutons d'aide et cadenas harmonises, retards de declaration regroupes, alerte d'anomalie cliquable vers Sauvegarde, bouton d'ajout dans les listes vides Clients et Factures, info sans mot de passe en texte discret. Aucun calcul ni donnee modifie.
 V2.1.82 Logo KVES vectoriel (net a toute taille) a l'accueil et dans A propos. Aucun calcul ni donnee modifie.
 V2.1.81 A propos : bouton Decouvrir KVES vers le site de presentation (?ref=app). Aucun calcul modifie.
 V2.1.80 Darija : 236 textes supplementaires traduits (lettres latines), a relire par un locuteur natif. Aucun calcul modifie.

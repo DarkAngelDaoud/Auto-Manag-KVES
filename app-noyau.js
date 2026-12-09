@@ -28,10 +28,10 @@ async function quickBackup(){const x=JSON.stringify(expV()),name='auto-manag-kve
  if(!shared)saveFile(name,'application/json',x);db.lastBackup=nowIso();log(t('log.bk'));await persist();bkMirror();return true}
 function chart12(){const now=new Date(),a=[];for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);a.push({y:d.getFullYear(),m:d.getMonth(),v:0})}
  for(const e of db.encaissements){if(e.annule)continue;const d=pd(e.date),x=a.find(k=>k.y===d.getFullYear()&&k.m===d.getMonth());if(x)x.v+=e.montant}
- const tot=a.reduce((s,k)=>s+k.v,0);if(!tot)return'';const mx=Math.max(...a.map(k=>k.v)),W=340,bw=22,g=(W-12*bw)/11;
- const bars=a.map((k,i)=>{const h=Math.max(2,Math.round(k.v/mx*80)),x=Math.round(i*(bw+g));return`<rect class="${i===11?'c12n':'c12'}" x="${x}" y="${88-h}" width="${bw}" height="${h}" rx="4"><title>${esc(MOIS[k.m])} ${k.y} : ${dhx(k.v)}</title></rect><text class="c12t" x="${x+bw/2}" y="104" text-anchor="middle" font-size="9">${esc(String(MOIS[k.m]).slice(0,3))}</text>`}).join('');
+ const tot=a.reduce((s,k)=>s+k.v,0);if(!tot)return'';const mx=Math.max(...a.map(k=>k.v)),W=340,bw=22,cw=W/12;
+ const bars=a.map((k,i)=>{const h=Math.max(2,Math.round(k.v/mx*80)),x=Math.round(i*cw+(cw-bw)/2);return`<rect class="${i===11?'c12n':'c12'}" x="${x}" y="${88-h}" width="${bw}" height="${h}" rx="4"><title>${esc(MOIS[k.m])} ${k.y} : ${dhx(k.v)}</title></rect>`}).join(''),mo=k=>{const s=String(MOIS[k.m]).replace(/\.$/,'');return s.length<=5?s:s.slice(0,3)},lbl=a.map(k=>`<span>${esc(mo(k))}</span>`).join('');
  const best=a.reduce((p,k)=>k.v>p.v?k:p,a[0]);
- return`<div class="card" id="c12"><b>${t('c12.t')}</b><svg viewBox="0 0 ${W} 110" width="100%" role="img" aria-label="${esc(t('c12.t'))}">${bars}</svg><div class="row"><span>${t('c12.tot')}</span><b>${dhx(tot)}</b></div><div class="row"><span>${t('c12.best')}</span><b>${esc(MOIS[best.m])} · ${dhx(best.v)}</b></div></div>`}
+ return`<div class="card" id="c12"><b>${t('c12.t')}</b><svg viewBox="0 0 ${W} 90" width="100%" height="120" preserveAspectRatio="none" role="img" aria-label="${esc(t('c12.t'))}">${bars}</svg><div class="c12m" dir="ltr" aria-hidden="true">${lbl}</div><div class="row"><span>${t('c12.tot')}</span><b>${dhx(tot)}</b></div><div class="row"><span>${t('c12.best')}</span><b>${esc(MOIS[best.m])} · ${dhx(best.v)}</b></div></div>`}
 const noPw=()=>!!vault&&!vault.pw;
 const expV=()=>{const r={...vault};delete r.dk;return r};
 async function enablePw(npw){const raw=new Uint8Array(await crypto.subtle.exportKey('raw',dek));vault.pw=await wrap(npw,PW_ITER,raw);delete vault.dk;log(t('log.pwon'));await persist();arm()}
@@ -52,7 +52,7 @@ let MOIS=t('m');
 const fmt=d=>d.getDate()+' '+MOIS[d.getMonth()]+' '+d.getFullYear();
 // Nombres : en arabe, séparateur de milliers à espace fine (122 300) et montant isolé de gauche à droite, pour que « 122 300 DH » ne s'affiche pas « DH 122.300 » dans une phrase de droite à gauche.
 const isAr=()=>LANG==='ar';
-const NFLOC=()=>isAr()?'fr-FR':t('locale'),ltr=x=>isAr()?'\u2066'+x+'\u2069':x,SP=()=>isAr()?'\u00a0':' ';
+const NFLOC=()=>isAr()?'fr-FR':t('locale'),ltr=x=>isAr()?'\u2066'+x+'\u2069':x,SP=()=>'\u00a0';
 let nf=new Intl.NumberFormat(NFLOC());
 const dh=c=>ltr(nf.format(Math.round(c/100))+SP()+'DH');   // centimes -> DH
 const dhp=d=>ltr(nf.format(Math.round(d))+SP()+'DH');       // DH (règles)
@@ -205,7 +205,7 @@ function viewRestoreBak(bak){show(`<main class="u9">${bigBrand()}<div class="car
 function viewSetup(){show(`<main class="u9">${bigBrand()}<p class="mute">${t('intro')}</p>
 <div class="card"><b>${t('setup.title')}</b><label>${t('setup.pw')}<input id="pw" type="password" autocomplete="new-password"></label><label>${t('setup.pw2')}<input id="pw2" type="password" autocomplete="new-password"></label>
 <div id="err" class="note bad" role="alert" hidden></div><button id="go">${t('setup.go')}</button><button class="link" id="nopw">${t('setup.nopw')}</button></div>
-<div class="note">${t('setup.warn')}</div><div class="note">${t('setup.nopwn')}</div><button class="link" id="have">${t('setup.have')}</button></main>`);$('#have').onclick=viewImportStart;$('#nopw').onclick=async e=>{busy(e.target,true);try{const rk=await setup(null);viewRecovery(rk)}catch{busy(e.target,false);err(t('setup.exists'))}};
+<div class="note">${t('setup.warn')}</div><p class="mute">${t('setup.nopwn')}</p><button class="link" id="have">${t('setup.have')}</button></main>`);$('#have').onclick=viewImportStart;$('#nopw').onclick=async e=>{busy(e.target,true);try{const rk=await setup(null);viewRecovery(rk)}catch{busy(e.target,false);err(t('setup.exists'))}};
  meter('pw');$('#go').onclick=async e=>{const pw=$('#pw').value;{const k=pwCheck(pw);if(k)return err(t(k))}if(pw!==$('#pw2').value)return err(t('err.pwdiff'));busy(e.target,true);try{const rk=await setup(pw);viewRecovery(rk)}catch{busy(e.target,false);err(t('setup.exists'))}}}
 const okBackup=x=>{try{const v=JSON.parse(x);return v.app==='KVES'&&v.v===1&&!!v.rk&&!!v.data}catch{return false}};
 function viewImportStart(){show(`<main class="u9">${bigBrand()}<div class="card"><b>${t('rs.title')}</b><p class="mute">${t('rs.t')}</p><input type="file" id="impfile" accept=".kves,application/json,text/plain"><textarea id="imptxt" placeholder="${t('sav.ph')}" aria-label="${t('sav.ph')}"></textarea><div id="err" class="note bad" role="alert" hidden></div><button id="imp">${t('sav.restore')}</button><button class="link" id="back">${t('back')}</button></div></main>`);
@@ -296,7 +296,7 @@ function integrity(){const o=[],D=db,isD=x=>typeof x==='string'&&/^\d{4}-\d\d-\d
 const integ=()=>{if(intKey!==vault.updated){intRes=integrity();intKey=vault.updated}return intRes};
 async function bakCheck(){try{const b=await kvGet('vault.bak');if(!b)return'hl.bak.none';const v=JSON.parse(b);await open(dek,v.data);return'hl.bak.ok'}catch{return'hl.bak.bad'}}
 const iosWeb=()=>{try{return(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches}catch{return false}};
-const healthNotes=()=>{const o=[],r=integ();if(sigRes&&['badsig','tampered','missing'].includes(sigRes.state))o.push(`<div class="note bad" role="alert">${t('sg.home')}</div>`);if(iosWeb())o.push(`<div class="note warn" role="status">${t('ios.hint')}</div>`);if(r.length)o.push(`<div class="note warn" role="status">${t('hl.home',r.length)}</div>`);if(vaultBytes>SIZE_WARN)o.push(`<div class="note warn" role="status">${t('hl.big',fmtBytes(vaultBytes))}</div>`);return o.join('')};
+const healthNotes=()=>{const o=[],r=integ();if(sigRes&&['badsig','tampered','missing'].includes(sigRes.state))o.push(`<div class="note bad" role="alert">${t('sg.home')}</div>`);if(iosWeb())o.push(`<div class="note warn" role="status">${t('ios.hint')}</div>`);if(r.length)o.push(`<button type="button" class="note warn notego" id="hlgo">${t('hl.home',r.length)}</button>`);if(vaultBytes>SIZE_WARN)o.push(`<div class="note warn" role="status">${t('hl.big',fmtBytes(vaultBytes))}</div>`);return o.join('')};
 
 async function wipeAll(keep){const run=async()=>{await kvClear();if(!keep)try{['amk.theme','amk.lang','amk.rstlink','amk.fail'].forEach(k=>localStorage.removeItem(k))}catch{}};
  if(navigator.locks)await navigator.locks.request('amk-vault',run);else await run();
