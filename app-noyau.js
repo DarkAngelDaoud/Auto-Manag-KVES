@@ -17,7 +17,7 @@ async function persist(creating){const run=async()=>{const cur=await kvGet('vaul
  return navigator.locks?navigator.locks.request('amk-vault',run):run()}
 addEventListener('unhandledrejection',e=>{if(e.reason&&e.reason.message==='conflict')e.preventDefault()});
 async function setup(pw){if(await getVault())throw new Error('exists');const raw=crypto.getRandomValues(new Uint8Array(32)),rk=newRk();vault={v:1,app:'KVES',pw:pw?await wrap(pw,PW_ITER,raw):null,rk:await wrap(normRk(rk),RK_ITER,raw)};if(!pw)vault.dk=await devWrap(raw);dek=await importDek(raw);db=defaultDb();await persist(true);return rk}
-async function load(v,raw){vault=v;dek=await importDek(raw);db=norm(JSON.parse(dec.decode(await open(dek,v.data))));}
+async function load(v,raw){vault=v;dek=await importDek(raw);db=norm(JSON.parse(dec.decode(await aesOpen(dek,v.data))));}
 // V1.8.1 : délai croissant après 5 échecs (protection contre l'essai à la main ; le coût PBKDF2 reste la vraie barrière)
 const FAIL_KEY='amk.fail',failGet=()=>{try{const o=JSON.parse(localStorage.getItem(FAIL_KEY));return o&&o.n>=0?o:{n:0,u:0}}catch{return{n:0,u:0}}},failWait=()=>Math.max(0,Math.ceil((failGet().u-Date.now())/1000)),
  failAdd=()=>{const o=failGet();o.n++;o.u=o.n>=5?Date.now()+Math.min(900,30*2**(o.n-5))*1000:0;try{localStorage.setItem(FAIL_KEY,JSON.stringify(o))}catch{}},failClr=()=>{try{localStorage.removeItem(FAIL_KEY)}catch{}};
@@ -230,7 +230,7 @@ function bkNote(i,btn){if(!i||i.days<(noPw()?2:3))return'';const crit=i.days>=7,
 function bkMirror(){try{const i=bkInfo();if(i)localStorage.setItem('amk.bkd',String(i.days>=0?Date.now()-i.days*DAY:Date.now()))}catch{}}
 
 // V1.6.0 : ouvrir une sauvegarde sans rien modifier (mot de passe ou clé de récupération)
-async function peekBackup(x,secret){const v=JSON.parse(x);let raw;try{raw=await unwrap(secret,v.pw)}catch{raw=await unwrap(normRk(secret),v.rk)}const k=await importDek(raw);return{upd:v.updated,d:norm(JSON.parse(dec.decode(await open(k,v.data))))}}
+async function peekBackup(x,secret){const v=JSON.parse(x);let raw;try{raw=await unwrap(secret,v.pw)}catch{raw=await unwrap(normRk(secret),v.rk)}const k=await importDek(raw);return{upd:v.updated,d:norm(JSON.parse(dec.decode(await aesOpen(k,v.data))))}}
 const bkSumRow=(l,a)=>`<div class="row"><span>${l}</span><b>${a}</b></div>`;
 const bkSum=(d,upd)=>`<div class="note ok">${t('vf.ok',upd?new Date(upd).toLocaleString(t('locale')):'—')}</div>`+bkSumRow(t('vf.cl'),d.clients.length)+bkSumRow(t('vf.fa'),d.documents.length)+bkSumRow(t('vf.en'),d.encaissements.length)+bkSumRow(t('vf.de'),d.depenses.length);
 const bkName=()=>{const n=new Date(),p=x=>String(x).padStart(2,'0');return 'AutoManagKVES_'+n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate())+'_'+p(n.getHours())+'h'+p(n.getMinutes())+'.kves'};
@@ -294,7 +294,7 @@ function integrity(){const o=[],D=db,isD=x=>typeof x==='string'&&/^\d{4}-\d\d-\d
  if(D.entreprise&&D.entreprise.logoId&&!(D.logos||{})[D.entreprise.logoId])o.push({k:'ig.logo',a:['—']});
  return o}
 const integ=()=>{if(intKey!==vault.updated){intRes=integrity();intKey=vault.updated}return intRes};
-async function bakCheck(){try{const b=await kvGet('vault.bak');if(!b)return'hl.bak.none';const v=JSON.parse(b);await open(dek,v.data);return'hl.bak.ok'}catch{return'hl.bak.bad'}}
+async function bakCheck(){try{const b=await kvGet('vault.bak');if(!b)return'hl.bak.none';const v=JSON.parse(b);await aesOpen(dek,v.data);return'hl.bak.ok'}catch{return'hl.bak.bad'}}
 const iosWeb=()=>{try{return(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches}catch{return false}};
 const healthNotes=()=>{const o=[],r=integ();if(sigRes&&['badsig','tampered','missing'].includes(sigRes.state))o.push(`<div class="note bad" role="alert">${t('sg.home')}</div>`);if(iosWeb())o.push(`<div class="note warn" role="status">${t('ios.hint')}</div>`);if(r.length)o.push(`<button type="button" class="note warn notego" id="hlgo">${t('hl.home',r.length)}</button>`);if(vaultBytes>SIZE_WARN)o.push(`<div class="note warn" role="status">${t('hl.big',fmtBytes(vaultBytes))}</div>`);return o.join('')};
 
