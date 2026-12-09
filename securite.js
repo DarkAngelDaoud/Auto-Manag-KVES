@@ -15,15 +15,15 @@ const devPut=async(k,v)=>{const d=await openDb(DEVN);try{await new Promise((res,
 const devKey=async create=>{let k=await kvGet('dk',DEVN);if(!k&&create){k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);await devPut('dk',k)}return k};
 const devDrop=async()=>{try{await devPut('dk')}catch{}};
 const devWrap=async raw=>seal(await devKey(true),raw);
-const devOpen=async o=>{const k=await devKey(false);if(!k)throw new Error('nodevkey');return open(k,o)};
+const devOpen=async o=>{const k=await devKey(false);if(!k)throw new Error('nodevkey');return aesOpen(k,o)};
 async function getVault(){let s=await kvGet('vault');if(!s&&await kvGet('vault.bak'))return null;return s}
 
 /* ---- Chiffrement : mot de passe -> clé qui protège la clé des données (AES-256-GCM) ---- */
 async function kek(secret,salt,iter){const base=await crypto.subtle.importKey('raw',enc.encode(secret),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function seal(key,bytes){const iv=crypto.getRandomValues(new Uint8Array(12));return{iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes))}}
-async function open(key,o){return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},key,unb64(o.ct)))}
+async function aesOpen(key,o){return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},key,unb64(o.ct)))}
 async function wrap(secret,iter,raw){const salt=crypto.getRandomValues(new Uint8Array(16));return{salt:b64(salt),iter,...await seal(await kek(secret,salt,iter),raw)}}
-async function unwrap(secret,w){return open(await kek(secret,unb64(w.salt),w.iter),w)}
+async function unwrap(secret,w){return aesOpen(await kek(secret,unb64(w.salt),w.iter),w)}
 const importDek=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',true,['encrypt','decrypt']);
 const normRk=s=>s.toUpperCase().replace(/[^A-Z2-7]/g,'');
 function newRk(){const a=crypto.getRandomValues(new Uint8Array(20)),al='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';let bits='',o='';for(const b of a)bits+=b.toString(2).padStart(8,'0');for(let i=0;i<160;i+=5)o+=al[parseInt(bits.substr(i,5),2)];return o.match(/.{4}/g).join('-')}
