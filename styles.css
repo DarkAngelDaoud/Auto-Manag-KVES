@@ -104,30 +104,30 @@ nav button[aria-current=page] svg{background:var(--tint)}
 @media print{.card,.item,.hero{box-shadow:none!important}.hero::after{display:none}nav{box-shadow:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* V1.8.3 · classes remplaçant les styles en ligne (CSP stricte) */
-.u1{border-radius:22px}
-.u2{align-self:flex-start}
-.u3{min-height:44px}
-.u4{min-height:40px}
-.u5{margin-top:8px}
-.u6{letter-spacing:.12em;font-weight:600}
-.u7{flex:none}
-.u8{justify-content:flex-start}
-.u9{gap:16px}
-.u10{flex-direction:row;align-items:center;gap:10px}
-.u11{width:22px;height:22px}
-.u12{max-width:240px;max-height:100px;align-self:flex-start;border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px}
-.u13{font-size:13px}
-.u14{font-size:12px;direction:ltr;text-align:left}
-.u15{flex-direction:row;align-items:center;gap:10px;font-weight:400}
-.u16{flex-direction:row;justify-content:space-between;align-items:center;width:100%;font-weight:400}
-.u17{display:flex;flex-direction:column;gap:8px}
-.u18{margin:0;padding-inline-start:18px}
-.u19{display:flex;flex-direction:column;gap:4px;min-width:0}
-.u20{font-size:18px}
-.u21{cursor:default}
-.u22{justify-content:space-between;border-top:1px solid var(--line);border-radius:0;width:100%}
-.u23{text-align:center}
+/* V1.8.3 · classes utilitaires (CSP stricte, aucun style en ligne) ; noms parlants depuis la V2.1.85 */
+.btn-pill{border-radius:22px}
+.self-start{align-self:flex-start}
+.h44{min-height:44px}
+.btn-sm{min-height:40px}
+.mt8{margin-top:8px}
+.tagline{letter-spacing:.12em;font-weight:600}
+.no-flex{flex:none}
+.j-start{justify-content:flex-start}
+.stack16{gap:16px}
+.row-center{flex-direction:row;align-items:center;gap:10px}
+.ico22{width:22px;height:22px}
+.logo-prev{max-width:240px;max-height:100px;align-self:flex-start;border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px}
+.fs13{font-size:13px}
+.mono-ltr{font-size:12px;direction:ltr;text-align:left}
+.check-row{flex-direction:row;align-items:center;gap:10px;font-weight:400}
+.switch-row{flex-direction:row;justify-content:space-between;align-items:center;width:100%;font-weight:400}
+.col8{display:flex;flex-direction:column;gap:8px}
+.list-indent{margin:0;padding-inline-start:18px}
+.col4{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fs18{font-size:18px}
+.cur-default{cursor:default}
+.row-btn{justify-content:space-between;border-top:1px solid var(--line);border-radius:0;width:100%}
+.center{text-align:center}
 [hidden]{display:none!important}
 
 /* V2.1.0 : page Plus en cartes (même disposition que Coach-Mass-KVES) */
@@ -135,7 +135,7 @@ nav button[aria-current=page] svg{background:var(--tint)}
 .pcard{gap:12px;padding:20px;border-radius:24px;box-shadow:var(--sh)}.pcard .ph{font-size:21px;letter-spacing:-.01em;line-height:1.25}.pcard .pd{color:var(--mute);font-size:15px;line-height:1.55;overflow-wrap:anywhere}
 .pcard button{min-height:56px;border-radius:16px;font-size:17px;font-weight:700;width:100%}
 .pcard button.sec{border:0;color:var(--text);background:color-mix(in srgb,var(--pri) 10%,var(--card))}
-.pbanner{display:block;width:100%;height:auto;border-radius:16px}.pcard .logobox{align-self:stretch;box-shadow:none;text-align:center}.pcard .logobox img{margin:0 auto;max-width:100%}
+.pcard .logobox{align-self:stretch;box-shadow:none;text-align:center}.pcard .logobox img{margin:0 auto;max-width:100%}
 .psig{font-weight:700;font-size:15px}.psig.ok{color:var(--ok)}.psig.warn{color:var(--warn)}.psig.bad{color:var(--bad)}
 
 /* V2.1.1 : carte Légal (liste avec flèches) et pages de texte */
@@ -172,12 +172,12 @@ nav button[aria-current=page] svg{background:var(--tint)}
 
 /* V2.1.70 : paysage sur téléphone (hauteur courte) */
 @media (orientation:landscape) and (max-height:520px){
-  .u9{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;row-gap:10px;align-items:start;align-content:center}
-  .u9>:nth-child(-n+3){grid-column:1}
-  .u9>:nth-child(n+4){grid-column:2}
-  .u9>:nth-child(4){grid-row:1 / span 3}
-  .u5{padding:8px 16px}.u5 img{max-height:56px;width:auto}
-  .u9 h1{font-size:1.4rem}
+  .stack16{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;row-gap:10px;align-items:start;align-content:center}
+  .stack16>:nth-child(-n+3){grid-column:1}
+  .stack16>:nth-child(n+4){grid-column:2}
+  .stack16>:nth-child(4){grid-row:1 / span 3}
+  .mt8{padding:8px 16px}.mt8 img{max-height:56px;width:auto}
+  .stack16 h1{font-size:1.4rem}
   nav{border-radius:14px 14px 0 0}
   nav button{min-height:48px;font-size:11px}
   nav button svg{padding:2px 12px}
@@ -215,6 +215,20 @@ h1 .aidebtn,.top h1 .aidebtn{width:40px;height:40px;min-height:40px;margin-inlin
 button.notego{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:0;text-align:start;font-weight:400;box-shadow:none}
 button.notego::after{content:"›";font-size:22px;line-height:1}:root[dir=rtl] button.notego::after{transform:scaleX(-1)}
 
-.hero .u19{min-width:0}.hero .big{font-size:clamp(22px,7.4vw,32px);white-space:nowrap}
+.hero .col4{min-width:0}.hero .big{font-size:clamp(22px,7.4vw,32px);white-space:nowrap}
 @media (max-width:400px){.c12m span{font-size:10px}}
 @media (max-width:360px){.c12m span:nth-child(odd){visibility:hidden}}
+
+/* V2.1.85 · audit design lot 3 : accueil sur 2 colonnes sur ordinateur, « Premiers pas » repliable */
+.stepsc summary{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none}
+.stepsc summary::-webkit-details-marker{display:none}
+.stepsc summary::after{content:"›";font-size:24px;color:var(--mute);transform:rotate(90deg);transition:transform .15s}
+.stepsc[open] summary::after{transform:rotate(-90deg)}
+.stepsc summary .chip{margin-inline-start:auto}
+.stepsc[open]{gap:12px}
+@media (min-width:1024px){
+  #app:has(main[data-v=home]){max-width:1040px}
+  main[data-v=home]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;grid-auto-flow:row dense}
+  main[data-v=home]>:is(.top,.hero,#qe,.note,.noteg,.notego){grid-column:1/-1}
+  main[data-v=home] .hero{padding:26px 30px}
+}

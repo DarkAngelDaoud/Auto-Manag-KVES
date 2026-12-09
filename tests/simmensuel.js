@@ -27,7 +27,7 @@ const KEYS=['enc','dep','decl','exp','ent','act','sim','loi','regles','trad','af
  {const P=await mk(BASE);await P.evaluate(()=>{db.entreprise.nom='KVES Services & Tech';nav('more','ent')});await P.waitForSelector('#lgk');
   T('Mon entreprise : bouton logo KVES présent, aucun logo au départ',await P.evaluate(()=>!db.entreprise.logoId&&!!document.querySelector('#lgk')));
   await P.click('#lgk');await until(P,()=>!!db.entreprise.logoId,null,{timeout:10000}).catch(()=>{});
-  T('clic : logo KVES enregistré (chiffré) et affiché, retirable',await P.evaluate(()=>{const l=db.logos[db.entreprise.logoId];return !!l&&/^data:image\//.test(l.u)&&!!document.querySelector('#lgx')&&!!document.querySelector('.pcard img, img.u12')}));
+  T('clic : logo KVES enregistré (chiffré) et affiché, retirable',await P.evaluate(()=>{const l=db.logos[db.entreprise.logoId];return !!l&&/^data:image\//.test(l.u)&&!!document.querySelector('#lgx')&&!!document.querySelector('.pcard img, img.logo-prev')}));
   T('la facture reprend le logo',await P.evaluate(()=>/class="inv-logo"/.test(invBody({numero:'2026-001',date:'2026-11-29',ent:{...db.entreprise,nom:'KVES'},cl:{nom:'C'},lignes:[],total:0,statut:'emise'},false))));
   await P.context().close()}
  T('aucune erreur JS',errs.length===0);if(errs.length)console.log(errs);
