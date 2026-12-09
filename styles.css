@@ -198,3 +198,23 @@ nav button[aria-current=page] svg{background:var(--tint)}
 @keyframes introIco{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}@keyframes introNm{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
 
 .c12{fill:var(--pri);opacity:.45}.c12n{fill:var(--acc)}.c12t{fill:var(--mute)}
+
+/* V2.1.83 · audit design : lisibilité, contraste, cohérence */
+:root{--field:#7A8B9B}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--field:#6C849B}}
+:root[data-theme=dark]{--field:#6C849B}
+.big,b,.amt,.row b{font-variant-numeric:tabular-nums}
+.c12m{display:flex;margin-top:-2px}.c12m span{flex:1;min-width:0;text-align:center;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden}
+#c12 svg{display:block}
+.aidebtn{width:40px;min-width:40px;height:40px;min-height:40px;margin-inline-start:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);box-shadow:none;font-size:17px}
+.top>.aidebtn{width:44px;height:44px;min-height:44px;margin:0}
+h1 .aidebtn,.top h1 .aidebtn{width:40px;height:40px;min-height:40px;margin-inline-start:10px;vertical-align:middle}
+.top>#hl{margin-inline-start:auto}
+.top:has(>#hl){justify-content:flex-start}
+.noteg{display:flex;flex-direction:column;gap:1px;border-radius:14px;overflow:hidden}.noteg>.note{border-radius:0}
+button.notego{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:0;text-align:start;font-weight:400;box-shadow:none}
+button.notego::after{content:"›";font-size:22px;line-height:1}:root[dir=rtl] button.notego::after{transform:scaleX(-1)}
+
+.hero .u19{min-width:0}.hero .big{font-size:clamp(22px,7.4vw,32px);white-space:nowrap}
+@media (max-width:400px){.c12m span{font-size:10px}}
+@media (max-width:360px){.c12m span:nth-child(odd){visibility:hidden}}
