@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
 await p.goto(BASE+'index.html');
-await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
+await p.locator('#pwopt').evaluate(d=>d.open=true);await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
 const u=await p.evaluate(()=>({a:recAdd('2026-01-31',31,1),b:recAdd('2026-01-31',31,2),c:recAdd('2026-11-15',15,3),d:recAdd('2026-12-10',10,1),
  e:recFirst({date:localIso()},'M')>localIso(),f:recFirst({date:localIso()},'T')>recFirst({date:localIso()},'M'),
  g:recPending({next:addDays(localIso(),-70),jour:pd(addDays(localIso(),-70)).getDate(),freq:'M'}),h:recPending({next:addDays(localIso(),5),jour:1,freq:'M'}),

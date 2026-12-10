@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=0,ko=0;const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},timezoneId:'Africa/Casablanca'});const A=await ctx.newPage();const errs=[];A.on('pageerror',e=>errs.push(e.message));
 await A.goto(BASE+'index.html');
-await A.fill('#pw','Phrase-test-2026!');await A.fill('#pw2','Phrase-test-2026!');await A.click('#go');await A.waitForSelector('#rk');await A.check('#ok');await A.click('#next');await A.waitForSelector('nav');
+await A.locator('#pwopt').evaluate(d=>d.open=true);await A.fill('#pw','Phrase-test-2026!');await A.fill('#pw2','Phrase-test-2026!');await A.click('#go');await A.waitForSelector('#rk');await A.check('#ok');await A.click('#next');await A.waitForSelector('nav');
 // fenêtre B : même coffre
 const B=await ctx.newPage();B.on('pageerror',e=>errs.push(e.message));await B.goto(BASE+'index.html');await B.waitForSelector('#upw');await B.fill('#upw','Phrase-test-2026!');await B.click('#ugo');await B.waitForSelector('nav');
 await A.evaluate(async()=>{db.clients.push({id:'cA',nom:'Client de A',cree:nowIso()});await persist()});

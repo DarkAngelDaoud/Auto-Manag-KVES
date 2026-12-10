@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=0,ko=0;const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block',acceptDownloads:true});const p=await ctx.newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.goto(BASE+'index.html');await p.waitForSelector('#nopw');await p.click('#nopw');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
+await p.goto(BASE+'index.html');await p.waitForSelector('#nopw');await p.click('#nopw');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');await p.click('#pwnlater');
 T('sans mot de passe : le cadenas mène aux réglages de sécurité',await(async()=>{await p.click('#hl');await p.waitForSelector('#pwon');return true})());
 await p.evaluate(()=>{db.lastBackup=new Date(Date.now()-2.5*864e5).toISOString();bkMirror()});await p.evaluate(()=>nav('home'));await p.waitForSelector('#bkgo');T('rappel dès 2 jours sans mot de passe',true);
 const dl=p.waitForEvent('download');await p.click('#bkgo');const d=await dl;T('un fichier .kves est téléchargé (sans partage disponible)',d.suggestedFilename().endsWith('.kves'));

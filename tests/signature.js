@@ -66,7 +66,7 @@ if(hasTool){
 }else console.log('SKIP outil privé HTML introuvable (KVES_OUTIL) : 14 contrôles ignorés ; la signature de test est faite avec Node');
 // --- 3. l'application
 const keyApp=hasTool?null:K1;if(!hasTool)D=A;
-const setup=async P=>{await P.goto(P.__u+'index.html');await P.fill('#pw',PW);await P.fill('#pw2',PW);await P.click('#go');await P.waitForSelector('#rk');await P.check('#ok');await P.click('#next');await P.waitForSelector('nav')};
+const setup=async P=>{await P.goto(P.__u+'index.html');await P.locator('#pwopt').evaluate(d=>d.open=true);await P.fill('#pw',PW);await P.fill('#pw2',PW);await P.click('#go');await P.waitForSelector('#rk');await P.check('#ok');await P.click('#next');await P.waitForSelector('nav')};
 const errs=[];
 {const srv=await serve(D);const P=await(await b.newContext({viewport:{width:390,height:844}})).newPage();P.__u=srv.url;P.on('pageerror',e=>errs.push(e.message));await setup(P);
  await P.evaluate(()=>nav('more','sgn'));await until(P,()=>/Signature valide/.test(document.querySelector('#sgs')?.textContent||''),null,{timeout:15000}).catch(()=>{});

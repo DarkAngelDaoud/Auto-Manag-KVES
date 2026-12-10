@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=0,ko=0;const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};
 const PW='Phrase-test-2026!';
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},timezoneId:'Africa/Casablanca'});const P=await ctx.newPage();const errs=[];P.on('pageerror',e=>errs.push(e.message));
-await P.goto(BASE+'index.html');await P.fill('#pw',PW);await P.fill('#pw2',PW);await P.click('#go');await P.waitForSelector('#rk');await P.check('#ok');await P.click('#next');await P.waitForSelector('nav');
+await P.goto(BASE+'index.html');await P.locator('#pwopt').evaluate(d=>d.open=true);await P.fill('#pw',PW);await P.fill('#pw2',PW);await P.click('#go');await P.waitForSelector('#rk');await P.check('#ok');await P.click('#next');await P.waitForSelector('nav');
 const setAge=async(days,withBackup)=>{await P.evaluate(async([d,w])=>{const iso=new Date(Date.now()-d*864e5).toISOString();if(w){db.lastBackup=iso}else{db.lastBackup=null;db.journal=[{d:iso,e:'x'}]}await persist();nav('home')},[days,withBackup])};
 const note=()=>P.evaluate(()=>{const n=[...document.querySelectorAll('#m .note.warn,#m .note.bad')].find(x=>x.querySelector('#bkgo')||/sauvegard/i.test(x.textContent));return n?{cls:n.className,txt:n.textContent,btn:!!document.querySelector('#bkgo')}:null});
 await setAge(1,true);T('1 jour : pas de rappel',(await note())===null);

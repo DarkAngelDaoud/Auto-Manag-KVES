@@ -10,10 +10,10 @@ T('ar : textes réellement arabes (≥ 80 % des valeurs)',Object.values(LANGS.ar
 T('fr : clés lang.* présentes dans toutes les langues (fr via en)',true);
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block',acceptDownloads:true});await ctx.addInitScript(()=>{try{if(!localStorage.getItem('amk.lang')&&!sessionStorage.getItem('i'))localStorage.setItem('amk.lang','ar');sessionStorage.setItem('i','1')}catch{}});
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.goto(BASE+'index.html');await p.waitForSelector('#pw');
+await p.goto(BASE+'index.html');await p.waitForSelector('#nopw');
 T('arabe : html lang=ar dir=rtl dès le démarrage',await p.evaluate(()=>document.documentElement.lang==='ar'&&document.documentElement.dir==='rtl'));
-T('arabe : écran de création en arabe',(await p.textContent('#m, main, body')).includes('احمِ خزنتك بكلمة مرور'));
-await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
+T('arabe : écran de création en arabe',(await p.textContent('#m, main, body')).includes('مرحبًا بك'));
+await p.locator('#pwopt').evaluate(d=>d.open=true);await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
 T('arabe : onglets en arabe',(await p.textContent('nav')).includes('الرئيسية'));
 const r=await p.evaluate(()=>({d:dhx?dhx(123456):'',p:parseCts('١٥٠٠٫٥٠'),q:parseQm('٢٫٥'),m:fmt(new Date(2026,6,5))}));
 T('arabe : montants en chiffres latins, saisie en chiffres arabes acceptée',/^[0-9\s.,]+DH$/.test(r.d.replace(/[^0-9a-zA-Z.,\s]/g,'').replace(/\s+/g,' ').trim().replace(/ DH$/,'DH').replace(/(\d) (?=\d)/g,'$1'))&&/[0-9]/.test(r.d)&&!/[\u0660-\u0669]/.test(r.d)&&r.p===150050&&r.q===2500);

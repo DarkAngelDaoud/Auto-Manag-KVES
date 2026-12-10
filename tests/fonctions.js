@@ -5,7 +5,7 @@ const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.
 const txt=async s=>(await p.textContent(s||'body'))||'';
 await p.goto(BASE+'index.html');
 T('titre',(await p.title())==='Auto Manag KVES');
-await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');T('oeil x2',await p.locator('.eye').count()===2);
+await p.locator('#pwopt').evaluate(d=>d.open=true);await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');T('oeil x2',await p.locator('.eye').count()===2);
 await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
 T('accueil',(await txt()).includes('Plafond annuel'));
 // activités

@@ -4,7 +4,7 @@
 
 Le gestionnaire de poche de l'auto-entrepreneur marocain : clients, factures PDF, encaissements, dépenses, déclarations et simulateur d'impôt, **hors ligne**, **chiffré** et **sans compte**.
 
-Version 2.1.85 · © KVES · Application web installable (PWA) · Toutes tes données restent sur ton téléphone
+Version 2.1.86 · © KVES · Application web installable (PWA) · Toutes tes données restent sur ton téléphone
 
 **Langues du README :** Français · [English](README.en.md) · [العربية](README.ar.md) · [Darija](README.darija.md)
 
@@ -62,7 +62,7 @@ L'installation se fait une seule fois, avec internet. L'adresse de l'application
 ## Utiliser l'application
 
 **1. Premier lancement (3 minutes)**
-- Crée ton **mot de passe maître** (12 caractères minimum, un indicateur de force t'aide) ou choisis « Continuer sans mot de passe » : tu pourras en activer un plus tard.
+- Touche « Commencer » : aucun mot de passe n'est demandé au premier lancement. Une fenêtre « Sécurise ton application » te propose ensuite d'activer un **mot de passe maître** (12 caractères minimum, un indicateur de force t'aide) ; tu peux aussi en créer un dès l'écran d'accueil (« Je préfère créer un mot de passe dès maintenant »).
 - **Note ta clé de récupération** et garde-la hors du téléphone : c'est la seule solution si tu oublies le mot de passe.
 - Dans **Plus**, renseigne **Mon entreprise** (nom, ICE, adresse) et ton **activité**. Tu peux d'abord essayer avec les **données de démonstration** (Plus > Données d'exemple), effaçables en un geste.
 
