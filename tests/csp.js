@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=
 await P.addInitScript(()=>{window.__v=[];document.addEventListener('securitypolicyviolation',e=>window.__v.push(e.violatedDirective+' '+e.blockedURI))});
 await P.goto(BASE+'index.html');
 T("la CSP n'autorise plus unsafe-inline",await P.evaluate(()=>{const c=document.querySelector('meta[http-equiv="Content-Security-Policy"]').content;return /style-src 'self';/.test(c)&&!/unsafe-inline/.test(c)&&!/unsafe-eval/.test(c)}));
-await P.fill('#pw',PW);await P.fill('#pw2',PW);await P.click('#go');await P.waitForSelector('#rk');await P.check('#ok');await P.click('#next');await P.waitForSelector('nav');
+await P.locator('#pwopt').evaluate(d=>d.open=true);await P.fill('#pw',PW);await P.fill('#pw2',PW);await P.click('#go');await P.waitForSelector('#rk');await P.check('#ok');await P.click('#next');await P.waitForSelector('nav');
 const scr=[];const cnt=async n=>{await P.waitForTimeout(120);scr.push([n,await P.evaluate(()=>[...document.querySelectorAll('[style]')].filter(e=>!e.matches('[data-w],[data-bg],[data-ac],.pwt i')).map(e=>e.tagName+'.'+e.className+'#'+e.id).join(','))])};
 await cnt('home');
 await P.evaluate(()=>{db.clients.push({id:'c1',nom:'Client A',cree:nowIso()});db.encaissements.push({id:'e1',date:localIso(),montant:150000,mode:'esp',clientId:'c1',activiteId:(db.activites[0]||{}).id});db.depenses.push({id:'d1',date:localIso(),montant:5000,cat:'autre',mode:'esp'});db.taches.push({id:'t1',titre:'x',fait:false})});

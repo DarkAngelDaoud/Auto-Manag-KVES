@@ -232,3 +232,18 @@ button.notego::after{content:"›";font-size:22px;line-height:1}:root[dir=rtl] b
   main[data-v=home]>:is(.top,.hero,#qe,.note,.noteg,.notego){grid-column:1/-1}
   main[data-v=home] .hero{padding:26px 30px}
 }
+
+/* V2.1.86 : premier lancement sans mot de passe (option repliée) et fenêtre « Sécurise ton application » */
+.pwopt summary{color:var(--pri);font-weight:600;font-size:14px;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.pwopt summary::-webkit-details-marker{display:none}
+.pwopt summary::after{content:"›";font-size:22px;transform:rotate(90deg);transition:transform .15s}
+.pwopt[open] summary::after{transform:rotate(-90deg)}
+.mt8p{margin-top:8px}
+.pwnov{position:fixed;inset:0;z-index:60;background:rgba(3,20,34,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom,0px));animation:pwnin .2s ease-out}
+.pwnbox{background:var(--card);color:var(--text);border-radius:22px;padding:22px 18px 14px;width:100%;max-width:440px;display:flex;flex-direction:column;gap:10px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.28);max-height:calc(100vh - 32px);overflow:auto}
+.pwnbox p{font-size:15px}.pwnbox .mute{font-size:13px}
+.pwnico{flex:none;align-self:center;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc)}
+.pwnt{font-size:19px;letter-spacing:-.01em}
+@media (min-width:600px){.pwnov{align-items:center}}
+@keyframes pwnin{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.pwnov{animation:none}}

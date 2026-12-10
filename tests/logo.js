@@ -4,7 +4,7 @@ const PW='Phrase-test-2026!';const OUT=process.env.PDF_OUT||os.tmpdir();
 (async()=>{
  for(const b of ['qpdf','pdftotext'])if(cp.spawnSync(b,['--version']).error){console.log('FAIL outil absent : '+b+' (installer poppler-utils et qpdf)');process.exit(1)}
 const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},timezoneId:'Africa/Casablanca',acceptDownloads:true});const P=await ctx.newPage();const errs=[];P.on('pageerror',e=>errs.push(e.message));
-await P.goto(BASE+'index.html');await P.fill('#pw',PW);await P.fill('#pw2',PW);await P.click('#go');await P.waitForSelector('#rk');await P.check('#ok');await P.click('#next');await P.waitForSelector('nav');
+await P.goto(BASE+'index.html');await P.locator('#pwopt').evaluate(d=>d.open=true);await P.fill('#pw',PW);await P.fill('#pw2',PW);await P.click('#go');await P.waitForSelector('#rk');await P.check('#ok');await P.click('#next');await P.waitForSelector('nav');
 const png=async(w,h,col)=>Buffer.from((await P.evaluate(([w,h,col])=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle=col;g.fillRect(0,0,w,h);g.fillStyle='#fff';g.fillRect(w/4,h/4,w/2,h/2);return c.toDataURL('image/png')},[w,h,col])).split(',')[1],'base64');
 await P.evaluate(()=>{db.entreprise={...db.entreprise,nom:'Ernest Vondo',adresse:'Casablanca',ice:'001234567000089',idae:'AE1',tel:'0600000000',mail:'e@x.ma'};nav('more','ent')});await P.waitForSelector('#lgf');
 // logo trop grand : réduit

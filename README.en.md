@@ -4,7 +4,7 @@
 
 The pocket manager for Moroccan auto-entrepreneurs: clients, PDF invoices, receipts, expenses, tax declarations and a tax simulator, **offline**, **encrypted** and **with no account**.
 
-Version 2.1.85 · © KVES · Installable web app (PWA) · All your data stays on your phone
+Version 2.1.86 · © KVES · Installable web app (PWA) · All your data stays on your phone
 
 **README languages:** [Français](README.md) · English · [العربية](README.ar.md) · [Darija](README.darija.md)
 
@@ -62,7 +62,7 @@ Installation is done once, with internet. The app address:
 ## Use the app
 
 **1. First launch (3 minutes)**
-- Create your **master password** (12 characters minimum, a strength indicator helps you) or choose "Continue without a password": you can turn one on later.
+- Tap "Get started": no password is asked on first launch. A "Secure your app" window then offers to turn on a **master password** (12 characters minimum, a strength indicator helps you); you can also create one right from the welcome screen ("I'd rather create a password now").
 - **Write down your recovery key** and keep it away from the phone: it is the only way back if you forget the password.
 - In **More**, fill in **My business** (name, ICE, address) and your **activity**. You can first try the **sample data** (More > Sample data), which can be erased in one tap.
 

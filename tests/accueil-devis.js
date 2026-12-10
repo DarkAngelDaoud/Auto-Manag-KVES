@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
 await p.goto(BASE+'index.html');
-await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
+await p.locator('#pwopt').evaluate(d=>d.open=true);await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
 const home=async()=>{await p.evaluate(()=>{nav('home')});await p.waitForTimeout(150)};
 const set=async L=>{await p.evaluate(L=>{const f=x=>{const d=new Date();d.setDate(d.getDate()+x);return isoOf(d)};db.devis=L.map((o,i)=>({id:'d'+i,numero:'D-2026-00'+(i+1),annee:2026,seq:i+1,date:f(o.a??-1),valid:f(o.v),statut:o.s||'envoye',total:100000,cl:{nom:'X'},ent:{},lignes:[],...(o.r!==undefined?{relanceLe:f(o.r)}:{})}))},L)};
 await home();T('aucun devis : pas de carte',await p.locator('#dvh').count()===0);

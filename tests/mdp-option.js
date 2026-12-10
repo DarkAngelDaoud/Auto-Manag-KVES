@@ -2,8 +2,8 @@
 const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=0,ko=0;const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.goto(BASE+'index.html');await p.waitForSelector('#nopw');T('bouton « sans mot de passe » présent au lancement',true);
-await p.click('#nopw');await p.waitForSelector('#rk');T('clé de récupération toujours affichée',(await p.textContent('#rk')).length>20);await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
+await p.goto(BASE+'index.html');await p.waitForSelector('#nopw');T('bouton « Commencer » (sans mot de passe) présent au lancement',true);
+await p.click('#nopw');await p.waitForSelector('#rk');T('clé de récupération toujours affichée',(await p.textContent('#rk')).length>20);await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');await p.click('#pwnlater');
 T('coffre sans mot de passe : pw nul, clé d\'appareil présente',await p.evaluate(()=>vault.pw===null&&!!vault.dk));
 T('l\'export ne contient pas la clé d\'appareil',await p.evaluate(()=>!('dk' in expV())&&expV().pw===null));
 await p.evaluate(()=>lock());T('lock() ne verrouille pas sans mot de passe',await p.evaluate(()=>!!db));

@@ -4,7 +4,7 @@ const N=s=>s.replace(/\s/g,' ');
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
 await p.goto(BASE+'index.html');
-await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
+await p.locator('#pwopt').evaluate(d=>d.open=true);await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
 const I=await p.evaluate(()=>({n:REVUE_IDS.filter(i=>REGLES.some(r=>r.id===i)).length,all:REVUE_IDS.length,ry:yr()>REGLES_AN?yr():REGLES_AN+1}));
 T('les 12 points de la revue existent dans les règles',I.n===12&&I.all===12);
 await p.evaluate(()=>nav('more','regles'));await p.waitForSelector('#ai');

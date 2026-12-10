@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
 await p.goto(BASE+'index.html');
-await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
+await p.locator('#pwopt').evaluate(d=>d.open=true);await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
 await p.evaluate(()=>{db.entreprise.nom='Ma Société';db.entreprise.ice='001234567000089';db.activites.push({id:'a1',nom:'Conseil',cat:'services',archive:null});db.clients.push({id:'c1',nom:'Client Un',ice:'',adr:'',tel:'0612345678',mail:'c@ex.ma',archive:null})});
 await p.evaluate(()=>nav('inv'));await p.waitForSelector('#dvb');await p.click('#dvb');await p.waitForSelector('#da');await p.click('#da');await p.waitForSelector('#f_date');
 await p.fill('[data-l=d]','Mission conseil');await p.fill('[data-l=q]','2');await p.fill('[data-l=p]','1500');await p.selectOption('[data-k=val]','60');

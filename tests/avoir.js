@@ -4,7 +4,7 @@ const N=x=>x.replace(/[\u00a0\u202f]/g,' ');
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
 await p.goto(BASE+'index.html');
-await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
+await p.locator('#pwopt').evaluate(d=>d.open=true);await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
 
 await p.evaluate(()=>{db.entreprise.nom='Ma Société';db.entreprise.ice='001234567000089';db.activites.push({id:'a1',nom:'Conseil',cat:'services',archive:null});db.clients.push({id:'c1',nom:'Client Un',ice:'',adr:'',tel:'',mail:'',archive:null});
  const mk=(id,num,paid)=>({id,type:'facture',numero:num,seq:+id,annee:2026,date:'2026-01-05',clientId:'c1',activiteId:'a1',lignes:[{d:'Mission A',qm:2000,p:100000}],total:200000,statut:'emise',annule:null,echeance:'2026-02-04',mode:'',cl:{nom:'Client Un',ice:'',adr:'',tel:'',mail:''},ent:{...db.entreprise},cree:nowIso()});

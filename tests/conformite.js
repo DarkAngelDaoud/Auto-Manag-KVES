@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=
 const PW='Phrase-test-2026!';
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},timezoneId:'Africa/Casablanca'});const P=await ctx.newPage();const errs=[];P.on('pageerror',e=>errs.push(e.message));
 await P.clock.setFixedTime(new Date('2026-12-10T10:00:00'));
-await P.goto(BASE+'index.html');await P.fill('#pw',PW);await P.fill('#pw2',PW);await P.click('#go');await P.waitForSelector('#rk');await P.check('#ok');await P.click('#next');await P.waitForSelector('nav');
+await P.goto(BASE+'index.html');await P.locator('#pwopt').evaluate(d=>d.open=true);await P.fill('#pw',PW);await P.fill('#pw2',PW);await P.click('#go');await P.waitForSelector('#rk');await P.check('#ok');await P.click('#next');await P.waitForSelector('nav');
 const A=(d,fn)=>P.evaluate(([d,fn])=>{const r=eval('('+fn+')');return legalAlerts(new Date(d)).map(x=>x.k+':'+x.cls)},[d,fn||'0']);
 const reset=()=>P.evaluate(()=>{db.encaissements=[];db.params.anneeInscription=null});
 const enc=(y,cts,extra)=>P.evaluate(([y,c,x])=>{db.encaissements.push({id:uid(),date:y+'-06-15',montant:c,activiteId:(db.activites[0]||{}).id,...(x||{})})},[y,cts,extra]);

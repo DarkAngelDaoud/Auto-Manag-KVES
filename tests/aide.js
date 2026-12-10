@@ -4,7 +4,7 @@ const N=s=>s.replace(/\s/g,' ');
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
 await p.goto(BASE+'index.html');
-await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
+await p.locator('#pwopt').evaluate(d=>d.open=true);await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
 const M=await p.evaluate(()=>({n:AIDE.length,keys:AIDE.flatMap(x=>x.k),subs:Object.keys(subs)}));
 T('mode d\'emploi : au moins 35 sections, chacune avec titre, intro et boutons',M.n>=35&&await p.evaluate(()=>AIDE.every(x=>x.t&&x.p&&x.b.length&&x.b.every(b=>b.length===2&&b[0]&&b[1]))));
 const need=['home:','clients:','clients:form','clients:fiche','inv:','inv:form','inv:apercu','inv:fiche','inv:dlist','inv:dfiche','inv:alist','inv:aform','inv:afiche','ech:','more:'].concat(M.subs.filter(s=>!['aide'].includes(s)).map(s=>'more:'+s));

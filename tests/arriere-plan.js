@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=0,ko=0;const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};
 const PW='Phrase-test-2026!';
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},timezoneId:'Africa/Casablanca'});const P=await ctx.newPage();const errs=[];P.on('pageerror',e=>errs.push(e.message));
-await P.goto(BASE+'index.html');await P.fill('#pw',PW);await P.fill('#pw2',PW);await P.click('#go');await P.waitForSelector('#rk');await P.check('#ok');await P.click('#next');await P.waitForSelector('nav');
+await P.goto(BASE+'index.html');await P.locator('#pwopt').evaluate(d=>d.open=true);await P.fill('#pw',PW);await P.fill('#pw2',PW);await P.click('#go');await P.waitForSelector('#rk');await P.check('#ok');await P.click('#next');await P.waitForSelector('nav');
 // simule la mise en arrière-plan : document.hidden + événement
 const bg=(hide,ageMs)=>P.evaluate(([h,a])=>{if(h){window.__hid=true;Object.defineProperty(document,'hidden',{configurable:true,get:()=>true})}else{Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});if(a)hideAt=Date.now()-a}document.dispatchEvent(new Event('visibilitychange'))},[hide,ageMs]);
 const locked=()=>P.evaluate(()=>db===null);
