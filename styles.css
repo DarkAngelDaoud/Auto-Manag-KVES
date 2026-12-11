@@ -247,3 +247,9 @@ button.notego::after{content:"›";font-size:22px;line-height:1}:root[dir=rtl] b
 @media (min-width:600px){.pwnov{align-items:center}}
 @keyframes pwnin{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.pwnov{animation:none}}
+
+/* V2.1.87 · logo auto-entrepreneur en haut à droite des documents (factures, devis, avoirs, récapitulatifs). À l'écran : au-dessus du titre. À l'impression (Chrome, Edge, Android) : dans la marge haute de CHAQUE page (page nommée aedoc), sans chevaucher le contenu ; ailleurs, en tête de la première page. */
+.ae-logo{display:block;width:104px;max-width:40%;height:auto;margin:0 0 6px auto;background:#fff;border-radius:6px;padding:3px 4px;box-sizing:content-box}
+.invoice{page:aedoc}
+@page aedoc{margin-top:20mm;@top-right{content:url(logo-auto-entrepreneur.svg);vertical-align:bottom;padding-bottom:2.5mm}}
+@media print{.ae-logo{padding:0;border-radius:0}.pgm .ae-logo{display:none!important}}
