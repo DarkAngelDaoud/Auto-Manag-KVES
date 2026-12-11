@@ -1,7 +1,7 @@
 // Tests 2.1.89 : synchronisation entre deux appareils (écran, codes, échange WebRTC local, fusion appliquée). Lancés par run.js
 const fs=require('fs'),{chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=0,ko=0;const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};
 (async()=>{const b=await chromium.launch({args:['--disable-features=WebRtcHideLocalIpsWithMdns']});const errs=[];
-const mk=async()=>{const c=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(BASE+'index.html');await p.click('#nopw');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');if(await p.$('#pwnov'))await p.click('#pwnlater');return p};
+const mk=async()=>{const c=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});await c.addInitScript(()=>{try{localStorage.setItem('amk.pwn',JSON.stringify({n:1,u:0,off:1}))}catch{}});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(BASE+'index.html');await p.click('#nopw');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');if(await p.$('#pwnov'))await p.click('#pwnlater');return p};
 const A=await mk(),P=await mk();
 await A.evaluate(async()=>{db.clients.push({id:'pc1',nom:'Client du PC',cree:nowIso()});db.documents.push({id:'fa',type:'facture',numero:'2026-001',cree:nowIso()});await persist()});
 await P.evaluate(async()=>{db.clients.push({id:'tel1',nom:'Client du téléphone',cree:nowIso()});db.documents.push({id:'fb',type:'facture',numero:'2026-001',cree:nowIso()});await persist()});
