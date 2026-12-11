@@ -7,3 +7,5 @@ try{if(window.top!==window.self){document.documentElement.hidden=true;window.top
 (function(){var A=function(e){try{if(e.dataset.w!==undefined)e.style.width=e.dataset.w+'%';if(e.dataset.bg)e.style.background=e.dataset.bg;if(e.dataset.ac)e.style.setProperty('--ac',e.dataset.ac)}catch(x){}},
  S='[data-w],[data-bg],[data-ac]',run=function(n){if(n.nodeType!==1)return;if(n.matches(S))A(n);var l=n.querySelectorAll(S);for(var i=0;i<l.length;i++)A(l[i])};
  new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++)run(ms[i].addedNodes[j])}).observe(document.documentElement,{childList:true,subtree:true})})();
+/* V2.1.87 : navigateurs Chromium 131+ (Chrome, Edge, Android) : le logo auto-entrepreneur s'imprime dans la marge haute de chaque page, la copie en tête du document est alors masquée à l'impression */
+try{var u=navigator.userAgentData;if(u&&u.brands&&u.brands.some(function(b){return b.brand==='Chromium'&&+b.version>=131}))document.documentElement.classList.add('pgm')}catch(e){}
