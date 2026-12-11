@@ -701,5 +701,22 @@ LANGS.ary={
 "fd.mac": "F Mac: lfichier kayn f dossier Téléchargements dyal Finder (wla f dossier li khtariti ila swlek navigateur). La liste dyal téléchargements: Cmd+Option+L f Safari, Cmd+Maj+J f Chrome.",
 "fd.shared": "Lfichier kayn fin sifttih: WhatsApp, e-mail, Drive, Fichiers…",
 "fd.share": "Partagi wla sift",
-"fd.ok": "Wakha"
+"fd.ok": "Wakha",
+"fdv.title": "L'appareil dyal facturation",
+"fdv.hint": "Kol appareil kayrqqem bo7do les factures, les devis w les avoirs dyalo. Bach ma ykounouch jouj wra9i b nefs ra9m, khtar appareil wa7ed bach tsayebhom: lakhrin ghadi ynbhok 9bel ma tsayeb chi wa7da. Had l'ikhtiyar kaywsel l les appareils lakhrin f synchronisation jaya.",
+"fdv.none": "Ma khtariti 7ta appareil dyal facturation: kol appareil ymken ysayeb lwra9i bla tanbih.",
+"fdv.me": "Had l'appareil howa l'appareil dyal facturation ({0}).",
+"fdv.other": "L'appareil dyal facturation howa « {0} ». Hna, l'appli katnbhek 9bel ma tsayeb facture, devis wla avoir.",
+"fdv.name": "Smiya dyal had l'appareil",
+"fdv.set": "Fectouri men had l'appareil",
+"fdv.take": "Men daba, fectouri men had l'appareil",
+"fdv.off": "Ma b9itch nkhdem b appareil dyal facturation",
+"fdv.n.ios": "iPhone wla iPad",
+"fdv.n.and": "Telephone wla tablette Android",
+"fdv.n.pc": "Ordinateur",
+"fdv.n.mac": "Mac",
+"fdv.warn": "Had l'appareil machi howa l'appareil dyal facturation (« {0} »). Ila tsaybat chi wr9a f « {0} » men akhir synchronisation, hadi ghadi ykoun 3ndha nefs ra9m. Dir synchronisation lowel, wla sayebha f « {0} ».",
+"fdv.go": "Sayeb walakin",
+"log.fdv": "L'appareil dyal facturation: {0}",
+"log.fdv.off": "L'appareil dyal facturation t7ayed"
 };

@@ -3,7 +3,7 @@
    Chaque enregistrement modifié reçoit une date de modification (_m) au moment où le coffre est enregistré ; une suppression laisse une trace (db._del).
    Les réglages (entreprise, paramètres) sont datés en bloc (db._mo). La fusion garde, pour chaque enregistrement, la version la plus récente ; rien n'est perdu sans trace. */
 const SYNC_COLS=['activites','clients','prestations','taches','documents','encaissements','depenses','recurrentes','devis','avoirs','catDep','declarations'];
-const SYNC_OBJS=['params','entreprise'],SYNC_MAPS=['paramsAn','logos','verifie'];
+const SYNC_OBJS=['params','entreprise','factDev'],SYNC_MAPS=['paramsAn','logos','verifie'];
 let syncPrev=null;
 const syncSig=r=>{const{_m,...x}=r;return JSON.stringify(x)};
 function syncSnap(d){const m=new Map();for(const c of SYNC_COLS)for(const r of d[c]||[])if(r&&r.id!=null)m.set(c+'|'+r.id,syncSig(r));
@@ -78,8 +78,17 @@ function syScan(){return new Promise(async res=>{holdLock();const ov=document.cr
  if(!det)await jsqrLoad().catch(()=>{});const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
  const tick=async()=>{if(stop)return;try{if(v.videoWidth){let txt=null;if(det){const r=await det.detect(v);txt=r[0]&&r[0].rawValue}else if(window.jsQR){const w=Math.min(v.videoWidth,960),h=Math.round(v.videoHeight*w/v.videoWidth);cv.width=w;cv.height=h;cx.drawImage(v,0,0,w,h);const r=jsQR(cx.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});txt=r&&r.data}
   if(txt&&txt.startsWith('K1~'))return end(txt)}}catch{}setTimeout(tick,200)};tick()})}
+/* V2.1.91 : appareil de facturation. Chaque appareil numérote seul ; un seul appareil désigné crée factures, devis et avoirs, les autres préviennent avant (évite deux pièces au même numéro). Le choix (db.factDev) passe aux autres appareils par la synchronisation ; l'identifiant de l'appareil reste local. */
+const devId=()=>{try{let i=localStorage.getItem('amk.devid');if(!i){i=uid();localStorage.setItem('amk.devid',i)}return i}catch{return''}};
+const devNomDef=()=>({ios:t('fdv.n.ios'),and:t('fdv.n.and'),pc:t('fdv.n.pc'),mac:t('fdv.n.mac')})[devKind()];
+const factDevOther=()=>{const f=db&&db.factDev,me=devId();return f&&f.id&&me&&f.id!==me?f:null};
+function factDevCard(){const f=db.factDev||{},on=!!f.id,me=on&&f.id===devId();
+ return`<div class="card" id="fdv"><b>${t('fdv.title')}</b><p class="mute">${t('fdv.hint')}</p>${!on?`<div class="note">${t('fdv.none')}</div>`:me?`<div class="note ok" role="status">${t('fdv.me',esc(f.nom))}</div>`:`<div class="note warn" role="status">${t('fdv.other',esc(f.nom))}</div>`}${me?'':`<label>${t('fdv.name')}<input id="fdvn" type="text" maxlength="40" autocomplete="off" value="${esc(devNomDef())}"></label><button id="fdvset">${t(on?'fdv.take':'fdv.set')}</button>`}${on?`<button class="sec" id="fdvoff">${t('fdv.off')}</button>`:''}</div>`}
+function wireFactDev(m){const s=$('#fdvset'),o=$('#fdvoff');
+ if(s)s.onclick=async()=>{const nom=($('#fdvn').value.trim()||devNomDef()).slice(0,40),id=devId();if(!id)return;db.factDev={id,nom,le:nowIso()};log(t('log.fdv',nom));await persist();subs.sync(m)};
+ if(o)o.onclick=async()=>{db.factDev={};log(t('log.fdv.off'));await persist();subs.sync(m)}}
 subs.sync=function(m){syClose();
- m.innerHTML=`${backBtn(t('back'))}<h1>${t('sy.title')}</h1><div class="card"><p>${t('sy.t')}</p><div class="note">${t('sy.inv')}</div><button id="syA">${t('sy.a')}</button><button class="sec" id="syB">${t('sy.b')}</button></div><div class="card" id="syz" hidden></div>`;
+ m.innerHTML=`${backBtn(t('back'))}<h1>${t('sy.title')}</h1><div class="card"><p>${t('sy.t')}</p><div class="note">${t('sy.inv')}</div><button id="syA">${t('sy.a')}</button><button class="sec" id="syB">${t('sy.b')}</button></div><div class="card" id="syz" hidden></div>${factDevCard()}`;wireFactDev(m);
  wireBack(toPlus);const z=$('#syz'),show_=h=>{z.hidden=false;z.innerHTML=h;z.scrollIntoView({block:'start'})},bad=()=>show_(`<div class="note bad" role="alert">${t('sy.bad')}</div>`);
  const txtBox=(code,onCode)=>`<details class="pwopt"><summary>${t('sy.text')}</summary>${code?`<textarea readonly id="sycode">${esc(code)}</textarea><button class="sec" id="sycp">${t('sy.copy')}</button>`:''}${onCode?`<textarea id="sypaste" placeholder="${t('sy.paste')}" aria-label="${t('sy.paste')}"></textarea><button class="sec" id="sypok">${t('sy.ok')}</button>`:''}</details>`;
  const wireTxt=onCode=>{const c=$('#sycp');if(c)c.onclick=async e=>{try{await navigator.clipboard.writeText($('#sycode').value);e.target.textContent=t('sav.copied')}catch{$('#sycode').select()}};const k=$('#sypok');if(k&&onCode)k.onclick=()=>{const v=$('#sypaste').value.trim();if(v)onCode(v)}};

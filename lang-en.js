@@ -951,5 +951,22 @@ LANGS.en={
 "fd.mac": "On a Mac: it is in the Finder Downloads folder (or in the folder you chose if the browser asked). List of downloads: Cmd+Option+L in Safari, Cmd+Shift+J in Chrome.",
 "fd.shared": "It is wherever you sent it: WhatsApp, email, Drive, Files…",
 "fd.share": "Share or send",
-"fd.ok": "OK"
+"fd.ok": "OK",
+"fdv.title": "Billing device",
+"fdv.hint": "Each device numbers its invoices, quotes and credit notes on its own. To avoid two documents with the same number, choose a single device to create them: the others will warn you before creating one. This choice reaches your other devices at the next sync.",
+"fdv.none": "No billing device chosen: every device can create documents without a warning.",
+"fdv.me": "This device is the billing device ({0}).",
+"fdv.other": "The billing device is “{0}”. Here, the app warns you before creating an invoice, a quote or a credit note.",
+"fdv.name": "Name of this device",
+"fdv.set": "Bill from this device",
+"fdv.take": "Bill from this device from now on",
+"fdv.off": "Stop using a billing device",
+"fdv.n.ios": "iPhone or iPad",
+"fdv.n.and": "Android phone or tablet",
+"fdv.n.pc": "Computer",
+"fdv.n.mac": "Mac",
+"fdv.warn": "This device is not the billing device (“{0}”). If a document was created on “{0}” since the last sync, this one will get the same number. Sync first, or create it on “{0}”.",
+"fdv.go": "Create anyway",
+"log.fdv": "Billing device: {0}",
+"log.fdv.off": "Billing device removed"
 };
