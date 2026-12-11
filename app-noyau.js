@@ -13,11 +13,11 @@ const defaultDb=()=>({v:2,params:JSON.parse(JSON.stringify(DONNEES.params)),
 function norm(d){const D=defaultDb();d.v=2;for(const k of Object.keys(D))if(d[k]===undefined)d[k]=D[k];for(const k of Object.keys(D.params))if(d.params[k]===undefined)d.params[k]=D.params[k];return d}
 const log=e=>db.journal.push({d:nowIso(),e});
 async function persist(creating){const run=async()=>{const cur=await kvGet('vault');if(!cur&&!creating){viewConflict();throw new Error('conflict')}if(cur){let u;try{u=JSON.parse(cur).updated}catch{}if(u!==vault.updated){viewConflict();throw new Error('conflict')}}   // une autre fenêtre a écrit entre-temps : on n'écrase jamais
- vault.data=await seal(dek,enc.encode(JSON.stringify(db)));vault.updated=nowIso();if(cur)await kvSet('vault.bak',cur);const str=JSON.stringify(vault);await kvSet('vault',str);vaultBytes=str.length;await lastPut(str);dirSoon()};
+ if(typeof syncStamp==='function')syncStamp(db);vault.data=await seal(dek,enc.encode(JSON.stringify(db)));vault.updated=nowIso();if(cur)await kvSet('vault.bak',cur);const str=JSON.stringify(vault);await kvSet('vault',str);vaultBytes=str.length;await lastPut(str);dirSoon()};
  return navigator.locks?navigator.locks.request('amk-vault',run):run()}
 addEventListener('unhandledrejection',e=>{if(e.reason&&e.reason.message==='conflict')e.preventDefault()});
 async function setup(pw){if(await getVault())throw new Error('exists');const raw=crypto.getRandomValues(new Uint8Array(32)),rk=newRk();vault={v:1,app:'KVES',pw:pw?await wrap(pw,PW_ITER,raw):null,rk:await wrap(normRk(rk),RK_ITER,raw)};if(!pw)vault.dk=await devWrap(raw);dek=await importDek(raw);db=defaultDb();await persist(true);return rk}
-async function load(v,raw){vault=v;dek=await importDek(raw);db=norm(JSON.parse(dec.decode(await aesOpen(dek,v.data))));}
+async function load(v,raw){vault=v;dek=await importDek(raw);db=norm(JSON.parse(dec.decode(await aesOpen(dek,v.data))));if(typeof syncInit==='function')syncInit(db)}
 // V1.8.1 : délai croissant après 5 échecs (protection contre l'essai à la main ; le coût PBKDF2 reste la vraie barrière)
 const FAIL_KEY='amk.fail',failGet=()=>{try{const o=JSON.parse(localStorage.getItem(FAIL_KEY));return o&&o.n>=0?o:{n:0,u:0}}catch{return{n:0,u:0}}},failWait=()=>Math.max(0,Math.ceil((failGet().u-Date.now())/1000)),
  failAdd=()=>{const o=failGet();o.n++;o.u=o.n>=5?Date.now()+Math.min(900,30*2**(o.n-5))*1000:0;try{localStorage.setItem(FAIL_KEY,JSON.stringify(o))}catch{}},failClr=()=>{try{localStorage.removeItem(FAIL_KEY)}catch{}};
