@@ -131,7 +131,7 @@ async function chargerRegles(){let txt='';try{txt=await(await fetch('SIGNATURE-K
  const ys=[...txt.matchAll(/ {2}regles-(\d{4})\.js\b/g)].map(m=>+m[1]).filter(y=>y<=yr()+1&&!regleFichier(y)&&!reglesTente[y]);
  for(const y of ys){reglesTente[y]=1;const s=document.createElement('script');s.src='regles-'+y+'.js';s.onload=()=>{appliqueRegles();if(db&&!route.sub&&route.tab==='home')nav('home')};s.onerror=()=>{s.remove()};document.head.appendChild(s)}appliqueRegles()}
 /* même valeurs que les réglages : on note l'année comme appliquée sans rien changer ; sinon c'est une proposition à valider */
-function reglesPropo(){const f=regleFichier(yr());if(!f||!db||!db.params||db.params.reglesAn===yr())return null;return RK4.some(k=>f.params[k]!==db.params[k])?f:null}
+function reglesPropo(){const f=regleFichier(yr());if(!f||!db||!db.params||db.params.reglesAn===yr())return null;return Object.keys(f.params).some(k=>f.params[k]!==db.params[k])?f:null}
 function appliqueRegles(){const f=regleFichier(yr());if(f&&db&&db.params&&db.params.reglesAn!==yr()&&!reglesPropo()){db.params.reglesAn=yr();persist().catch(()=>{})}}
 /* les années passées qui ont des données gardent les valeurs en vigueur avant un changement (V2.1.46) */
 function figerAnnees(){db.paramsAn=db.paramsAn||{};const ys=new Set([...db.encaissements.map(yearOf),...db.depenses.map(yearOf),...db.declarations.map(d=>d.annee)]);for(const y of ys)if(y<yr()&&!db.paramsAn[y]){db.paramsAn[y]={};RK4.forEach(k=>db.paramsAn[y][k]=db.params[k])}}

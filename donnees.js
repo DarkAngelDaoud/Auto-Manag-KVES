@@ -1,7 +1,7 @@
 'use strict';
 /* Auto Manag KVES · signé KVES · constantes et règles légales par défaut (modifiables dans l'application : Plus, Règles légales). Règles légales en DH ; montants des opérations en centimes. */
 const APP_URL='https://darkangeldaoud.github.io/Auto-Manag-KVES/';
-const APP_VERSION='2.1.89',PW_ITER=600000,RK_ITER=100000,AUTOLOCK_MS=5*60*1000,DAY=864e5;
+const APP_VERSION='2.1.90',PW_ITER=600000,RK_ITER=100000,AUTOLOCK_MS=5*60*1000,DAY=864e5;
 const DONNEES={params:{taux:1,plafond:200000,tauxCommerce:0.5,plafondCommerce:500000,alerte:80,seuilClient:80000,plafondGlobal:0,activitePrincipale:'',retenue:30,penalite:100,alerteJours:7,periodicite:'T',
  echeances:[{t:'T1',l:'Janvier à mars',md:'04-30'},{t:'T2',l:'Avril à juin',md:'07-31'},{t:'T3',l:'Juillet à septembre',md:'10-31'},{t:'T4',l:'Octobre à décembre',md:'01-31'}]}};
 
@@ -18,7 +18,7 @@ const REGLES=[
 {id:'tx1',ok:1,t:"Impôt sur le chiffre d'affaires encaissé : prestations de services",v:p=>p.taux+' %',s:'CGI, art. 42 bis et 73'},
 {id:'tx2',ok:1,t:"Impôt sur le chiffre d'affaires encaissé : activités commerciales, industrielles, artisanales",v:p=>p.tauxCommerce+' %',s:'CGI, art. 42 bis et 73'},
 {id:'dc',ok:1,t:"Déclaration du chiffre d'affaires encaissé, même nul : trimestrielle, avant la fin du mois qui suit le trimestre (T1 → 30 avril, T2 → 31 juillet, T3 → 31 octobre, T4 → 31 janvier). Option mensuelle : avant la fin du mois qui suit le mois d'encaissement (réglage dans Plus, Règles légales). La périodicité vient de l'option choisie à l'inscription. Quand la date tombe un samedi, un dimanche ou une fête nationale à date fixe, elle est reportée au premier jour ouvrable qui suit ; les fêtes religieuses, à date variable, ne sont pas connues de l'appli : en cas de doute, vérifie sur le portail.",s:'CGI, art. 82 bis ; art. 163-I (report au premier jour ouvrable) ; loi 114-13, art. 6'},
-{id:'cl',ok:1,t:"Au-delà de 80 000 DH de prestations par client et par an, le surplus est soumis à retenue à la source",v:p=>dhp(p.seuilClient)+' · '+p.retenue+' %',s:'CGI, art. 42 bis ; art. 73-II-G-8°'},
+{id:'cl',ok:1,t:"Au-delà du seuil de prestations par client et par an (80 000 DH en 2026, 100 000 DH à partir de 2027), le surplus est soumis à retenue à la source (30 % en 2026, 20 % à partir de 2027)",v:p=>dhp(p.seuilClient)+' · '+p.retenue+' %',s:'CGI, art. 42 bis ; art. 73-II-G-8° ; loi de finances 2027'},
 {id:'rad',ok:1,t:"Radiation du registre : à ta demande ; aucun CA, ou CA nul, pendant une année civile entière (hors année d'inscription ou de réinscription) ; non-versement de l'impôt et de la cotisation sociale pendant une année civile ; CA au-dessus des plafonds deux années consécutives ; transformation en société ; décision judiciaire.",s:'Loi 114-13, art. 8'},
 {id:'cpt',ok:1,t:"Dispense de comptabilité commerciale et d'inscription au registre du commerce.",s:'Loi 114-13, art. 2'},
 {id:'f145',ok:1,t:"Les règles de comptabilité de l'article 145 du CGI ne s'appliquent pas à l'auto-entrepreneur, sous réserve de l'obligation prévue à l'article 145-X (adresse e-mail).",s:'CGI, art. 145-X et 145-XI'},
