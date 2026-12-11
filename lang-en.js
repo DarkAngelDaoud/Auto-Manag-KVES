@@ -942,5 +942,14 @@ LANGS.en={
 "sm.h1": "Simulator",
 "aide.none": "No result.",
 "ex.more": "Detailed exports (CSV and JSON)",
-"more.aide": "User guide"
+"more.aide": "User guide",
+"fd.t": "File created",
+"fd.t.sh": "File shared",
+"fd.and": "On Android (phone or tablet): it is in the Downloads folder. Open the Files app (or My Files), then Downloads. You can also tap the “Download complete” notification at the top of the screen.",
+"fd.ios": "On iPhone or iPad: if Safari asks, tap Download. The file goes to the Files app, Downloads folder. If a preview opens instead, tap the Share button, then “Save to Files”.",
+"fd.pc": "On a computer: it is in the Downloads folder (or in the folder you chose if the browser asked). To see the list of downloads: Ctrl+J in Chrome and Edge, Ctrl+Shift+Y in Firefox.",
+"fd.mac": "On a Mac: it is in the Finder Downloads folder (or in the folder you chose if the browser asked). List of downloads: Cmd+Option+L in Safari, Cmd+Shift+J in Chrome.",
+"fd.shared": "It is wherever you sent it: WhatsApp, email, Drive, Files…",
+"fd.share": "Share or send",
+"fd.ok": "OK"
 };

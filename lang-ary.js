@@ -692,5 +692,14 @@ LANGS.ary={
 "upd.go": "Dir l-mise à jour w 3awd tchargi",
 "upd.ign": "Khelli w b9a f noskha {0}",
 "upd.wait": "Mise à jour…",
-"upd.retry": "3awd 7awel"
+"upd.retry": "3awd 7awel",
+"fd.t": "Lfichier tsayeb",
+"fd.t.sh": "Lfichier tpartaga",
+"fd.and": "F Android (telephone wla tablette): lfichier kayn f dossier Téléchargements. 7ell l'appli Fichiers (wla Mes fichiers), men b3d Téléchargements. Ymken lik ta tbrek 3la notification « Téléchargement terminé » lfo9 f l'écran.",
+"fd.ios": "F iPhone wla iPad: ila tlab Safari, brek 3la Télécharger. Lfichier kaymchi l l'appli Fichiers, dossier Téléchargements. Ila t7ell aperçu f blastou, brek 3la bouton Partager w men b3d « Enregistrer dans Fichiers ».",
+"fd.pc": "F l'ordinateur: lfichier kayn f dossier Téléchargements (wla f dossier li khtariti ila swlek navigateur). Bach tchouf la liste dyal téléchargements: Ctrl+J f Chrome w Edge, Ctrl+Maj+Y f Firefox.",
+"fd.mac": "F Mac: lfichier kayn f dossier Téléchargements dyal Finder (wla f dossier li khtariti ila swlek navigateur). La liste dyal téléchargements: Cmd+Option+L f Safari, Cmd+Maj+J f Chrome.",
+"fd.shared": "Lfichier kayn fin sifttih: WhatsApp, e-mail, Drive, Fichiers…",
+"fd.share": "Partagi wla sift",
+"fd.ok": "Wakha"
 };
