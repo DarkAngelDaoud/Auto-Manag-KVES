@@ -9,7 +9,7 @@ await setAge(1,true);T('1 jour : pas de rappel',(await note())===null);
 await setAge(3,true);let n=await note();T('3 jours : rappel orange',n&&n.cls.includes('warn')&&n.txt.includes('3 jours'));
 await setAge(7,true);n=await note();T('7 jours : rappel rouge',n&&n.cls.includes('bad')&&n.txt.includes('7 jours'));
 T('bouton « Sauvegarder maintenant » présent',n&&n.btn);
-const dl=P.waitForEvent('download');await P.click('#bkgo');const dd=await dl;T('le bouton crée directement le fichier de sauvegarde',dd.suggestedFilename().endsWith('.kves'));await P.evaluate(()=>nav('more','sav'));await P.waitForSelector('#ex');
+const dl=P.waitForEvent('download');await P.click('#bkgo');const dd=await dl;T('le bouton crée directement le fichier de sauvegarde',dd.suggestedFilename().endsWith('.kves'));await P.waitForFunction(()=>/Sauvegarde créée/.test(document.body.textContent));await P.evaluate(()=>nav('more','sav'));await P.waitForSelector('#ex');
 await setAge(5,false);n=await note();T('jamais sauvegardé : message dédié depuis le début d\'utilisation',n&&n.cls.includes('warn')&&n.txt.includes('5 jours'));
 // écran de connexion
 await P.evaluate(()=>lock());await P.waitForSelector('#upw');T('rappel visible sur l\'écran de connexion',(await P.textContent('body')).includes('5 jours'));
