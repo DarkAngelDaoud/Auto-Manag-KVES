@@ -80,6 +80,16 @@ const toPlus=()=>nav('more');
 const retGo=()=>{const r=route.ret||{tab:'more',sub:'enc'};route.ret=null;route.pre=null;nav(r.tab,r.sub,r.arg)};
 const csvCell=v=>{let s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return/[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
 const csvDh=c=>(c/100).toFixed(2).replace('.',',');
-const saveFile=(name,mime,text)=>{holdLock();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+/* V2.1.91 : chaque fichier créé (PDF, sauvegarde, export) est confirmé par un message qui dit où le trouver selon l'appareil */
+const devKind=()=>{const u=navigator.userAgent||'',pf=navigator.platform||'';if(/iPad|iPhone|iPod/.test(u)||(pf==='MacIntel'&&navigator.maxTouchPoints>1))return'ios';if(/Android/i.test(u))return'and';return/Mac/i.test(pf||u)?'mac':'pc'};
+const shareOk=f=>{try{return!!(navigator.canShare&&navigator.canShare({files:[f]}))}catch{return false}};
+let fdTimer=0;
+function fileDone(name,how,blob){const old=document.getElementById('fdone');if(old)old.remove();clearTimeout(fdTimer);const sh=how==='share',dk=devKind(),mob=dk==='ios'||dk==='and',f=!sh&&mob&&blob?new File([blob],name,{type:blob.type||'application/octet-stream'}):null,canSh=!!(f&&shareOk(f));
+ const d=document.createElement('div');d.id='fdone';d.className='fdone noprint';d.setAttribute('role','status');d.setAttribute('aria-live','polite');
+ d.innerHTML=`<b class="fdt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>${esc(t(sh?'fd.t.sh':'fd.t'))}</b><span class="fdn" dir="ltr">${esc(name)}</span><span class="fdw">${esc(t(sh?'fd.shared':'fd.'+dk))}</span><div class="fdb">${canSh?`<button id="fdsh">${esc(t('fd.share'))}</button>`:''}<button class="sec" id="fdok">${esc(t('fd.ok'))}</button></div>`;
+ document.body.appendChild(d);const close=()=>{clearTimeout(fdTimer);d.remove()},arm=()=>{clearTimeout(fdTimer);fdTimer=setTimeout(()=>{if(!d.contains(document.activeElement))close();else arm()},20000)};
+ d.querySelector('#fdok').onclick=close;const b=d.querySelector('#fdsh');if(b)b.onclick=async()=>{holdLock();try{await navigator.share({files:[f],title:name});fileDone(name,'share')}catch{}};arm()}
+const dlBlob=(blob,name)=>{holdLock();const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);fileDone(name,'dl',blob)};
+const saveFile=(name,mime,text)=>dlBlob(new Blob([text],{type:mime}),name);
 const csvFile=(name,head,rows)=>saveFile(name,'text/csv;charset=utf-8','﻿'+[head,...rows].map(r=>r.map(csvCell).join(';')).join('\r\n'));
 const inPer=(date,Y,Q)=>yearOf({date})===Y&&(!Q||qOf(date)===Q);

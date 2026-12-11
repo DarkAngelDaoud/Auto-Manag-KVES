@@ -14,9 +14,23 @@ await p.evaluate(()=>nav('more','regles'));await p.waitForSelector('#ai');
 T('écran Règles : date de relecture issue du fichier, pas de carte de proposition',/Règles relues le 6 déc\. 2026/.test(N(await p.textContent('body')))&&await p.locator('#rgap').count()===0);
 T('fichier signé : listé dans la signature et dans le cache hors ligne',await p.evaluate(async()=>{const m=await (await fetch('SIGNATURE-KVES.txt')).text(),s=await (await fetch('sw.js')).text();return /  regles-2026\.js/.test(m)&&s.includes('./regles-2026.js')}));
 T('aucune erreur (2026)',errs.length===0);
+T('regles-2027.js listé dans la signature et dans le cache hors ligne',await p.evaluate(async()=>{const m=await (await fetch('SIGNATURE-KVES.txt')).text(),s=await (await fetch('sw.js')).text();return /  regles-2027\.js/.test(m)&&s.includes('./regles-2027.js')}));
+T('2026 : le fichier 2027 est chargé à l\'avance, sans proposition avant le 1er janvier',await p.waitForFunction(()=>window.REGLES_FICHIERS&&REGLES_FICHIERS[2027],null,{timeout:8000}).then(()=>1,()=>0)&&await p.evaluate(()=>reglesPropo()===null));
+// 2027 : vrai fichier regles-2027.js (loi de finances 2027)
+const v=await boot(b,true);
+await v.p.waitForFunction(()=>window.REGLES_FICHIERS&&REGLES_FICHIERS[2027],null,{timeout:8000});
+T('regles-2027.js : taux et plafonds inchangés, seuil 100 000 DH, retenue 20 %',await v.p.evaluate(()=>{const f=REGLES_FICHIERS[2027],q=f.params;return f.annee===2027&&q.taux===1&&q.plafond===200000&&q.tauxCommerce===0.5&&q.plafondCommerce===500000&&q.seuilClient===100000&&q.retenue===20}));
+T('2027 : proposition (seuil par client différent), rien d\'appliqué',await v.p.evaluate(()=>!!reglesPropo()&&db.params.seuilClient===80000&&db.params.retenue===30&&db.params.reglesAn!==2027));
+await v.p.evaluate(()=>nav('more','regles'));await v.p.waitForSelector('#rgap');
+const rv=N(await v.p.textContent('body'));
+T('carte : ligne seuil par client 100 000 DH et 20 %, réglages actuels 80 000 DH et 30 %',/Seuil par client : 100[  .]?000 DH, retenue à la source de 20 %/.test(rv)&&/tes réglages actuels : 80[  .]?000 DH, 30 %/.test(rv));
+await v.p.click('#rgap');await v.p.waitForTimeout(500);
+T('Appliquer : seuil 100 000 DH et retenue 20 %, taux inchangés',await v.p.evaluate(()=>db.params.seuilClient===100000&&db.params.retenue===20&&db.params.taux===1&&db.params.plafond===200000&&db.params.reglesAn===2027&&reglesPropo()===null));
+T('aucune erreur (vrai fichier 2027)',v.errs.length===0);if(v.errs.length)console.log(v.errs);
 // 2027 : pas de fichier => bandeau
 const q=await boot(b,true);
-await q.p.waitForTimeout(600);
+await q.p.waitForFunction(()=>window.REGLES_FICHIERS&&REGLES_FICHIERS[2027],null,{timeout:8000});await q.p.evaluate(()=>{delete REGLES_FICHIERS[2027];nav('home')});
+await q.p.waitForTimeout(300);
 T('2027 sans fichier : bandeau « règles non à jour »',await q.p.evaluate(()=>!regleFichier(2027)&&/datent de la loi de finances 2026/.test(document.body.textContent.replace(/\s/g,' '))||(nav('home'),/datent de la loi de finances 2026/.test(document.body.textContent.replace(/\s/g,' ')))));
 await q.p.evaluate(()=>{db.activites.push({id:'a1',nom:'Conseil',cat:'services',archive:null});db.encaissements.push({id:'e0',date:'2026-05-10',montant:100000,activiteId:'a1',mode:'virement',cree:nowIso()},{id:'e1',date:'2027-02-10',montant:100000,activiteId:'a1',mode:'virement',cree:nowIso()});
  (window.REGLES_FICHIERS=window.REGLES_FICHIERS||{})[2027]={annee:2027,verifie:'2027-01-10',source:'test',params:{taux:1.5,plafond:250000,tauxCommerce:0.75,plafondCommerce:600000}};nav('home')});
@@ -33,7 +47,7 @@ T('année passée figée à 1 % (10 DH), année en cours à 1,5 % (15 DH)',await
 T('plus de proposition ni de carte',await q.p.evaluate(()=>reglesPropo()===null)&&await q.p.locator('#rgap').count()===0);
 T('aucune erreur (2027)',q.errs.length===0);if(q.errs.length)console.log(q.errs);
 // Garder mes valeurs
-const r=await boot(b,true);await r.p.waitForTimeout(500);
+const r=await boot(b,true);await r.p.waitForFunction(()=>window.REGLES_FICHIERS&&REGLES_FICHIERS[2027],null,{timeout:8000});
 await r.p.evaluate(()=>{(window.REGLES_FICHIERS=window.REGLES_FICHIERS||{})[2027]={annee:2027,verifie:'2027-01-10',source:'test',params:{taux:2,plafond:250000,tauxCommerce:1,plafondCommerce:600000}};nav('more','regles')});await r.p.waitForSelector('#rgno');
 await r.p.click('#rgno');await r.p.waitForTimeout(500);
 T('Garder mes valeurs : réglages inchangés, plus de proposition',await r.p.evaluate(()=>db.params.taux===1&&db.params.plafond===200000&&db.params.reglesAn===2027&&reglesPropo()===null));
