@@ -4,7 +4,7 @@
 
 Le gestionnaire de poche de l'auto-entrepreneur marocain : clients, factures PDF, encaissements, dépenses, déclarations et simulateur d'impôt, **hors ligne**, **chiffré** et **sans compte**.
 
-Version 2.1.87 · © KVES · Application web installable (PWA) · Toutes tes données restent sur ton téléphone
+Version 2.1.88 · © KVES · Application web installable (PWA) · Toutes tes données restent sur ton téléphone
 
 **Langues du README :** Français · [English](README.en.md) · [العربية](README.ar.md) · [Darija](README.darija.md)
 
@@ -29,7 +29,7 @@ Version 2.1.87 · © KVES · Application web installable (PWA) · Toutes tes don
 | Mes factures ne sont pas propres | Factures PDF numérotées automatiquement (AAAA-001), total en lettres, mentions légales, logo, échéance de paiement |
 | Je ne sais pas combien je dois payer | Impôt estimé par trimestre, simulateur impôt + cotisation et prix minimum à facturer |
 | Je perds la trace de mes encaissements et dépenses | Encaissements liés aux factures, dépenses par catégorie, résultat réel, annulation tracée (rien n'est supprimé en cachette) |
-| Je crains de perdre mes données | Sauvegarde chiffrée en fichier, copie de secours automatique, contrôle de santé du coffre |
+| Je crains de perdre mes données | Sauvegarde chiffrée en fichier, copies automatiques (8 dernières, avant chaque mise à jour), sauvegarde automatique dans un dossier sur ordinateur, contrôle de santé du coffre |
 | Je veux être sûr que l'application n'a pas été modifiée | Signature numérique vérifiable dans l'application |
 
 **Pour qui ?** Un auto-entrepreneur marocain (services, et commerce selon les règles de l'application) qui veut tenir sa gestion lui-même, simplement.
@@ -56,6 +56,8 @@ L'installation se fait une seule fois, avec internet. L'adresse de l'application
 3. Ouvre l'application depuis l'icône (et non depuis Safari) : c'est ce qui lui donne son propre stockage.
 
 **Ordinateur** : fonctionne dans Chrome ou Edge ; le menu du navigateur propose aussi l'installation.
+
+**Mises à jour : ne vide jamais les données du site et ne désinstalle pas l'application pour forcer une mise à jour.** Tes données sont stockées dans le navigateur, à l'adresse de l'application : vider les données du site, désinstaller l'icône (iPhone) ou ouvrir l'application à une autre adresse les efface ou les rend invisibles. Avant chaque mise à jour, l'application fait une copie automatique et télécharge un fichier de sauvegarde chiffré ; sur ordinateur, active aussi Plus > Sauvegarde > Sauvegarde automatique dans un dossier.
 
 ---
 

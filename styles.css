@@ -253,3 +253,8 @@ button.notego::after{content:"›";font-size:22px;line-height:1}:root[dir=rtl] b
 .invoice{page:aedoc}
 @page aedoc{margin-top:20mm;@top-right{content:url(logo-auto-entrepreneur.svg);vertical-align:bottom;padding-bottom:2.5mm}}
 @media print{.ae-logo{padding:0;border-radius:0}.pgm .ae-logo{display:none!important}}
+/* V2.1.88 · copies automatiques (Sauvegarde) */
+.snapl{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:8px}
+.snapl li{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line,#ddd);padding-top:8px}
+.snapl li:first-child{border-top:0;padding-top:0}
+.snapl button{width:auto;min-height:40px;margin:0}
