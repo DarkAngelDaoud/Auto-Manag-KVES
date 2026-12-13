@@ -1,6 +1,6 @@
-// Tests 2.1.89 : moteur de fusion de la synchronisation (sans navigateur). Lancés par run.js
+// Tests 2.1.89+ : moteur de fusion et validation de la synchronisation (sans navigateur). Lancés par run.js
 const fs=require('fs');let ok=0,ko=0;const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};
-global.subs={};eval(fs.readFileSync(__dirname+'/../synchro.js','utf8').replace(/^'use strict';/,'').replace(/\bconst (SYNC_COLS|SYNC_OBJS|syncSig|syncSnap|syncInit|syncT)\b/g,'global.$1').replace(/let syncPrev=null;/,'global.syncPrev=null;').replace(/function (syncStamp|syncMerge)\(/g,'global.$1=function('));
+global.subs={};eval(fs.readFileSync(__dirname+'/../synchro.js','utf8').replace(/^'use strict';/,'').replace(/\bconst (SYNC_COLS|SYNC_OBJS|SYNC_MAPS|SY_BAD_KEYS|syPlainObj|sySafeKey|SY_FUTURE_MS|syncSig|syncSnap|syncInit|syncT)\b/g,'global.$1').replace(/let syncPrev=null;/,'global.syncPrev=null;').replace(/function (syNoProto|syValidIso|syValidate|syncStamp|syncMerge)\(/g,'global.$1=function('));
 const base=()=>({v:2,params:{plafond:200000},entreprise:{nom:'KVES'},paramsAn:{},logos:{},verifie:{},activites:[],clients:[{id:'c1',nom:'Ali',cree:'2026-01-01T00:00:00Z'}],prestations:[],taches:[],documents:[],encaissements:[],depenses:[],recurrentes:[],devis:[],avoirs:[],catDep:[{id:'mat',nom:'Matériel'}],declarations:[],journal:[{d:'2026-01-01T00:00:00Z',e:'Création'}],lastBackup:null});
 const clone=o=>JSON.parse(JSON.stringify(o));
 // deux appareils partent du même état
@@ -29,4 +29,16 @@ const X=base(),Y=base();X.documents.push({id:'f1',type:'facture',numero:'2026-00
 r=syncMerge(X,Y);T('même numéro de facture sur deux appareils : les deux gardées et conflit signalé',r.d.documents.length===2&&r.cf.some(c=>c.k==='sy.cf.num'&&c.a[0]==='2026-005'));
 // statistiques
 r=syncMerge(B,A);T('compte des ajouts, mises à jour et suppressions',r.st.add>=1&&r.st.del>=1);
+// validation stricte (schéma, doublons, dates futures, pollution de prototype)
+T('validation : coffre sain accepté',syValidate(base()));
+const dup=base();dup.clients.push({id:'c1',nom:'Doublon',cree:'2026-01-02T00:00:00Z'});
+T('validation : identifiant en double refusé',!syValidate(dup));
+const fut=base();fut.clients[0]._m='2099-01-01T00:00:00Z';
+T('validation : date future refusée',!syValidate(fut));
+const pp=JSON.parse('{"v":2,"logos":{"__proto__":{"polluted":true}}}');
+T('validation : clé __proto__ refusée',!syValidate(pp));
+const badJ=base();badJ.journal='pas un tableau';
+T('validation : journal non tableau refusé',!syValidate(badJ));
+let threw=false;try{syncMerge(base(),pp)}catch{threw=true}
+T('syncMerge : clé __proto__ bloquée',threw&&({}).polluted===undefined);
 console.log(ok+' OK, '+ko+' échecs');process.exit(ko?1:0);
