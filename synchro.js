@@ -41,7 +41,7 @@ function syValidate(d){
  for(const m of SYNC_MAPS){
   const mp=d[m];if(mp===undefined)continue;
   if(!syPlainObj(mp))return false;
-  for(const k of Object.keys(mp))if(!sySafeKey(k))return false;
+  for(const k of Object.keys(mp)){if(!sySafeKey(k))return false;if(m==='logos'){const lg=mp[k];if(!syPlainObj(lg)||(lg.u!==undefined&&(typeof lg.u!=='string'||!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(lg.u))))return false}}
  }
  for(const m of['_del','_mo']){
   const mp=d[m];if(mp===undefined)continue;
