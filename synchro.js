@@ -137,7 +137,7 @@ function syClose(reason){
  if(reason==='cancel'&&sy.ch&&sy.ch.readyState==='open')try{sy.ch.send('X')}catch{}
  try{sy.ch&&sy.ch.close()}catch{}
  try{sy.pc&&sy.pc.close()}catch{}
- Object.assign(sy,{pc:null,ch:null,chunks:[],rxBytes:0,got:null,sent:false,consent:false,peerHello:null,fpLocal:null,fpRemote:null,sas:'',nonceLocal:'',nonceRemote:'',expiresAt:0})}
+ Object.assign(sy,{pc:null,ch:null,chunks:[],rxBytes:0,got:null,pendingData:null,sent:false,consent:false,peerHello:null,fpLocal:null,fpRemote:null,sas:'',nonceLocal:'',nonceRemote:'',expiresAt:0})}
 function syWire(ch){
  sy.ch=ch;ch.binaryType='arraybuffer';
  ch.onopen=async()=>{
@@ -258,13 +258,11 @@ subs.sync=function(m){syClose();
    const stEl=$('#syst');if(stEl)stEl.textContent=t('sy.sent');
    const okSend=await sySend();
    if(!okSend&&!sy.got){busy(e.target,false);return}
-   e.target.disabled=true};
-  $('#sycancel').onclick=()=>{syClose('cancel');show_(`<div class="note warn" role="status">${t('sy.cancelled')}</div>${endBtn()}`);wireEnd()}};
- sy.onData=o=>{
-  clearTimeout(timer);
-  if(!o||o.app!=='KVES'||!o.d){syClose('bad');return bad()}
+   e.target.disabled=true;
+   if(sy.pendingData){const p=sy.pendingData;sy.pendingData=null;renderData(p)}};
+  $('#sycancel').onclick=()=>{sy.pendingData=null;syClose('cancel');show_(`<div class="note warn" role="status">${t('sy.cancelled')}</div>${endBtn()}`);wireEnd()}};
+ const renderData=o=>{
   const same=o.ver===APP_VERSION;
-  if(same&&!syValidate(o.d)){syClose('bad');return bad()}
   const r=same?syncMerge(db,norm(o.d)):null,n=r?r.st.add+r.st.upd+r.st.del:0;
   show_(`<div class="note ok" role="status">${same?(n?t('sy.recu',esc(o.ver),r.st.add,r.st.upd,r.st.del):t('sy.pareil')):''}</div>${same?'':`<div class="note bad" role="alert">${t('sy.ver',esc(o.ver),APP_VERSION)}</div>`}${r&&r.cf.length?`<div class="note warn" role="alert"><ul class="list-indent">${r.cf.map(c=>`<li>${esc(t(c.k,...c.a))}</li>`).join('')}</ul></div>`:''}${same&&n?`<button id="syap">${t('sy.apply')}</button>`:''}${endBtn()}`);
   wireEnd();
@@ -273,6 +271,13 @@ subs.sync=function(m){syClose();
    if(!await syEnsureBackup()){busy(e.target,false);return show_(`<div class="note bad" role="alert">${t('sy.bkfail')}</div>${endBtn()}`),wireEnd()}
    db=r.d;syncInit(db);log(t('log.sync',r.st.add,r.st.upd,r.st.del));await persist();
    busy(e.target,false);e.target.remove();z.querySelector('.note').textContent=t('sy.done')}};
+ sy.onData=o=>{
+  clearTimeout(timer);
+  if(!o||o.app!=='KVES'||!o.d){syClose('bad');return bad()}
+  const same=o.ver===APP_VERSION;
+  if(same&&!syValidate(o.d)){syClose('bad');return bad()}
+  if(same&&!sy.consent&&sy.ch&&sy.ch.readyState==='open'){sy.pendingData=o;return}
+  renderData(o)};
  const accept=async code=>{try{await syAccept(code)}catch{return bad()}show_(`<div class="note" id="syst" role="status">${t('sy.wait')}</div>`);arm_()};
  $('#syA').onclick=async e=>{busy(e.target,true);let code;try{code=await syOffer()}catch{busy(e.target,false);return show_(`<div class="note bad">${t('sy.fail')}</div>`)}busy(e.target,false);
   show_(`<p>${t('sy.a1')}</p><div class="syqrbox">${qrPlain(code)}</div><p>${t('sy.a2')}</p><button id="syscan2">${t('sy.scanans')}</button>${txtBox(code,true)}`);wireTxt(accept);
