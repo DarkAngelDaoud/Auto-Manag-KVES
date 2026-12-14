@@ -1,1 +1,1 @@
-{"v":"2.1.93","notes":["Durcissement préventif : vérification stricte du format des logos sur les factures et lors de la synchronisation.","Contrôle renforcé des fichiers de sauvegarde (.kves) à l'importation (taille maximale et structure saine)."]}
+{"v":"2.1.94","notes":["Traduction darija : 16 corrections appliquées suite à la relecture d'un locuteur natif (issue #10)."]}
