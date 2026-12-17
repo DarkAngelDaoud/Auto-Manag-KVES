@@ -11,8 +11,8 @@ for(const [d,k,v] of [['2026-12-16T23:59:59',null,''],['2026-12-17T00:00:01','ne
  if(d.startsWith('2026')){ca=ca||e.ca;if(e.ca!==ca)T('montant du plafond inchangé',false)}}
 T('montant affiché : 83 700 DH',ca.replace(/\D/g,'')==='83700');
 await at('2026-12-20T10:00:00');await p.evaluate(()=>nav('more','aff'));await p.waitForSelector('[data-fe]');
-await p.click('[data-fe="0"]');await p.evaluate(()=>nav('home'));let e=await etat();T('réglage « Non » : thème habituel',e.k===null&&!e.s);
-await p.evaluate(()=>nav('more','aff'));await p.click('[data-fe="1"]');await p.evaluate(()=>nav('home'));e=await etat();T('réglage « Oui » : décor de retour',e.k==='neige'&&e.s);
+await p.evaluate(()=>document.querySelector('[data-fe="0"]').click());await p.evaluate(()=>nav('home'));let e=await etat();T('réglage « Non » : thème habituel',e.k===null&&!e.s);
+await p.evaluate(()=>nav('more','aff'));await p.evaluate(()=>document.querySelector('[data-fe="1"]').click());await p.evaluate(()=>nav('home'));e=await etat();T('réglage « Oui » : décor de retour',e.k==='neige'&&e.s);
 T('boutons du haut toujours utilisables (cadenas et aide)',await p.locator('.fete #hl').isVisible()&&await p.locator('.fete .aidebtn').isVisible());
 await at('2026-12-25T08:00:00');await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));T('appli restée ouverte : le décor suit la date au retour',await p.evaluate(()=>document.documentElement.dataset.fete==='zellige'&&!!document.querySelector('.fete')));
 await at('2027-01-11T08:00:00');await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));T('appli restée ouverte : retour au thème habituel le 11 janvier',await p.evaluate(()=>!document.documentElement.dataset.fete&&!document.querySelector('.fete')));
