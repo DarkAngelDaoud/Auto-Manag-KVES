@@ -1,0 +1,20 @@
+name: Signaler un bug
+description: Quelque chose ne marche pas dans Auto Manag KVES
+title: "Bug : "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Ne publie jamais de données comptables, de nom de client, de sauvegarde (.kves), de mot de passe ni de clé de récupération : cette page est publique."
+  - type: textarea
+    id: quoi
+    attributes: {label: "Que s'est-il passé ?", description: "Ce que tu as fait, ce que tu attendais, ce que tu as vu."}
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes: {label: "Version de l'application", placeholder: "Plus > À propos, par exemple 2.1.97"}
+    validations: {required: true}
+  - type: input
+    id: appareil
+    attributes: {label: "Appareil et navigateur", placeholder: "Par exemple : Android 14, Chrome"}
+    validations: {required: true}
