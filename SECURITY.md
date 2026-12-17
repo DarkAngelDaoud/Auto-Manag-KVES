@@ -11,7 +11,7 @@
 ## Hygiène du dépôt public
 - Aucun mot de passe, clé de récupération, sauvegarde ni clé privée dans le dépôt. Les sauvegardes restent hors du dépôt.
 - Double authentification (2FA) activée sur le compte GitHub propriétaire.
-- Aucune dépendance externe : pas de CDN, pas de bibliothèque tierce dans l'application.
+- Aucune dépendance chargée depuis Internet (pas de CDN). Une seule bibliothèque tierce, embarquée et couverte par la signature : jsQR, pour lire les QR codes.
 
 ## Signature (V2.0.1)
 Chaque fichier livré est listé avec son empreinte SHA-256 dans SIGNATURE-KVES.txt, signé en Ed25519 (SIGNATURE-KVES.sig), comme Coach-Mass-KVES, avec une clé propre à Auto Manag. La clé publique est dans kves-automanag-cle-publique.txt ; la clé privée, chiffrée par une phrase secrète, reste chez le propriétaire, hors du dépôt, avec l'outil de signature privé (voir outils/LISEZ-MOI.txt). L'écran Plus > Vérifier l'application recalcule les empreintes ; la vérification automatique GitHub (outils/verifier.js) échoue si un fichier ne correspond plus. Une mise à jour mal signée, ou signée par une autre clé, est refusée par l'application installée (sauf navigateur trop ancien pour Ed25519, où la vérification est impossible et l'application fonctionne normalement).
