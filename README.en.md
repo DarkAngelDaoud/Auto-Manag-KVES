@@ -2,14 +2,14 @@
 
 # Auto Manag KVES
 
-The pocket manager for Moroccan auto-entrepreneurs: clients, PDF invoices, receipts, expenses, tax declarations and a tax simulator, **offline**, **encrypted** and **with no account**.
+The pocket manager for Moroccan auto-entrepreneurs: clients, PDF quotes and invoices, receipts, expenses, tax declarations and a tax simulator, **offline**, **encrypted** and **with no account**.
 
-Version 2.1.91 · © KVES · Installable web app (PWA) · All your data stays on your phone
+Version 2.1 ([what's new, in French](MISE-A-JOUR.txt)) · © KVES · Installable web app (PWA) · All your data stays on your phone
 
 **README languages:** [Français](README.md) · English · [العربية](README.ar.md) · [Darija](README.darija.md)
 
 <p align="center"><img src="docs/captures.jpg" alt="Home, invoices, deadlines and simulator" width="100%"></p>
-<p align="center"><i>Screenshots taken with sample data. The app itself is in French, English and Arabic; the screens shown are in French.</i></p>
+<p align="center"><i>Screenshots taken with sample data. The app itself is in French, English, Arabic and Moroccan Darija; the screens shown are in French.</i></p>
 
 ---
 
@@ -18,7 +18,8 @@ Version 2.1.91 · © KVES · Installable web app (PWA) · All your data stays on
 - **Offline**: after the first opening, everything works without internet.
 - **Encrypted**: your data is always encrypted (AES-256); the master password is optional (turn it on or off in More > Security) and a recovery key protects your backups. No account, no ads, no tracking, no data sent anywhere.
 - **Built for the Moroccan auto-entrepreneur regime**: annual ceiling, 1 % or 0.5 % tax, declaration deadlines, complementary right, late-payment rules.
-- **Three languages**: French, English, العربية (right-to-left).
+- **Four languages**: French, English, العربية (right-to-left), Moroccan Darija.
+- **Two devices**: direct sync by QR code, with no server.
 
 ## What it is for
 
@@ -27,9 +28,11 @@ Version 2.1.91 · © KVES · Installable web app (PWA) · All your data stays on
 | I don't know where I stand against the annual ceiling | A gauge on the home screen and an alert at 80 % |
 | I forget my declaration deadlines | Deadlines (30 April, 31 July, 31 October, 31 January), reminders and a "to declare, declared, paid" tracker |
 | My invoices don't look professional | PDF invoices numbered automatically (YYYY-001), total in words, legal mentions, logo, payment due date |
+| I send offers and chase payments | Quotes that turn into invoices, credit notes, recurring invoices, reminders for unpaid invoices |
 | I don't know how much I will owe | Estimated tax per quarter, a tax + contribution simulator and a minimum price to charge |
 | I lose track of receipts and expenses | Receipts linked to invoices, expenses by category, real result, traced cancellation (nothing is silently deleted) |
-| I'm afraid of losing my data | Encrypted file backup, automatic safety copy, vault health check |
+| I'm afraid of losing my data | Encrypted file backup, automatic copies (last 8, and before each update), automatic backup to a folder on a computer, vault health check |
+| I use a phone and a computer | Encrypted sync between two devices on the same network, with a verification code (More > Sync with another device) |
 | I want to be sure the app has not been tampered with | Digital signature you can check inside the app |
 
 **Who is it for?** A Moroccan auto-entrepreneur (services, and trade according to the app's rules) who wants to keep their own books, simply.
@@ -112,22 +115,24 @@ Honest limit: the signature proves origin and detects any modification; it does 
 
 The rules are inside the app (More > Legal rules) with their source, and can be edited if the law changes: law 114-13 (auto-entrepreneur status), General Tax Code (art. 73, 82 bis, 184, 208), decree 2-21-928 (complementary right and social contribution), law 98-15.
 
-**Still to confirm with your tax office or accountant:** whether the client's ICE is mandatory on invoices, combining two activity categories, how the complementary-right bracket is withheld during the year (the simulator gives an estimate), the order setting the 1 % monthly increase, and the exact contribution amounts. The English and Arabic translations should be reviewed before public release (More > Translation review exports a CSV).
+**Still to confirm with your tax office or accountant:** whether the client's ICE is mandatory on invoices, combining two activity categories, how the complementary-right bracket is withheld during the year (the simulator gives an estimate), the order setting the 1 % monthly increase, and the exact contribution amounts. The Darija translation has been reviewed by a native speaker; the English and Arabic translations still need a review.
 
 ---
 
 ## For developers
 
-Static web app: HTML, CSS and JavaScript, with no library and no build tool.
+Static web app: HTML, CSS and JavaScript, with no build tool. Only one library, bundled: jsQR (QR code reading).
 
 | File | Role |
 |---|---|
 | `index.html` | Single page and navigation bar |
 | `app-noyau.js`, `app-vues.js`, `app-factures.js`, `app-declarations.js`, `app-depenses.js`, `app-encaissements.js`, `app-reglages.js`, `app-maj.js` | Logic, by domain |
 | `securite.js` | Encryption and vault |
-| `donnees.js` | Version and legal rules (with sources) |
-| `langues.js`, `lang-en.js`, `lang-ar.js` | Texts in French (reference), English, Arabic |
-| `pdf.js` | PDF invoices and summaries |
+| `donnees.js`, `regles-2026.js`, `regles-2027.js` | Version and legal rules by year (with sources) |
+| `langues.js`, `lang-en.js`, `lang-ar.js`, `lang-ary.js` | Texts in French (reference), English, Arabic, Darija |
+| `aide.js`, `aide-en.js`, `aide-ar.js`, `aide-ary.js` | Built-in user guide |
+| `synchro.js`, `qr.js`, `jsqr.js` | Sync between two devices, QR codes |
+| `pdf.js` | PDF invoices, quotes, credit notes and summaries |
 | `signature.js`, `kves-automanag-cle-publique.txt`, `SIGNATURE-KVES.txt`, `SIGNATURE-KVES.sig` | Signature verification |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | Offline operation and installation |
 | `outils/` | Signature check (`verifier.js`), fingerprint list (`manifeste.js`) |
@@ -142,6 +147,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for details. Tests: `cd tests && npm ci &
 
 | Version | What it brought |
 |---|---|
+| 2.1 | Quotes, credit notes, reminders, recurring invoices; legal rules by year; optional password; built-in user guide; Darija; automatic copies; sync between two devices |
 | 2.0 | KVES digital signature (Ed25519) checkable in the app, badly signed updates refused |
 | 1.8 | Modern, airy look, stronger security (strict policy, delay after failures), translation review |
 | 1.7 | Compliance: late-payment rules (tax code), complementary right, social contribution, simulator, vault health, deregistration alerts, monthly or quarterly declaration |
@@ -157,8 +163,8 @@ Full history: [MISE-A-JOUR.txt](MISE-A-JOUR.txt) (French).
 
 ## Roadmap
 
-- Android version (APK) for stronger protection of the app.
-- Review by native speakers of the app translations (Arabic, English) and of the Arabic and Moroccan Darija READMEs.
+- Android version (APK), under study, for stronger protection of the app.
+- Review by native speakers of the app's Arabic and English translations, and of the Arabic and Moroccan Darija READMEs.
 - Confirmation of the legal points listed above.
 
 ---
