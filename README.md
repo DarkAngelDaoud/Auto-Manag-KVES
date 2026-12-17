@@ -2,9 +2,9 @@
 
 # Auto Manag KVES
 
-Le gestionnaire de poche de l'auto-entrepreneur marocain : clients, factures PDF, encaissements, dépenses, déclarations et simulateur d'impôt, **hors ligne**, **chiffré** et **sans compte**.
+Le gestionnaire de poche de l'auto-entrepreneur marocain : clients, devis et factures PDF, encaissements, dépenses, déclarations et simulateur d'impôt, **hors ligne**, **chiffré** et **sans compte**.
 
-Version 2.1.91 · © KVES · Application web installable (PWA) · Toutes tes données restent sur ton téléphone
+Version 2.1 ([nouveautés](MISE-A-JOUR.txt)) · © KVES · Application web installable (PWA) · Toutes tes données restent sur ton téléphone
 
 **Langues du README :** Français · [English](README.en.md) · [العربية](README.ar.md) · [Darija](README.darija.md)
 
@@ -18,7 +18,8 @@ Version 2.1.91 · © KVES · Application web installable (PWA) · Toutes tes don
 - **Hors ligne** : après la première ouverture, tout fonctionne sans internet.
 - **Chiffré** : tes données sont toujours chiffrées (AES-256) ; le mot de passe maître est facultatif (tu peux l'activer ou le désactiver dans Plus > Sécurité) et une clé de récupération protège tes sauvegardes. Aucun compte, aucune publicité, aucun suivi, aucun envoi de données.
 - **Pensé pour le régime auto-entrepreneur marocain** : plafond annuel, impôt de 1 % ou 0,5 %, échéances des déclarations, droit complémentaire, règles de retard.
-- **Trois langues** : français, English, العربية (écriture de droite à gauche).
+- **Quatre langues** : français, English, العربية (écriture de droite à gauche), darija.
+- **Deux appareils** : synchronisation directe par QR code, sans serveur.
 
 ## À quoi ça sert
 
@@ -27,9 +28,11 @@ Version 2.1.91 · © KVES · Application web installable (PWA) · Toutes tes don
 | Je ne sais pas où j'en suis du plafond annuel | Une jauge sur l'accueil et une alerte à 80 % |
 | J'oublie mes échéances de déclaration | Échéances (30 avril, 31 juillet, 31 octobre, 31 janvier), rappels et suivi « à déclarer, déclaré, payé » |
 | Mes factures ne sont pas propres | Factures PDF numérotées automatiquement (AAAA-001), total en lettres, mentions légales, logo, échéance de paiement |
+| Je prépare des offres et je cours après les paiements | Devis transformables en facture, avoirs, factures récurrentes, relances des impayés |
 | Je ne sais pas combien je dois payer | Impôt estimé par trimestre, simulateur impôt + cotisation et prix minimum à facturer |
 | Je perds la trace de mes encaissements et dépenses | Encaissements liés aux factures, dépenses par catégorie, résultat réel, annulation tracée (rien n'est supprimé en cachette) |
 | Je crains de perdre mes données | Sauvegarde chiffrée en fichier, copies automatiques (8 dernières, avant chaque mise à jour), sauvegarde automatique dans un dossier sur ordinateur, contrôle de santé du coffre |
+| J'utilise un téléphone et un ordinateur | Synchronisation chiffrée entre deux appareils sur le même réseau, avec code de vérification (Plus > Synchroniser avec un autre appareil) |
 | Je veux être sûr que l'application n'a pas été modifiée | Signature numérique vérifiable dans l'application |
 
 **Pour qui ?** Un auto-entrepreneur marocain (services, et commerce selon les règles de l'application) qui veut tenir sa gestion lui-même, simplement.
@@ -114,22 +117,24 @@ Limite honnête : la signature prouve l'origine et détecte toute modification ;
 
 Les règles sont dans l'application (Plus > Règles légales) avec leur source, et modifiables si la loi change : loi 114-13 (statut de l'auto-entrepreneur), Code général des impôts (art. 73, 82 bis, 184, 208), décret 2-21-928 (droit complémentaire et cotisation sociale), loi 98-15.
 
-**Encore à confirmer auprès de ton guichet ou de ton comptable :** l'obligation de l'ICE du client sur les factures, le cumul de deux catégories d'activité, la façon dont la tranche de droit complémentaire est retenue en cours d'année (le simulateur fait une estimation), l'arrêté fixant la majoration de 1 % par mois, et les montants exacts de cotisation. Les traductions anglaise et arabe sont à faire relire avant diffusion publique (Plus > Relecture des traductions exporte un CSV).
+**Encore à confirmer auprès de ton guichet ou de ton comptable :** l'obligation de l'ICE du client sur les factures, le cumul de deux catégories d'activité, la façon dont la tranche de droit complémentaire est retenue en cours d'année (le simulateur fait une estimation), l'arrêté fixant la majoration de 1 % par mois, et les montants exacts de cotisation. La traduction en darija a été relue par un locuteur natif ; les traductions anglaise et arabe restent à faire relire.
 
 ---
 
 ## Pour le développeur
 
-Application web statique : HTML, CSS et JavaScript, sans bibliothèque ni outil de compilation.
+Application web statique : HTML, CSS et JavaScript, sans outil de compilation. Une seule bibliothèque, embarquée : jsQR (lecture des QR codes).
 
 | Fichier | Rôle |
 |---|---|
 | `index.html` | Page unique et barre de navigation |
 | `app-noyau.js`, `app-vues.js`, `app-factures.js`, `app-declarations.js`, `app-depenses.js`, `app-encaissements.js`, `app-reglages.js`, `app-maj.js` | Logique, par domaine |
 | `securite.js` | Chiffrement et coffre |
-| `donnees.js` | Version et règles légales (avec sources) |
-| `langues.js`, `lang-en.js`, `lang-ar.js` | Textes en français (référence), anglais, arabe |
-| `pdf.js` | Factures et récapitulatifs PDF |
+| `donnees.js`, `regles-2026.js`, `regles-2027.js` | Version et règles légales par année (avec sources) |
+| `langues.js`, `lang-en.js`, `lang-ar.js`, `lang-ary.js` | Textes en français (référence), anglais, arabe, darija |
+| `aide.js`, `aide-en.js`, `aide-ar.js`, `aide-ary.js` | Mode d'emploi intégré |
+| `synchro.js`, `qr.js`, `jsqr.js` | Synchronisation entre deux appareils, QR codes |
+| `pdf.js` | Factures, devis, avoirs et récapitulatifs PDF |
 | `signature.js`, `kves-automanag-cle-publique.txt`, `SIGNATURE-KVES.txt`, `SIGNATURE-KVES.sig` | Vérification de la signature |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | Fonctionnement hors ligne et installation |
 | `outils/` | Contrôle de la signature (`verifier.js`), liste des empreintes (`manifeste.js`) |
@@ -144,6 +149,7 @@ Le détail est dans [ARCHITECTURE.md](ARCHITECTURE.md). Tests : `cd tests && npm
 
 | Version | Apports |
 |---|---|
+| 2.1 | Devis, avoirs, relances, factures récurrentes ; règles légales par année ; mot de passe facultatif ; mode d'emploi intégré ; darija ; copies automatiques ; synchronisation entre deux appareils |
 | 2.0 | Signature numérique KVES (Ed25519) vérifiable dans l'application, mises à jour mal signées refusées |
 | 1.8 | Visuel moderne et aéré, sécurité renforcée (politique stricte, délai après échecs), relecture des traductions |
 | 1.7 | Conformité : règles de retard (CGI), droit complémentaire, cotisation sociale, simulateur, santé du coffre, alertes de radiation, déclaration mensuelle ou trimestrielle |
@@ -159,8 +165,8 @@ Historique complet : [MISE-A-JOUR.txt](MISE-A-JOUR.txt).
 
 ## Feuille de route
 
-- Version Android (APK) pour une protection de l'application plus forte.
-- Relecture par une personne de langue maternelle des traductions de l'application (arabe, anglais) et des README en arabe et en darija.
+- Version Android (APK), à l'étude, pour une protection de l'application plus forte.
+- Relecture par une personne de langue maternelle des traductions de l'application en arabe et en anglais, et des README en arabe et en darija.
 - Confirmation des points légaux listés ci-dessus.
 
 ---

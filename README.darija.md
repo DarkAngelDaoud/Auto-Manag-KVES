@@ -4,23 +4,24 @@
 
 L-application dyal jib l-moqawil dhati (auto-entrepreneur) f l-Maghrib: l-clients, l-factures PDF, l-flous li dkhlo, l-masarif, d-déclarations w simulateur dyal l-impôt. **Bla internet**, **mchaffra** w **bla compte**.
 
-Version 2.1.53 · © KVES · Application web li kat t-installa (PWA) · Kol l-données dyalek kat-bqa f telephone dyalek
+Version 2.1 ([l-jdid, b l-français](MISE-A-JOUR.txt)) · © KVES · Application web li kat t-installa (PWA) · Kol l-données dyalek kat-bqa f telephone dyalek
 
 **Lghat dyal had l-README:** [Français](README.md) · [English](README.en.md) · [العربية](README.ar.md) · Darija
 
 > **Tanbih:** had t-tarjama l-darija (b l-harf latini) khassha t-t9ra men chi wahed li kay-hdar darija mzyan 9bel ma tn-chr l-l-3amm.
 
 <p align="center"><img src="docs/captures.jpg" alt="Accueil, factures, échéances w simulateur" width="100%"></p>
-<p align="center"><i>Captures b données dyal tjriba. L-application nit-ha kayna b l-français, English w l-3arbia (mashi b d-darija); l-écrans li kayn hna b l-français.</i></p>
+<p align="center"><i>Captures b données dyal tjriba. L-application kayna b l-français, English, l-3arbia w d-darija; l-écrans li kayn hna b l-français.</i></p>
 
 ---
 
 ## Bl-ikhtissar
 
 - **Bla internet**: men be3d l-ftiha l-oula, kolchi kaykhdem bla connexion.
-- **Mchaffra**: l-données dyalek m7miyin b mot de passe principal (AES-256) w clé de récupération. Bla compte, bla pub, bla suivi, w walou ma-kayt-sift.
+- **Mchaffra**: l-données dyalek dima mchaffrin (AES-256); l-mot de passe principal ikhtiyari (Plus > Sécurité) w clé de récupération kat-7mi l-sauvegardes dyalek. Bla compte, bla pub, bla suivi, w walou ma-kayt-sift.
 - **M9ad l-système dyal l-moqawil dhati f l-Maghrib**: plafond sanawi, impôt 1 % wla 0,5 %, l-mawa3id dyal d-déclarations, droit complémentaire, qawa3id dyal t-ta2khir.
-- **Tlata dyal l-lghat**: français, English, العربية (men limin l-lissar).
+- **Reb3a dyal l-lghat**: français, English, العربية (men limin l-lissar), darija.
+- **Jouj appareils**: synchronisation direct b QR code, bla serveur.
 
 ## 3la 9bel ach kat-khdem
 
@@ -29,9 +30,11 @@ Version 2.1.53 · © KVES · Application web li kat t-installa (PWA) · Kol l-do
 | Ma-3rfch fin wsalt men l-plafond sanawi | Jauge f s-safha r-ra2isiya w tanbih f 80 % |
 | Kan-nsa l-mawa3id dyal d-déclarations | Mawa3id (30 avril, 31 juillet, 31 octobre, 31 janvier), tadkirat w suivi « à déclarer, déclaré, payé » |
 | L-factures dyali ma-mrtbinch | Factures PDF m-raqmin b-l-automatique (2026-001), l-montant b l-7oruf, l-mentions légales, logo, mi3ad d-dfi3 |
+| Kan-sift l-devis w kan-tsenna l-flous | Devis kay-welli facture, avoirs, factures récurrentes, tadkirat dyal l-factures li ma-tkhelssouch |
 | Ma-3rfch 9ed-ach ghadi nkhlless | Impôt estimé l-kol trimestre, simulateur impôt + cotisation w l-prix minimum li khass tfaktrer |
 | Kan-dayya3 t-tatabbo3 dyal l-flous li dkhlo w l-masarif | Encaissements mrtabtin b l-factures, masarif 7asab l-catégorie, résultat réel, annulation b athar (walou ma-kay-tms7 b-khfya) |
-| Kan-khaf n-dayya3 l-données dyali | Sauvegarde mchaffra f fichier, copie de secours automatique, fa7s dyal s-salama dyal l-coffre |
+| Kan-khaf n-dayya3 l-données dyali | Sauvegarde mchaffra f fichier, copies automatiques (akhir 8, w 9bel kol mise à jour), fa7s dyal s-salama dyal l-coffre |
+| Kan-khdem b telephone w ordinateur | Synchronisation mchaffra bin jouj appareils f nefs réseau, m3a code dyal t-ta2kid |
 | Bghit n-t2akkad belli l-application ma-t-bddlatch | Signature numérique kat-t-t7a9a9 mn dakhel l-application |
 
 **L-chkoun?** Moqawil dhati maghribi bgha y-dabbar chghlo b-rasso w b-bssata.
@@ -64,7 +67,7 @@ T-installa merra wa7da, m3a internet. L-3onwan dyal l-application:
 ## Kifach tkhdem biha
 
 **1. L-ftiha l-oula (3 d9ayeq)**
-- Dir **mot de passe principal** (12 7rf 3la l-a9al, w mo2achir dyal l-9owwa kay3awnek).
+- Dghet 3la « Commencer »: ma-kay-t-tlabch mot de passe f l-bdaya. Ila bghiti, t9der t-dir **mot de passe principal** (12 7rf 3la l-a9al), daba wla men be3d f Plus > Sécurité.
 - **Kteb clé de récupération** w khelliha b3ida 3la telephone: hiya l-7all l-wa7id ila nsiti mot de passe.
 - F **Plus**, 3emmer **Mon entreprise** (smia, ICE, l-3onwan) w **l-activité** dyalek. Imkn lik t-jerreb 9bel b **données d'exemple** (Plus > Données d'exemple) w tms7ha b dghta wa7da.
 
@@ -86,7 +89,7 @@ T-installa merra wa7da, m3a internet. L-3onwan dyal l-application:
 
 | L-7imaya | T-tafasil |
 |---|---|
-| T-tachfir | Mot de passe principal, PBKDF2 (600 000 itérations), AES-256-GCM |
+| T-tachfir | Mot de passe principal ikhtiyari (PBKDF2, 600 000 itérations) wla clé dyal l-appareil, AES-256-GCM |
 | L-9ofl | Automatique men be3d 5 d9ayeq bla nachat; f l-arrière-plan: f l-7in, 1 min wla 5 min (7sab l-ikhtiyar dyalek) |
 | Nsiti mot de passe | Clé de récupération; bla mot de passe w bla clé, l-données ma-katt-rj3ch |
 | Mo7awalat mkarrara | Men be3d 5 dyal l-fchal, l-mouda kat-tzid m3a kol fchal jdid |
@@ -114,13 +117,13 @@ Kol fichier mon-char 3ndo l-empreinte SHA-256 dyalo f `SIGNATURE-KVES.txt`, w mo
 
 L-qawa3id kaynin f l-application (Plus > Règles légales) m3a l-masdar dyalhom, w t9der t-bddlhom ila t-bddel l-9anoun: loi 114-13 (statut dyal l-moqawil dhati), Code général des impôts (art. 73, 82 bis, 184, 208), décret 2-21-928 (droit complémentaire w cotisation sociale), loi 98-15.
 
-**Mazal khassk t-t2akkad menhom 3and l-guichet wla l-comptable:** wach ICE dyal l-client ijbari f l-factures, jam3 jouj dyal l-catégories dyal l-activité, kifach kat-t-qta3 tranche dyal droit complémentaire f 3am (s-simulateur kay3ti ta9dir), l-arrêté li kay-7added 1 % f ch-chhar, w l-mabalegh d-da9i9a dyal l-cotisation. T-tarjamat l-englizia w l-3arabia khasshom murajaa 9bel n-nachr l-l-3amm (Plus > Relecture des traductions kay-sdder CSV).
+**Mazal khassk t-t2akkad menhom 3and l-guichet wla l-comptable:** wach ICE dyal l-client ijbari f l-factures, jam3 jouj dyal l-catégories dyal l-activité, kifach kat-t-qta3 tranche dyal droit complémentaire f 3am (s-simulateur kay3ti ta9dir), l-arrêté li kay-7added 1 % f ch-chhar, w l-mabalegh d-da9i9a dyal l-cotisation. T-tarjama d-darija dyal l-application raj3ha wahed li kay-hdar darija mn s-sghor; l-englizia w l-3arabia mazal khasshom murajaa.
 
 ---
 
 ## L-l-mtawwrin
 
-Application web statique: HTML, CSS w JavaScript, bla bibliothèque w bla outil de compilation. L-jadwal dyal l-fichiers f [README.md](README.md) (b l-français) w [ARCHITECTURE.md](ARCHITECTURE.md).
+Application web statique: HTML, CSS w JavaScript, bla outil de compilation, w bibliothèque wa7da f l-dakhel: jsQR (9raya dyal QR codes). L-jadwal dyal l-fichiers f [README.md](README.md) (b l-français) w [ARCHITECTURE.md](ARCHITECTURE.md).
 
 L-tests: `cd tests && npm ci && npx playwright install chromium && node run.js` (GitHub kay-chghelhom f kol envoi). Ma-tdir 7atta mra clé privée, sauvegarde wla clé de récupération f had d-dépôt public.
 
@@ -128,6 +131,7 @@ L-tests: `cd tests && npm ci && npx playwright install chromium && node run.js` 
 
 | Version | Ach jab |
 |---|---|
+| 2.1 | Devis, avoirs, tadkirat, factures récurrentes; qawa3id qanouniya 7asab l-3am; mot de passe ikhtiyari; mode d'emploi; darija; copies automatiques; synchronisation bin jouj appareils |
 | 2.0 | Signature numérique KVES (Ed25519) kat-t-t7a9a9 f l-application, w l-mises à jour b signature ghalta kat-t-rfed |
 | 1.8 | Chakl 3asri w mrih, sécurité aqwa, murajaa dyal t-tarjamat |
 | 1.7 | Conformité: qawa3id dyal t-ta2khir, droit complémentaire, cotisation sociale, simulateur, salama dyal l-coffre, tanbihat dyal radiation, déclaration chahriya wla trimestrielle |
