@@ -320,7 +320,7 @@ const iosWeb=()=>{try{return(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navi
 const healthNotes=()=>{const o=[],r=integ();if(sigRes&&['badsig','tampered','missing'].includes(sigRes.state))o.push(`<div class="note bad" role="alert">${t('sg.home')}</div>`);if(iosWeb())o.push(`<div class="note warn" role="status">${t('ios.hint')}</div>`);if(r.length)o.push(`<button type="button" class="note warn notego" id="hlgo">${t('hl.home',r.length)}</button>`);if(vaultBytes>SIZE_WARN)o.push(`<div class="note warn" role="status">${t('hl.big',fmtBytes(vaultBytes))}</div>`);if(dirState==='prompt')o.push(`<div class="note warn" role="status">${t('dir.paused',esc(dirName))}<button class="sec mt8" id="dirgo">${t('dir.resume')}</button></div>`);return o.join('')};
 async function dirResume(){const h=await dirGet();if(h&&await dirPerm(h,true)){dirState='on';await dirWrite(h).catch(()=>{})}return dirState==='on'}
 
-async function wipeAll(keep){const run=async()=>{await kvClear();try{localStorage.removeItem('amk.pwn')}catch{}if(!keep)try{['amk.theme','amk.lang','amk.rstlink','amk.fail'].forEach(k=>localStorage.removeItem(k))}catch{}};
+async function wipeAll(keep){const run=async()=>{await kvClear();try{localStorage.removeItem('amk.pwn')}catch{}if(!keep)try{['amk.theme','amk.lang','amk.rstlink','amk.fail','amk.fete'].forEach(k=>localStorage.removeItem(k))}catch{}};
  if(navigator.locks)await navigator.locks.request('amk-vault',run);else await run();
  dek=null;db=null;vault=null;clearTimeout(lockTimer);location.reload()}
 const lockBk=()=>{try{const v=+localStorage.getItem('amk.bkd');if(!v)return'';const d=Math.floor((Date.now()-v)/DAY);return bkNote({days:d,never:false},false)}catch{return''}};
