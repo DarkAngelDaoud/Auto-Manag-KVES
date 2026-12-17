@@ -55,7 +55,7 @@ if(hasTool){
  got.length=0;await P.fill('#sp','mauvaise-phrase-xx');await P.click('#sig');await until(P,()=>document.querySelector('#ms').textContent.length>0,null,{timeout:20000});await P.waitForTimeout(500);
  T('outil : mauvaise phrase secrète refusée, aucun fichier créé',/Échec/.test(await P.textContent('#ms'))&&got.length===0);
  await P.fill('#sp','Phrase-secrete-A1');await P.click('#sig');await until(P,()=>/Signature créée/.test(document.querySelector('#ms').textContent),null,{timeout:20000});await P.waitForTimeout(600);
- T('outil : signe la liste de la version et indique le numéro de version',got.includes('SIGNATURE-KVES.sig')&&new RegExp('version '+C.version().replace(/\./g,'\\.')).test(await P.textContent('#ms')));
+T('outil : signe la liste de la version et indique le numéro de version',got.includes('SIGNATURE-KVES.sig')&&(await P.textContent('#ms')).includes('version '+C.version())); 
  fs.copyFileSync(path.join(dir,'SIGNATURE-KVES.sig'),path.join(B,'SIGNATURE-KVES.sig'));
  T("la signature faite par l'outil est acceptée par verifier.js (Node)",node(B,'verifier.js').code===0);
  // garde-fous
