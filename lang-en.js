@@ -887,6 +887,7 @@ LANGS.en={
 "dc.f.zero": "If the tax is 0 DH, the period is marked paid directly.",
 "dc.e.early": "The declaration is made after the end of the period (after {0}).",
 "dc.e.order": "Payment cannot come before the declaration.",
+"dc.lateN": "{0} overdue declarations",
 "dc.late": "Declaration {0} {1} is late: declare without waiting.",
 
 "dc.recap": "QUARTERLY SUMMARY",

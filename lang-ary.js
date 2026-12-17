@@ -683,6 +683,7 @@ LANGS.ary={
 "dc.f.zero": "Ila kan l-impôt 0 DH, l-moudda kat3lem mkhllsa mobachara.",
 "dc.e.early": "D-déclaration katkoun men ba3d nihayat l-moudda (men ba3d {0}).",
 "dc.e.order": "L-khlass ma yji9ch qbel d-déclaration.",
+"dc.lateN": "{0} déclarations mt2akhrin",
 "dc.late": "Déclaration {0} {1} mt2akhra: dirha db bla ma tssenna.",
 "dc.recap": "MOLAKHKHAS TRIMESTRI",
 "dc.disc": "Wathiqa tawjihiya mn Auto Manag KVES: tssenna menha f rn.ae.gov.ma.",

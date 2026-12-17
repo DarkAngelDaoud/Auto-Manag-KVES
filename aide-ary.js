@@ -3,11 +3,11 @@ window.AIDE_T=window.AIDE_T||{};
 window.AIDE_T.ary=[
 ["L-Ra2issiya","Nadra 3amma. Les cartes kayban ghir ila 3andhom chi haja ykhabrouk biha.",[
 ["L-qefl (foq l-limen)","Kayqfel t-tatbiq f-ssa3, khassek tkteb l-mot de passe men jdid. Ila l-mot de passe mwa9af, kayhel Sécurité bach y-9tarah 3lik wa7ed."],
-["Ḥalqa «Plafond sanawi · services»","Chiffre d'affaires lli t-t7assel had l-3am 3la l-plafond dyalek, m3a lli b9a w 3atabat t-tanbih. Kayban 2e mi9yas «commerce» ila 3andek activité tijariya."],
+["Mi9yas «Plafond sanawi · services»","Chiffre d'affaires lli t-t7assel had l-3am 3la l-plafond dyalek, m3a lli b9a w 3atabat t-tanbih (l-3alama). Kay-welli limouni f t-tanbih w 7mer ila fat l-plafond. Kayban 2e mi9yas «commerce» ila 3andek activité tijariya."],
 ["+ Encaissement","Raccourci bach tsejjel flous lli jawbouk."],
 ["Carte «Prochaine échéance»","L-fatra lli khassek tsarreh biha, l-ajal (kaytferr l l-nhar l-khedma lli morah ila jat f week-end wla 3ṭla rasmiya tabita), l-iyam lli b9aw, nhar t-tanbih w tadkir: sarreh hta b 0 DH wlla katkhelles ghrama."],
-["Carte «À déclarer»","Chiffre d'affaires lli t-t7assel f l-fatra w l-impôt lli m9addar."],
-["Mulahazat dyal l-qawa3id w l-khlass","Chhal l-qawanin mjaddin, iqtirah t-tahdith, fouhoussat qbel t-tasrih, tadkir b l-khlass (l-ajal, morah t-ta'khir w l-ghrama)."],
+["Chiffre d'affaires, Impôt estimé","F l-carte «Prochaine échéance»: l-mabalegh dyal l-fatra lli khassek tsarreh biha."],
+["Mulahazat dyal l-qawa3id w l-khlass","Chhal l-qawanin mjaddin, iqtirah t-tahdith, fouhoussat qbel t-tasrih, tadkir b l-khlass (l-ajal, morah t-ta'khir w l-ghrama). Les déclarations mt2akhrin kay-t-jem3o f ster wa7ed kay-7ell Déclarations."],
 ["Carte «Résultat»","Kayban ila 3andek dépenses: lli t-t7assel, lli tsrref w n-natija l-7a9i9iya dyal l-3am."],
 ["Carte «Devis à suivre» + Voir les devis","Devis lli mazal ma tjaweb 3lihom wla khassek t3awd tdkkerhom; z-zorr kayfte7 lista dyal d-devis."],
 ["Carte «À facturer» + Préparer la facture","Les factures répétitives lli jat l-wa9t dyalhom; z-zorr kayfte7 l-facture m3emra men 9bel, walou kayt9ayyed bla ma tdghet."],

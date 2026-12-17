@@ -3,11 +3,11 @@
 window.AIDE=[
 {k:['home:'],t:'Accueil',p:"Ta vue d'ensemble. Les cartes ne s'affichent que si elles ont quelque chose à dire.",b:[
 ['Cadenas (en haut à droite)',"Verrouille l'appli tout de suite ; il faudra retaper ton mot de passe. Si le mot de passe est désactivé, il ouvre Sécurité pour t'en proposer un."],
-['Anneau « Plafond annuel · services »',"Chiffre d'affaires encaissé de l'année sur ton plafond, avec ce qu'il reste et ton seuil d'alerte. Une 2e jauge « commerce » apparaît si tu as une activité commerciale."],
+['Jauge « Plafond annuel · services »',"Chiffre d'affaires encaissé de l'année sur ton plafond, avec ce qu'il reste et ton seuil d'alerte (le repère). Elle passe à l'orange dès l'alerte, au rouge au-delà du plafond. Une 2e jauge « commerce » apparaît si tu as une activité commerciale."],
 ['+ Encaissement',"Raccourci pour enregistrer un paiement reçu."],
 ['Carte « Prochaine échéance »',"Période à déclarer, date limite (reportée au premier jour ouvrable suivant si elle tombe un week-end ou un jour férié fixe), jours restants, date de l'alerte et rappel : à déclarer même à 0 DH sinon pénalité."],
-['Carte « À déclarer »',"Chiffre d'affaires encaissé de la période et impôt estimé."],
-['Notes de règles et de paiement',"Fraîcheur des règles légales, proposition de mise à jour, contrôles avant déclaration, rappel du paiement à faire (date limite, puis retard et pénalité)."],
+['Chiffre d\'affaires encaissé, Impôt estimé',"Dans la carte « Prochaine échéance » : montants de la période à déclarer."],
+['Notes de règles et de paiement',"Fraîcheur des règles légales, proposition de mise à jour, contrôles avant déclaration, rappel du paiement à faire (date limite, puis retard et pénalité). Plusieurs déclarations en retard sont réunies sur une ligne qui ouvre Déclarations."],
 ['Carte « Résultat »',"Apparaît si tu as des dépenses : encaissé, dépensé et résultat réel de l'année."],
 ['Carte « Devis à suivre » + Voir les devis',"Devis en attente ou à relancer ; le bouton ouvre la liste des devis."],
 ['Carte « À facturer » + Préparer la facture',"Factures récurrentes arrivées à échéance ; le bouton ouvre la facture préremplie, rien n'est émis sans ton clic."],
@@ -108,7 +108,7 @@ window.AIDE=[
 ['Carte Retard',"Impôt dû, date d'échéance, date de dépôt et date de paiement : calcule les pénalités du CGI (art. 184 et 208-I)."]]},
 {k:['more:loi','more:regles'],t:'Règles légales',p:"Un seul écran : en haut tes réglages de calcul, en dessous les références légales (sources et vérification). « Modifiables si la loi change. À vérifier sur rn.ae.gov.ma. »",b:[
 ['Périodicité de déclaration',"Trimestrielle ou mensuelle, option choisie à l'inscription ; ne la change que si tu l'as changée sur le portail."],['Mon activité principale (cumul)',"Sert au plafond global de cumul."],
-['Impôt sur les services (%) / Impôt commerce, industrie, artisanat (%)',"Les taux utilisés dans les calculs."],['Plafond annuel services / commerce (DH)',"Les plafonds de chiffre d'affaires."],['Alerte plafond (%)',"Seuil à partir duquel l'anneau de l'Accueil passe à l'alerte."],
+['Impôt sur les services (%) / Impôt commerce, industrie, artisanat (%)',"Les taux utilisés dans les calculs."],['Plafond annuel services / commerce (DH)',"Les plafonds de chiffre d'affaires."],['Alerte plafond (%)',"Seuil à partir duquel la jauge de l'Accueil passe à l'alerte."],
 ['Seuil par client (DH), Retenue sur le surplus (%)',"Règle des clients dépassant le seuil annuel."],['Pénalité sans déclaration (DH)',"Montant rappelé pour une déclaration à 0 non faite."],['Alerte avant échéance (jours)',"Combien de jours avant la date limite l'alerte se déclenche."],
 ['Plafond global services + commerce (DH)',"0 = aucun."],['Enregistrer',"Applique les valeurs ; les années passées gardent celles qui s'y appliquaient."],
 ['Fraîcheur et proposition de mise à jour',"Date de dernière vérification des règles intégrées ; quand un fichier signé d'une nouvelle année est disponible : « Appliquer ces valeurs » ou « Garder mes valeurs »."],
