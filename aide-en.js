@@ -3,11 +3,11 @@ window.AIDE_T=window.AIDE_T||{};
 window.AIDE_T.en=[
 ["Home","Your overview. Cards only appear when they have something to say.",[
 ["Padlock (top right)","Locks the app right away; you will have to type your password again. If the password is turned off, it opens Security to offer you one."],
-["Ring “Annual ceiling · services”","Revenue collected this year against your ceiling, with what is left and your alert threshold. A second “trade” gauge appears if you have a trading activity."],
+["Gauge “Annual ceiling · services”","Revenue collected this year against your ceiling, with what is left and your alert threshold (the mark). It turns orange at the alert and red above the ceiling. A second “trade” gauge appears if you have a trading activity."],
 ["+ Collection","Shortcut to record a payment received."],
 ["“Next deadline” card","Period to declare, deadline (moved to the next working day if it falls on a weekend or a fixed public holiday), days left, alert date and a reminder: declare even at 0 DH or you get a penalty."],
-["“To declare” card","Revenue collected in the period and estimated tax."],
-["Rule and payment notes","How up to date the legal rules are, update proposal, checks before declaring, reminder of the payment due (deadline, then delay and penalty)."],
+["Revenue collected, Estimated tax","In the “Next deadline” card: amounts for the period to declare."],
+["Rule and payment notes","How up to date the legal rules are, update proposal, checks before declaring, reminder of the payment due (deadline, then delay and penalty). Several overdue declarations are grouped on one line that opens Declarations."],
 ["“Result” card","Appears if you have expenses: collected, spent and real result for the year."],
 ["“Quotes to follow” card + See quotes","Quotes waiting or to chase; the button opens the quotes list."],
 ["“To invoice” card + Prepare the invoice","Recurring invoices that are due; the button opens the pre-filled invoice, nothing is issued without your click."],
@@ -107,7 +107,7 @@ null,
 ["Late card","Tax due, due date, filing date and payment date: computes CGI penalties (art. 184 and 208-I)."]]],
 ["Legal rules","One screen: your calculation settings on top, the legal references (sources and verification) below. “Editable if the law changes. Check on rn.ae.gov.ma.”",[
 ["Declaration frequency","Quarterly or monthly, option chosen at registration; change it only if you changed it on the portal."],["My main activity (cumulation)","Used for the global cumulation ceiling."],
-["Services tax (%) / Trade, industry, craft tax (%)","The rates used in calculations."],["Annual ceiling services / trade (DH)","Revenue ceilings."],["Ceiling alert (%)","Threshold from which the Home ring turns to alert."],
+["Services tax (%) / Trade, industry, craft tax (%)","The rates used in calculations."],["Annual ceiling services / trade (DH)","Revenue ceilings."],["Ceiling alert (%)","Threshold from which the Home gauge turns to alert."],
 ["Per-client threshold (DH), Withholding on excess (%)","Rule for clients exceeding the annual threshold."],["Penalty for no declaration (DH)","Amount reminded for a missed 0 declaration."],["Alert before deadline (days)","How many days before the deadline the alert triggers."],
 ["Global ceiling services + trade (DH)","0 = none."],["Save","Applies the values; past years keep those that applied to them."],
 ["Freshness and update proposal","Date of last check of built-in rules; when a signed file for a new year is available: “Apply these values” or “Keep my values”."],
