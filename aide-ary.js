@@ -63,7 +63,8 @@ window.AIDE_T.ary=[
 ["Fiche avoir","9ira2at avoir.",[["Ouvrir la facture d'origine","Kayrja3 l l-facture lli tsse77at."],["Annuler cet avoir","Mn b3d ta2kid, kayb9a dayr, mchtoub «ANNULÉE», w lli b9a khassek tkhlless f l-facture kayrja3."],["PDF / Imprimer / Partager","Bhal l-facture."]]],
 ["Les échéances","L-ajal dyal t-tasrihat dyalek l-hadi s-sana. J-jomla tehet l-3onwan kat9ul qbel chhal men nhar men l-ajal kayt-activa t-tanbih.",[
 ["Lista dyal l-fatrat","Kol trimestre (T1 l T4) wla chhar m3a l-ajal dyalo, mtferr l l-nhar l-khedma lli morah ila jat f week-end wla 3ṭla rasmiya tabita. L-a3yad d-diniya lli kat-tbeddel ma kaya3rfhomch t-tatbiq: chouf l-calendrier rasmi."],
-["Mouraqabat t-tasrihat","Kayfte7 l-ecran dyal Déclarations bach t3alem kol fatra déclarée w morah payée."]]],
+["Mouraqabat t-tasrihat","Kayfte7 l-ecran dyal Déclarations bach t3alem kol fatra déclarée w morah payée."],
+["Tadkir b les échéances","Ikhtiyari. Notification kat-nebbhek f s-simana lli qbel, nhar qbel w f nafs n-nhar, bla mablagh w bla smiya dyal client. T-telephone kay-khtar l-we9t w y9der y-fewwet chi tadkir: «Zid f l-calendrier dyali» a7sen."]]],
 ["Plus","Menu dyal kolchi lli b9a, f jama3at.",[
 ["Gestion","Encaissements, Dépenses, Déclarations, Exports, Mon année."],["Mon activité","Mon entreprise, Activités, Prestations enregistrées, Factures récurrentes, Mode d'emploi (kayfte7 had l-mosa3ada)."],
 ["Outils w règles","Simulateur impôt + cotisation, Règles légales (réglages w masadir mjtam3in)."],["Réglages","Affichage, Sécurité, Sauvegarde, Verrouiller maintenant."],

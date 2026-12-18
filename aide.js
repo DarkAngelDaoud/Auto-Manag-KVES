@@ -63,7 +63,8 @@ window.AIDE=[
 {k:['inv:afiche'],t:'Fiche avoir',p:"Lecture d'un avoir.",b:[['Ouvrir la facture d\'origine',"Retourne à la facture corrigée."],['Annuler cet avoir',"Après confirmation, il reste visible, barré « ANNULÉE », et le reste à payer de la facture est rétabli."],['PDF / Imprimer / Partager',"Comme pour une facture."]]},
 {k:['ech:'],t:'Échéances',p:"Les dates limites de tes déclarations pour l'année. La phrase sous le titre rappelle combien de jours avant l'échéance l'alerte se déclenche.",b:[
 ['Liste des périodes',"Chaque trimestre (T1 à T4) ou mois avec sa date limite, reportée au premier jour ouvrable suivant si elle tombe un week-end ou un jour férié fixe. Les fêtes religieuses variables ne sont pas connues de l'appli : vérifie le calendrier officiel."],
-['Suivi des déclarations',"Ouvre l'écran Déclarations pour marquer chaque période déclarée puis payée."]]},
+['Suivi des déclarations',"Ouvre l'écran Déclarations pour marquer chaque période déclarée puis payée."],
+["Rappel des échéances","Facultatif. Une notification prévient dans la semaine qui précède, la veille et le jour même, sans montant ni nom de client. Le téléphone choisit l'heure et peut sauter un rappel : « Ajouter à mon calendrier » est plus sûr."]]},
 {k:['more:'],t:'Plus',p:"Menu de tout le reste, en groupes.",b:[
 ['Gestion',"Encaissements, Dépenses, Déclarations, Exports, Mon année."],['Mon activité',"Mon entreprise, Activités, Prestations enregistrées, Factures récurrentes, Mode d'emploi (ouvre cette aide)."],
 ['Outils et règles',"Simulateur impôt + cotisation, Règles légales (réglages et sources réunis)."],['Réglages',"Affichage, Sécurité, Sauvegarde, Verrouiller maintenant."],

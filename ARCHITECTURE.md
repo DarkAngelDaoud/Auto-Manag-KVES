@@ -15,11 +15,12 @@ Application web hors ligne (PWA), sans dépendance chargée depuis Internet. Une
 | 8 | `fete.js`, `app-vues.js` | Décor de fête selon la date, accueil, clients, menu Plus |
 | 9 | `aide-en.js`, `aide-ar.js`, `aide-ary.js`, `aide.js` | Mode d'emploi (français dans `aide.js`, traductions dans `AIDE_T`) |
 | 10 | `app-factures.js`, `app-declarations.js`, `app-depenses.js`, `app-encaissements.js`, `app-reglages.js`, `app-maj.js` | Écrans par domaine, mises à jour et démarrage |
+| 11 | `raccourcis.js`, `rappel-echeance.js` | Raccourcis de l'icône et fichiers `.kves` ; rappel des échéances |
 
 Les règles par année (regles-AAAA.js) sont chargées au démarrage ; chaque fichier est listé dans SIGNATURE-KVES.txt et dans la liste du cache de sw.js.
 
 ## Données
-Coffre unique chiffré (PBKDF2 -> clé qui enveloppe une clé AES-256-GCM) dans IndexedDB `amk-v1-db`, clés `vault` et `vault.bak`. Montants en centimes. Seuls des réglages non sensibles sont dans localStorage (préfixe `amk.`).
+Coffre unique chiffré (PBKDF2 -> clé qui enveloppe une clé AES-256-GCM) dans IndexedDB `amk-v1-db`, clés `vault` et `vault.bak`. Montants en centimes. Seuls des réglages non sensibles sont dans localStorage (préfixe `amk.`). Si le rappel des échéances est activé, le cache `amk-rappel` contient les dates à venir et trois phrases générales, lues par sw.js ; ni montant, ni client.
 
 ## Écrans
 Chaque écran de Plus est une fonction dans l'objet `subs` (app-*.js), appelée par `nav('more','nom')`.
