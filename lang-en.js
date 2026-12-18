@@ -106,7 +106,7 @@ LANGS.en={
 "fete.t": "Holiday theme",
 "fete.oui": "Yes",
 "fete.non": "No",
-"fete.hint": "Home screen decoration until 10 January 2027. After that, the usual theme comes back by itself.",
+"fete.hint": "Decoration on the home screen and tabs until 10 January 2027. After that, the usual theme comes back by itself.",
 "fete.fin": "Happy holidays",
 "fete.an": "Happy New Year 2027",
 "aff.theme": "Theme",
