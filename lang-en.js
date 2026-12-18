@@ -102,6 +102,7 @@ LANGS.en={
 "more.demo": "Sample data",
 "more.upd": "Update to version {0}",
 "more.ver": "Auto Manag KVES · Version {0} · KVES",
+"racc.kves": "Backup loaded. Check it, then tap “Restore”: nothing is replaced before you confirm.",
 "fete.t": "Holiday theme",
 "fete.oui": "Yes",
 "fete.non": "No",

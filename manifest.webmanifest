@@ -1,1 +1,126 @@
-{"name":"Auto Manag KVES","short_name":"Auto Manag","description":"Gestion d'auto-entrepreneur hors ligne et chiffrée, par KVES","start_url":"./","scope":"./","display":"standalone","orientation":"any","lang":"fr","background_color":"#F4F7FA","theme_color":"#054571","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
+{
+ "name": "Auto Manag KVES",
+ "short_name": "Auto Manag",
+ "description": "Gestion d'auto-entrepreneur hors ligne et chiffrée, par KVES",
+ "id": "/Auto-Manag-KVES/",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "lang": "fr",
+ "dir": "ltr",
+ "categories": [
+  "finance",
+  "business",
+  "productivity"
+ ],
+ "background_color": "#EEF3F7",
+ "theme_color": "#054571",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Nouvel encaissement",
+   "short_name": "Encaissement",
+   "description": "Noter un paiement reçu",
+   "url": "./?raccourci=encaissement",
+   "icons": [
+    {
+     "src": "docs/raccourci-encaissement.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Nouvelle facture",
+   "short_name": "Facture",
+   "description": "Préparer une facture",
+   "url": "./?raccourci=facture",
+   "icons": [
+    {
+     "src": "docs/raccourci-facture.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Échéances",
+   "short_name": "Échéances",
+   "description": "Voir les dates limites de déclaration",
+   "url": "./?raccourci=echeances",
+   "icons": [
+    {
+     "src": "docs/raccourci-echeances.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "docs/installation-accueil.jpg",
+   "sizes": "780x1560",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Plafond annuel et prochaine échéance"
+  },
+  {
+   "src": "docs/installation-facture.jpg",
+   "sizes": "780x1560",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Facture PDF numérotée"
+  },
+  {
+   "src": "docs/installation-echeances.jpg",
+   "sizes": "780x1560",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Échéances de déclaration"
+  },
+  {
+   "src": "docs/installation-ordinateur.jpg",
+   "sizes": "1280x800",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "Auto Manag KVES sur ordinateur"
+  }
+ ],
+ "file_handlers": [
+  {
+   "action": "./",
+   "accept": {
+    "application/x-kves-sauvegarde": [
+     ".kves"
+    ]
+   }
+  }
+ ],
+ "launch_handler": {
+  "client_mode": [
+   "focus-existing",
+   "auto"
+  ]
+ }
+}
