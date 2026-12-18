@@ -8,10 +8,10 @@ const DBN='amk-v1-db';   // nom propre à cette application (évite tout conflit
 const openDb=name=>new Promise((res,rej)=>{const r=indexedDB.open(name,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('kv'))r.result.createObjectStore('kv')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('blocked'))});
 const idb=()=>openDb(DBN);
 const kvGet=async(k,name)=>{const d=await(name?openDb(name):idb());try{return await new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}finally{d.close()}};
-const kvSet=async(k,v)=>{const d=await idb();try{return await new Promise((res,rej)=>{const x=d.transaction('kv','readwrite');x.objectStore('kv').put(v,k);x.oncomplete=()=>res();x.onerror=()=>rej(x.error)})}finally{d.close()}};
+const kvSet=async(k,v)=>{const d=await idb();try{return await new Promise((res,rej)=>{const x=d.transaction('kv','readwrite');x.objectStore('kv').put(v,k);x.oncomplete=()=>res();x.onerror=x.onabort=()=>rej(x.error||new Error('abort'))})}finally{d.close()}};
 const kvClear=async()=>{await devDrop();await safeDrop();const d=await idb();try{return await new Promise((res,rej)=>{const x=d.transaction('kv','readwrite'),o=x.objectStore('kv');o.delete('vault');o.delete('vault.bak');x.oncomplete=()=>res();x.onerror=()=>rej(x.error);x.onabort=()=>rej(x.error)})}finally{d.close()}};
 const DEVN='amk-dev-v1',SAFEN='amk-safe-v1';
-const putIn=async(name,k,v)=>{const d=await openDb(name);try{await new Promise((res,rej)=>{const x=d.transaction('kv','readwrite');v===undefined?x.objectStore('kv').delete(k):x.objectStore('kv').put(v,k);x.oncomplete=()=>res();x.onerror=()=>rej(x.error)})}finally{d.close()}};
+const putIn=async(name,k,v)=>{const d=await openDb(name);try{await new Promise((res,rej)=>{const x=d.transaction('kv','readwrite');v===undefined?x.objectStore('kv').delete(k):x.objectStore('kv').put(v,k);x.oncomplete=()=>res();x.onerror=x.onabort=()=>rej(x.error||new Error('abort'))})}finally{d.close()}};
 const devPut=(k,v)=>putIn(DEVN,k,v);
 /* V2.1.88 : la clé d'appareil (mode sans mot de passe) a une copie dans la base de secours : si la sienne disparaît, elle est remise en place */
 const devKey=async create=>{let k=await kvGet('dk',DEVN);if(!k){try{k=await safeGet('dk');if(k)await devPut('dk',k)}catch{}}if(!k&&create){k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);await devPut('dk',k)}if(k)try{if(!await safeGet('dk'))await safePut('dk',k)}catch{}return k};
