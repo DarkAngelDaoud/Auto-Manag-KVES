@@ -15,7 +15,7 @@ Application web hors ligne (PWA), sans dépendance chargée depuis Internet. Une
 | 8 | `fete.js`, `app-vues.js` | Décor de fête selon la date, accueil, clients, menu Plus |
 | 9 | `aide-en.js`, `aide-ar.js`, `aide-ary.js`, `aide.js` | Mode d'emploi (français dans `aide.js`, traductions dans `AIDE_T`) |
 | 10 | `app-factures.js`, `app-declarations.js`, `app-depenses.js`, `app-encaissements.js`, `app-reglages.js`, `app-maj.js` | Écrans par domaine, mises à jour et démarrage |
-| 11 | `raccourcis.js`, `rappel-echeance.js` | Raccourcis de l'icône et fichiers `.kves` ; rappel des échéances |
+| 11 | `raccourcis.js`, `rappel-echeance.js`, `demenager.js` | Raccourcis de l'icône et fichiers `.kves` ; rappel des échéances ; déménagement vers la nouvelle adresse |
 
 Les règles par année (regles-AAAA.js) sont chargées au démarrage ; chaque fichier est listé dans SIGNATURE-KVES.txt et dans la liste du cache de sw.js.
 
