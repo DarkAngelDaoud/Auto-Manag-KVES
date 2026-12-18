@@ -434,7 +434,7 @@ LANGS.ary={
 "fete.t": "Thème dyal l-3yad",
 "fete.oui": "Ah",
 "fete.non": "La",
-"fete.hint": "Zwaq dyal l-accueil 7tta l 10 janvier 2027. Mn be3d, thème l-3adi kay-rje3 bou7dou.",
+"fete.hint": "Zwaq dyal l-accueil w les onglets 7tta l 10 janvier 2027. Mn be3d, thème l-3adi kay-rje3 bou7dou.",
 "fete.fin": "Nihayat 3am sa3ida",
 "fete.an": "3am sa3id 2027",
 "aff.theme": "Thème",

@@ -311,3 +311,15 @@ main{gap:14px}
 .nxh{display:flex;align-items:center;gap:12px}.nxd{flex:none;width:56px;height:58px;border-radius:14px;background:var(--ok-bg);color:var(--ok);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;line-height:1.2}.nxd b{font-size:21px}
 #lateg{border-radius:14px;font-size:13px}#lateg b{font-size:15px}
 @media (min-width:1024px){main[data-v=home]>#nxt{grid-column:1/-1}}
+
+/* V2.1.99 · thème de fête sur tous les onglets : bandeau du titre, mêmes décors et mêmes dates que l'accueil */
+.fetet{color:var(--ffg);margin:-20px calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:20px max(16px,env(safe-area-inset-right,0px)) 34px max(16px,env(safe-area-inset-left,0px))}
+:root[data-fete=neige] .fetet{background:radial-gradient(90% 100% at 50% 100%,var(--fsol) 0 98%,transparent) center bottom/100% 14px no-repeat,url(fete-neige.svg) right 22% bottom 4px/auto 100% no-repeat,var(--fbg)}
+:root[data-fete=zellige] .fetet{background:url(fete-zellige.svg) right top/auto 150% no-repeat,var(--fbg)}
+:root[data-fete=feux] .fetet{background:url(fete-toits.svg) left bottom/auto 22px repeat-x,url(fete-feux.svg) right 22% top/auto 100% no-repeat,var(--fbg)}
+.fetet h1{color:var(--ffg);margin:0}.fetet .iconbtn{background:#fff;color:#0A2A47;border-color:transparent}.fetet .btn-pill{background:var(--fbt);color:var(--fbf)}
+:root[data-fete=zellige] main:is([data-v=clients],[data-v=inv],[data-v=ech],[data-v=more]){--pri:#0B6B3E}
+:root[data-fete=zellige][data-theme=dark] main:is([data-v=clients],[data-v=inv],[data-v=ech],[data-v=more]){--pri:#6FE0A6}
+@media (prefers-color-scheme:dark){:root[data-fete=zellige]:not([data-theme=light]) main:is([data-v=clients],[data-v=inv],[data-v=ech],[data-v=more]){--pri:#6FE0A6}}
+@media (min-width:600px){.fetet{border-radius:0 0 22px 22px}}
+@media (min-width:1024px){main>.fetet{grid-column:1/-1}}
