@@ -63,7 +63,8 @@ window.AIDE_T.en=[
 ["Credit note file","Reading a credit note.",[["Open the original invoice","Goes back to the corrected invoice."],["Cancel this credit note","After confirmation, it stays visible, crossed out “CANCELLED”, and the invoice's amount left to pay is restored."],["PDF / Print / Share","Same as for an invoice."]]],
 ["Deadlines","The deadlines of your declarations for the year. The sentence under the title says how many days before the deadline the alert triggers.",[
 ["List of periods","Each quarter (Q1 to Q4) or month with its deadline, moved to the next working day if it falls on a weekend or fixed public holiday. Variable religious holidays are not known to the app: check the official calendar."],
-["Declaration tracking","Opens the Declarations screen to mark each period declared then paid."]]],
+["Declaration tracking","Opens the Declarations screen to mark each period declared then paid."],
+["Deadline reminder","Optional. A notification warns you during the week before, the day before and on the day itself, with no amount and no client name. The phone chooses the time and may skip a reminder: “Add to my calendar” is safer."]]],
 ["More","Menu for everything else, in groups.",[
 ["Management","Collections, Expenses, Declarations, Exports, My year."],["My activity","My company, Activities, Saved services, Recurring invoices, User guide (opens this help)."],
 ["Tools and rules","Tax + contribution simulator, Legal rules (settings and sources together)."],["Settings","Display, Security, Backup, Lock now."],
