@@ -107,7 +107,7 @@ null,
 ["Carte Retard","L-impôt l-mosta7aq, l-ajal, tarikh l-idaa3 w tarikh l-khlass: kay7seb l-ghramat dyal CGI (l-madda 184 w 208-I)."]]],
 ["Règles légales","Ecran wa7ed: foq réglages dyal l7sab, tehto l-maraji3 l-qanouniya (masadir w t-ta7a99oq). «Momkin t-tbeddel ila tbeddel l-qanoun. T2akked f rn.ae.gov.ma.»",[
 ["Périodicité de déclaration","Trimestrielle wla mensuelle, l-khiyar lli khtariti f t-tasjil; ma tbeddlo ghir ila bddeltih f l-portail."],["Mon activité principale (cumul)","Kat-khdem l l-plafond l-global dyal cumul."],
-["Impôt sur les services (%) / Impôt commerce, industrie, artisanat (%)","T-taux lli kat-tst3mel f l7sabat."],["Plafond annuel services / commerce (DH)","Plafonat dyal chiffre d'affaires."],["Alerte plafond (%)","L-3otba lli men 3ndha l-halqa dyal l-Ra2issiya kat-douz l tanbih."],
+["Impôt sur les services (%) / Impôt commerce, industrie, artisanat (%)","T-taux lli kat-tst3mel f l7sabat."],["Plafond annuel services / commerce (DH)","Plafonat dyal chiffre d'affaires."],["Alerte plafond (%)","L-3otba lli men 3ndha l-mi9yas dyal l-Ra2issiya kay-douz l tanbih."],
 ["Seuil par client (DH), Retenue sur le surplus (%)","9a3ida dyal les clients lli kayfouto l-3otba s-sanawiya."],["Pénalité sans déclaration (DH)","L-mablagh lli kaydekker 3la tasrih 0 ma tdar."],["Alerte avant échéance (jours)","Qbel chhal men nhar men l-ajal kayt-activa t-tanbih."],
 ["Plafond global services + commerce (DH)","0 = bla."],["Enregistrer","Kaytbbeq l-qiyam; s-snin l-fatit kat-7ebs l-qiyam lli kanet f-ha."],
 ["Fraîcheur w proposition de mise à jour","Tarikh akhir t-ta7a99oq men l-qawa3id l-mdmouja; mnin ykoun fichier mwa99a3 l 3am jdid: «Appliquer ces valeurs» wla «Garder mes valeurs»."],

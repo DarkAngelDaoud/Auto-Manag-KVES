@@ -430,6 +430,7 @@ LANGS.ary={
 "log.pr.del": "Tmse7at khidma: {0}",
 "fac.passage.d": "Client 3abir",
 "more.ver": "Auto Manag KVES · Version {0} · KVES",
+"racc.kves": "Sauvegarde t-chargat. Chouf-ha, mn be3d wrek 3la « Rjje3 »: walou ma-kay-tbeddel 9bel ma t-confirmi.",
 "fete.t": "Thème dyal l-3yad",
 "fete.oui": "Ah",
 "fete.non": "La",
