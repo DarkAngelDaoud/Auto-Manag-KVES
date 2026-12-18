@@ -1,7 +1,7 @@
 KVES-SIGNATURE-V1
 application: Auto Manag KVES
 version: 2.1.98
-date: 2026-12-17
+date: 2026-12-18
 fichiers: 47
 
 4b539a3e90bb61382f2e1fe46a15f517feb8db02ccd1595739b59ae31aa81fbb  aide-ar.js
@@ -42,7 +42,7 @@ cdee217ce310908bc6f1a53e8adddb448271a45060771890d7d85fdeef7766c4  logo-kves.svg
 a99cf7f508da45d2bf57e94ba91866600e113037ae48fe79bfa4452b6f80df5a  manifest.webmanifest
 30c92aad9e8f60750759ec938f48174f4ff0595daa98a8368ee3bb8e58d6d20a  pdf.js
 9a7b221ada38eae78b9d41c766fba4f1329a632a487d55f007ece6bb31e5a7a4  qr.js
-8c1d5cc25aa8544d07254b8b08043d90182f8e087ea7d6b6423052b6a6bd9a40  raccourcis.js
+69c22493e4a730ec80175409a3ca1da28c48fc51f7b4b15c21ef0000ed6cd1ae  raccourcis.js
 abe43cf74f1f71ba64dc8308b54ff5a7a2819defa4e2fa3b646680f787acbe6e  regles-2026.js
 11a5d16fbc3004c5f747f521df9f541f96e77b497480217045f369ac0fa80bca  regles-2027.js
 ced6addd41fb49b9529630239faa9dace1cf12ac3b9733c4118019eabf13edec  securite.js
