@@ -12,9 +12,24 @@ const defaultDb=()=>({v:2,params:JSON.parse(JSON.stringify(DONNEES.params)),
  activites:[],clients:[],prestations:[],taches:[],documents:[],entreprise:{nom:'',adresse:'',ice:'',idae:'',fisc:'',tpro:'',tel:'',mail:'',iban:'',tva:tf('fac.tva.def'),cond:tf('fac.cond.def')},logos:{},verifie:{},encaissements:[],depenses:[],recurrentes:[],devis:[],avoirs:[],catDep:['mat','log','trans','tel','cot','four','form','autre'].map(k=>({id:k,nom:t('dep.c.'+k)})),declarations:[],journal:[{d:nowIso(),e:t('log.create')}],lastBackup:null});
 function norm(d){if(!d||typeof d!=='object'||Array.isArray(d)||!noProtoObj(d))throw new Error('corrupt');const D=defaultDb();d.v=2;for(const k of Object.keys(D))if(d[k]===undefined)d[k]=D[k];for(const k of Object.keys(D.params))if(d.params[k]===undefined)d.params[k]=D.params[k];return d}
 const log=e=>db.journal.push({d:nowIso(),e});
-async function persist(creating){const run=async()=>{const cur=await kvGet('vault');if(!cur&&!creating){viewConflict();throw new Error('conflict')}if(cur){let u;try{u=JSON.parse(cur).updated}catch{}if(u!==vault.updated){viewConflict();throw new Error('conflict')}}   // une autre fenêtre a écrit entre-temps : on n'écrase jamais
- if(typeof syncStamp==='function')syncStamp(db);vault.data=await seal(dek,enc.encode(JSON.stringify(db)));vault.updated=nowIso();if(cur)await kvSet('vault.bak',cur);const str=JSON.stringify(vault);await kvSet('vault',str);vaultBytes=str.length;await lastPut(str);dirSoon()};
+async function persistRun(creating){const run=async()=>{const cur=await kvGet('vault');if(!cur&&!creating){viewConflict();throw new Error('conflict')}if(cur){let u;try{u=JSON.parse(cur).updated}catch{}if(u!==vault.updated){viewConflict();throw new Error('conflict')}}   // une autre fenêtre a écrit entre-temps : on n'écrase jamais
+ if(typeof syncStamp==='function')syncStamp(db);const v=vault,data=await seal(dek,enc.encode(JSON.stringify(db))),updated=nowIso(),str=JSON.stringify({...v,data,updated});if(cur)await kvSet('vault.bak',cur);await kvSet('vault',str);v.data=data;v.updated=updated;vaultBytes=str.length;await lastPut(str);dirSoon()};
  return navigator.locks?navigator.locks.request('amk-vault',run):run()}
+/* V2.1.100 : écriture refusée (stockage plein ou bloqué) : rien n'est perdu en silence. La saisie reste en mémoire et une fenêtre propose de sauvegarder, de réessayer ou d'abandonner ;
+   persist() attend la réponse, donc l'écran en cours reprend normalement après une nouvelle tentative réussie (aucun doublon). */
+let sf=null;
+async function persist(creating){try{return await persistRun(creating)}catch(e){if(creating||!db||(e&&e.message==='conflict'))throw e;return saveFail()}}
+function saveFail(){if(sf)return sf.p;const s=sf={};s.p=new Promise((res,rej)=>{s.res=res;s.rej=rej});
+ const ov=s.ov=document.createElement('div');ov.id='sfov';ov.className='pwnov';ov.innerHTML=`<div class="pwnbox" role="alertdialog" aria-modal="true" aria-labelledby="sft" aria-describedby="sfx"><b class="pwnt" id="sft">${t('sf.t')}</b><p id="sfx">${t('sf.x')}</p><p>${t('sf.x2')}</p><div class="note" id="sfm" role="status" hidden></div><button id="sfexp">${t('sf.exp')}</button><button class="sec" id="sfgo">${t('sf.retry')}</button><button class="link" id="sfno">${t('sf.drop')}</button></div>`;
+ document.body.appendChild(ov);app.inert=true;const q=k=>ov.querySelector(k),say=k=>{const m=q('#sfm');m.textContent=t(k);m.hidden=false},end=()=>{sf=null;ov.remove();app.inert=false},drop=()=>{end();s.rej(new Error('conflict'))};s.drop=drop;
+ q('#sfexp').onclick=async e=>{busy(e.target,true);try{const r=expV();r.data=await seal(dek,enc.encode(JSON.stringify(db)));r.updated=nowIso();saveFile('auto-manag-kves-sauvegarde-'+localIso()+'.kves','application/json',JSON.stringify(r));say('sf.done')}catch{say('se.title')}busy(e.target,false)};
+ q('#sfgo').onclick=async e=>{busy(e.target,true);try{await persistRun();end();s.res()}catch(x){if(sf!==s)return;if(x&&x.message==='conflict')return drop();busy(e.target,false);say('sf.again')}};
+ let sure=false;q('#sfno').onclick=async e=>{if(!sure){sure=true;e.target.textContent=t('sf.drop2');return}   // retour à ce qui est réellement enregistré
+  try{const v=JSON.parse(await kvGet('vault')),d=norm(JSON.parse(dec.decode(await aesOpen(dek,v.data))));vault=v;db=d;if(typeof syncInit==='function')syncInit(db);drop();setTimeout(()=>{if(db)nav('home')},0)}catch{drop();lock(true)}};
+ q('#sfexp').focus();return s.p}
+/* verrouillage pendant l'attente : la saisie ne peut plus être gardée, on le dit */
+function saveFailLock(){if(!sf)return;sf.drop();const ov=document.createElement('div');ov.id='sfov';ov.className='pwnov';ov.innerHTML=`<div class="pwnbox" role="alertdialog" aria-modal="true" aria-describedby="sfx"><p id="sfx">${t('sf.lost')}</p><button id="sfok">${t('sf.ok')}</button></div>`;document.body.appendChild(ov);ov.querySelector('#sfok').onclick=()=>ov.remove();ov.querySelector('#sfok').focus()}
+addEventListener('beforeunload',e=>{if(sf){e.preventDefault();e.returnValue=''}});
 addEventListener('unhandledrejection',e=>{if(e.reason&&e.reason.message==='conflict')e.preventDefault()});
 async function setup(pw){if(await getVault())throw new Error('exists');const raw=crypto.getRandomValues(new Uint8Array(32)),rk=newRk();vault={v:1,app:'KVES',pw:pw?await wrap(pw,PW_ITER,raw):null,rk:await wrap(normRk(rk),RK_ITER,raw)};if(!pw)vault.dk=await devWrap(raw);dek=await importDek(raw);db=defaultDb();await persist(true);return rk}
 async function load(v,raw){vault=v;dek=await importDek(raw);db=norm(JSON.parse(dec.decode(await aesOpen(dek,v.data))));if(typeof syncInit==='function')syncInit(db)}
@@ -36,14 +51,14 @@ const noPw=()=>!!vault&&!vault.pw;
 const expV=()=>{const r={...vault};delete r.dk;return r};
 async function enablePw(npw){const raw=new Uint8Array(await crypto.subtle.exportKey('raw',dek));vault.pw=await wrap(npw,PW_ITER,raw);delete vault.dk;log(t('log.pwon'));await persist();arm()}
 async function disablePw(cur){const raw=await unwrap(cur,vault.pw);vault.dk=await devWrap(raw);vault.pw=null;log(t('log.pwoff'));await persist();clearTimeout(lockTimer)}
-function lock(force){if(!force&&noPw())return;dek=null;db=null;vault=null;clearTimeout(lockTimer);route.tab='home';route.sub=null;route.arg=null;boot()}
+function lock(force){if(!force&&noPw())return;saveFailLock();dek=null;db=null;vault=null;clearTimeout(lockTimer);route.tab='home';route.sub=null;route.arg=null;boot()}
 function arm(){clearTimeout(lockTimer);if(db&&vault&&vault.pw)lockTimer=setTimeout(lock,AUTOLOCK_MS)}
 ['pointerdown','keydown','scroll'].forEach(e=>addEventListener(e,arm,{passive:true}));
 // V1.5.3 : verrouillage dès que l'appli passe en arrière-plan (réglable)
 const lockBg=()=>{try{const s=localStorage.getItem('amk.lockbg');if(s===null)return 60000;const v=+s;return v===0||v===60000||v===300000?v:60000}catch{return 60000}};
 let hideAt=0,hold=0,heldAtHide=false;const holdLock=()=>{hold=Date.now()+90000};
 document.addEventListener('visibilitychange',()=>{if(!db)return;
- if(document.hidden){hideAt=Date.now();heldAtHide=Date.now()<hold;if(!heldAtHide&&lockBg()===0)lock()}
+ if(document.hidden){hideAt=Date.now();heldAtHide=Date.now()<hold||!!sf;if(!heldAtHide&&lockBg()===0)lock()}
  else if(hideAt){const d=Date.now()-hideAt;hideAt=0;if(d>=(heldAtHide?AUTOLOCK_MS:lockBg()))lock()}});
 
 
@@ -209,17 +224,18 @@ function viewCorrupt(){show(`<main class="stack16">${bigBrand()}<div class="card
  (async()=>{let cur='';try{cur=await kvGet('vault')||''}catch{}const b=await bestCopy(cur);const x=$('#crx');if(!x)return;
   x.innerHTML=b?`<p>${t('rb.date',copyDate(b))}</p><button id="crok">${t('rb.yes')}</button>`:`<div class="note warn">${t('cr.none')}</div>`;
   x.insertAdjacentHTML('beforeend',`<details class="pwopt"><summary>${t('cr.file')}</summary><input type="file" id="crf" accept=".kves,application/json,text/plain"><button class="sec" id="crfgo">${t('sav.restore')}</button></details>`);
-  if(b)$('#crok').onclick=async()=>{await snapPut('illisible');await kvSet('vault',b);boot()};
-  $('#crfgo').onclick=async()=>{const f=$('#crf').files[0];if(!f)return err(t('sav.none'));const s=(await f.text()).trim();if(!okBackup(s))return err(t('sav.invalid'));await snapPut('illisible');await kvSet('vault',s);boot()}})()}
+  if(b)$('#crok').onclick=async()=>{await snapPut('illisible');try{await kvSet('vault',b)}catch{return err(t('sf.rest'))}boot()};
+  $('#crfgo').onclick=async()=>{const f=$('#crf').files[0];if(!f)return err(t('sav.none'));const s=(await f.text()).trim();if(!okBackup(s))return err(t('sav.invalid'));await snapPut('illisible');try{await kvSet('vault',s)}catch{return err(t('sf.rest'))}boot()}})()}
 function viewConflict(){clearTimeout(lockTimer);dek=null;db=null;vault=null;show(`<main class="stack16">${bigBrand()}<div class="card"><b>${t('cf2.title')}</b><p>${t('cf2.text')}</p><button id="cfreload">${t('cf2.btn')}</button></div></main>`);$('#cfreload').onclick=boot}
 function viewStorageError(){show(`<main class="stack16">${bigBrand()}<div class="card"><b>${t('se.title')}</b><p>${t('se.text')}</p><button id="retry">${t('upd.retry')}</button></div></main>`);$('#retry').onclick=boot}
-function viewRestoreBak(bak){show(`<main class="stack16">${bigBrand()}<div class="card"><b>${t('rb.title')}</b><p>${t('rb.text')}</p><p class="mute">${t('rb.date',copyDate(bak))}</p><button id="rbok">${t('rb.yes')}</button><button class="sec" id="rbno">${t('rb.no')}</button></div></main>`);$('#rbok').onclick=async()=>{await kvSet('vault',bak);boot()};$('#rbno').onclick=viewSetup}
+function viewRestoreBak(bak){show(`<main class="stack16">${bigBrand()}<div class="card"><b>${t('rb.title')}</b><p>${t('rb.text')}</p><p class="mute">${t('rb.date',copyDate(bak))}</p><button id="rbok">${t('rb.yes')}</button><button class="sec" id="rbno">${t('rb.no')}</button><div id="err" class="note bad" role="alert" hidden></div></div></main>`);$('#rbok').onclick=async()=>{try{await kvSet('vault',bak)}catch{return err(t('sf.rest'))}boot()};$('#rbno').onclick=viewSetup}
 // V2.1.86 : premier lancement sans mot de passe par défaut ; le mot de passe reste possible tout de suite (repli) et une fenêtre invite ensuite à l'activer (pwNudge)
 function viewSetup(){if(raccNeuf())return;show(`<main class="stack16">${bigBrand()}
 <div class="card"><b>${t('setup.title')}</b><p class="mute">${t('intro')}</p><p>${t('setup.nopwn')}</p><button id="nopw">${t('setup.nopw')}</button>
 <details class="pwopt" id="pwopt"><summary>${t('setup.pwnow')}</summary><div class="row2 mt8p"><label>${t('setup.pw')}<input id="pw" type="password" autocomplete="new-password"></label><label>${t('setup.pw2')}<input id="pw2" type="password" autocomplete="new-password"></label><div class="note">${t('setup.warn')}</div><button class="sec" id="go">${t('setup.go')}</button></div></details>
-<div id="err" class="note bad" role="alert" hidden></div></div><button class="link" id="have">${t('setup.have')}</button></main>`);$('#have').onclick=viewImportStart;$('#nopw').onclick=async e=>{busy(e.target,true);try{const rk=await setup(null);viewRecovery(rk)}catch{busy(e.target,false);err(t('setup.exists'))}};
- meter('pw');$('#go').onclick=async e=>{const pw=$('#pw').value;{const k=pwCheck(pw);if(k)return err(t(k))}if(pw!==$('#pw2').value)return err(t('err.pwdiff'));busy(e.target,true);try{const rk=await setup(pw);viewRecovery(rk)}catch{busy(e.target,false);err(t('setup.exists'))}}}
+<div id="err" class="note bad" role="alert" hidden></div></div><button class="link" id="have">${t('setup.have')}</button></main>`);$('#have').onclick=viewImportStart;$('#nopw').onclick=async e=>{busy(e.target,true);try{const rk=await setup(null);viewRecovery(rk)}catch(x){setupErr(e.target,x)}};
+ meter('pw');$('#go').onclick=async e=>{const pw=$('#pw').value;{const k=pwCheck(pw);if(k)return err(t(k))}if(pw!==$('#pw2').value)return err(t('err.pwdiff'));busy(e.target,true);try{const rk=await setup(pw);viewRecovery(rk)}catch(x){setupErr(e.target,x)}}}
+const setupErr=(b,x)=>{busy(b,false);err(t(x&&x.message==='exists'?'setup.exists':'sf.new'))};
 // V2.1.86 : fenêtre « Sécurise ton application » tant qu'aucun mot de passe n'est actif. Plus tard : rappel dans 3 jours, puis 7, puis 30. Réglage local non sensible (amk.pwn).
 const PWN_KEY='amk.pwn',pwnGet=()=>{try{const o=JSON.parse(localStorage.getItem(PWN_KEY));return o&&o.n>=0?o:{n:0,u:0}}catch{return{n:0,u:0}}},pwnSet=o=>{try{localStorage.setItem(PWN_KEY,JSON.stringify(o))}catch{}};
 const pwnDue=()=>{const o=pwnGet();return noPw()&&!o.off&&Date.now()>=(o.u||0)};
@@ -232,7 +248,7 @@ const BK_MAX=32*1024*1024,noProtoObj=(o,d=0)=>{if(d>24||!o||typeof o!=='object')
 const okBackup=x=>{if(typeof x!=='string'||x.length>BK_MAX)return false;try{const v=JSON.parse(x);return !!v&&typeof v==='object'&&!Array.isArray(v)&&noProtoObj(v)&&v.app==='KVES'&&v.v===1&&!!v.rk&&!!v.data}catch{return false}};
 function viewImportStart(){show(`<main class="stack16">${bigBrand()}<div class="card"><b>${t('rs.title')}</b><p class="mute">${t('rs.t')}</p><input type="file" id="impfile" accept=".kves,application/json,text/plain"><textarea id="imptxt" placeholder="${t('sav.ph')}" aria-label="${t('sav.ph')}"></textarea><div id="err" class="note bad" role="alert" hidden></div><button id="imp">${t('sav.restore')}</button><button class="link" id="back">${t('back')}</button></div></main>`);
  $('#back').onclick=viewSetup;$('#imp').onclick=async()=>{const f=$('#impfile').files[0];let x=$('#imptxt').value.trim();if(!x&&f){if(f.size>BK_MAX)return err(t('sav.invalid'));x=(await f.text()).trim()}if(!x)return err(t('sav.none'));if(!okBackup(x))return err(t('sav.invalid'));
-  try{if(await getVault())return err(t('setup.exists'));await kvSet('vault',x);boot()}catch{err(t('se.title'))}}}
+  try{if(await getVault())return err(t('setup.exists'));await kvSet('vault',x);boot()}catch{err(t('sf.rest'))}}}
 function viewRecovery(rk){show(`<main><h1>${t('rk.title')}</h1><p>${t('rk.text')}</p>
 <div class="key" id="rk">${rk}</div><button class="sec noprint" id="print">${t('rk.copy')}</button>
 <label class="noprint row-center"><input class="ico22" type="checkbox" id="ok"> ${t('rk.ok')}</label><button id="next" class="noprint" disabled>${t('continue')}</button></main>`);
