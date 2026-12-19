@@ -588,7 +588,7 @@ LANGS.en={
 "snap.bad": "This copy cannot be opened with this vault's key.",
 "log.snap": "Went back to the automatic copy from {0}",
 "dir.title": "Automatic backup to a folder",
-"dir.t": "On a computer (Chrome, Edge): choose a folder, for example one synced with Google Drive or OneDrive, or on a USB stick. After every change an encrypted copy is written there without asking (AutoManagKVES-derniere.kves, plus one copy per day, 30 days kept). It survives clearing the browser.",
+"dir.t": "On a computer (Chrome, Edge): choose a folder, for example one synced with Google Drive or OneDrive, or on a USB stick. After every change an encrypted copy is written there without asking (AutoManagKVES-derniere-O.kves, plus one copy per day, 30 days kept). It survives clearing the browser.",
 "dir.pick": "Choose a folder",
 "dir.on": "Folder: {0}",
 "dir.last": "Last copy: {0}",

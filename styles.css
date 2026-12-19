@@ -323,3 +323,20 @@ main{gap:14px}
 @media (prefers-color-scheme:dark){:root[data-fete=zellige]:not([data-theme=light]) main:is([data-v=clients],[data-v=inv],[data-v=ech],[data-v=more]){--pri:#6FE0A6}}
 @media (min-width:600px){.fetet{border-radius:0 0 22px 22px}}
 @media (min-width:1024px){main>.fetet{grid-column:1/-1}}
+
+/* V2.1.103 · ordinateur : barre de navigation à gauche (à droite en arabe) ; en bas sur téléphone et tablette étroite */
+@media screen and (min-width:1024px){
+  #app:has(>nav){max-width:none;padding-inline-start:232px}
+  #app:has(>nav)>main{width:100%;max-width:760px;margin-inline:auto}
+  #app:has(>nav)>main[data-v=home]{max-width:1040px}
+  #app>nav{position:fixed;inset-block:0;inset-inline-start:0;bottom:0;width:232px;flex-direction:column;gap:4px;padding:24px 12px;overflow-y:auto;border-radius:0;border-inline-end:1px solid var(--line);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card);z-index:5}
+  #app>nav::before{content:"Auto Manag KVES";flex:none;display:flex;align-items:center;min-height:44px;margin-bottom:16px;padding-inline-start:54px;background:url(icon-192.png) left center/44px 44px no-repeat;color:var(--pri);font-weight:700;font-size:16px;line-height:1.15}
+  :root[dir=rtl] #app>nav::before{background-position:right center}
+  #app>nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;min-height:52px;padding:0 14px;border-radius:12px;font-size:15px;text-align:start}
+  #app>nav button svg{padding:0;width:24px;height:24px;border-radius:0;flex:none}
+  #app>nav button:hover{background:var(--tint)}
+  #app>nav button[aria-current=page]{background:var(--tint)}
+  #app>nav button[aria-current=page] svg{background:none}
+  body:has(#app>nav) :is(.fdone,#upd){bottom:24px}
+  body:has(#app>nav) .fdone{inset-inline:244px 12px}
+}

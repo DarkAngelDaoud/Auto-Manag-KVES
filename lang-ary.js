@@ -632,7 +632,7 @@ LANGS.ary={
 "snap.bad": "Had l-copie ma kattfte7ch b la clé dyal had l-coffre.",
 "log.snap": "Rjou3 l-copie automatique dyal {0}",
 "dir.title": "Sauvegarde automatique f dossier",
-"dir.t": "F l-ordinateur (Chrome, Edge): khtar dossier, matalan msynchroni m3a Google Drive wla OneDrive, wla f clé USB. Mor kol tabdil, kat-tkteb fih copie mchiffra bla ma ysewlek (AutoManagKVES-derniere.kves, w copie l-kol nhar, 30 youm m7foda). Kat-b9a 7tta ila tmse7 n-navigateur.",
+"dir.t": "F l-ordinateur (Chrome, Edge): khtar dossier, matalan msynchroni m3a Google Drive wla OneDrive, wla f clé USB. Mor kol tabdil, kat-tkteb fih copie mchiffra bla ma ysewlek (AutoManagKVES-derniere-O.kves, w copie l-kol nhar, 30 youm m7foda). Kat-b9a 7tta ila tmse7 n-navigateur.",
 "dir.pick": "Khtar dossier",
 "dir.on": "Dossier: {0}",
 "dir.last": "Akhir copie: {0}",

@@ -35,12 +35,14 @@ const snapGet=k=>safeGet(k);
 const lastPut=s=>safePut('last',s).catch(()=>{});   // miroir du dernier coffre enregistré, dans la base de secours
 
 /* ---- V2.1.88 : sauvegarde automatique dans un dossier choisi (ordinateur : Chrome, Edge). Copie chiffrée écrite après chaque enregistrement ---- */
-const DIR_LAST='AutoManagKVES-derniere.kves',DIR_RE=/^AutoManagKVES_\d{4}-\d\d-\d\d\.kves$/,DIR_KEEP=30;
+/* V2.1.103 : -O = ordinateur ; les copies datées d'avant restent reconnues ; l'ancienne « dernière copie », remplacée, est retirée après l'écriture réussie de la nouvelle */
+const DIR_OLD='AutoManagKVES-derniere.kves',DIR_LAST='AutoManagKVES-derniere-O.kves',DIR_RE=/^AutoManagKVES_\d{4}-\d\d-\d\d(-O)?\.kves$/,DIR_KEEP=30;
 const dirOk=()=>typeof showDirectoryPicker==='function';
 async function dirGet(){try{return(await safeGet('dir'))||null}catch{return null}}
 async function dirPerm(h,ask){const o={mode:'readwrite'};try{if(!h.queryPermission||await h.queryPermission(o)==='granted')return true;return ask?await h.requestPermission(o)==='granted':false}catch{return false}}
 async function dirWrite(h){h=h||await dirGet();if(!h||!await dirPerm(h,false))return false;const s=await kvGet('vault');if(!s)return false;const x=expS(s),day=new Date().toISOString().slice(0,10);
- for(const n of[DIR_LAST,'AutoManagKVES_'+day+'.kves']){const f=await h.getFileHandle(n,{create:true}),w=await f.createWritable();await w.write(x);await w.close()}
+ for(const n of[DIR_LAST,'AutoManagKVES_'+day+'-O.kves']){const f=await h.getFileHandle(n,{create:true}),w=await f.createWritable();await w.write(x);await w.close()}
+ try{await h.removeEntry(DIR_OLD)}catch{}
  try{const old=[];for await(const n of h.keys())if(DIR_RE.test(n))old.push(n);old.sort().reverse();for(const n of old.slice(DIR_KEEP))await h.removeEntry(n)}catch{}
  await safePut('dirAt',new Date().toISOString());return true}
 let dirT=0;const dirSoon=()=>{clearTimeout(dirT);dirT=setTimeout(()=>dirWrite().catch(()=>{}),2000)};

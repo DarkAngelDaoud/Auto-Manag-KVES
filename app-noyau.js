@@ -39,7 +39,7 @@ const FAIL_KEY='amk.fail',failGet=()=>{try{const o=JSON.parse(localStorage.getIt
 async function unlock(pw){const w=failWait();if(w)throw{wait:w};const v=JSON.parse(await getVault());let raw;try{raw=await unwrap(pw,v.pw)}catch(e){failAdd();throw e}failClr();try{await load(v,raw)}catch{vault=null;dek=null;db=null;throw{corrupt:true}}}   // V2.1.88 : mot de passe correct mais coffre illisible : ce n'est pas un mauvais mot de passe
 async function recover(rk,npw){const w=failWait();if(w)throw{wait:w};const v=JSON.parse(await getVault());let raw;try{raw=await unwrap(normRk(rk),v.rk);await load(v,raw)}catch(e){failAdd();throw e}failClr();if(npw)vault.pw=await wrap(npw,PW_ITER,raw);else{vault.pw=null;vault.dk=await devWrap(raw)}log(t('log.pwr'));await persist()}
 async function changePw(old,npw){const raw=await unwrap(old,vault.pw);vault.pw=await wrap(npw,PW_ITER,raw);log(t('log.pw'));await persist()}
-async function quickBackup(){const x=JSON.stringify(expV()),name='auto-manag-kves-sauvegarde-'+localIso()+'.kves';holdLock();let shared=false;try{const f=new File([x],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Auto Manag KVES'});shared=true;fileDone(name,'share')}}catch(e){if(e&&e.name==='AbortError')return false}
+async function quickBackup(){const x=JSON.stringify(expV()),name=nomApp('auto-manag-kves-sauvegarde-'+localIso()+'.kves');holdLock();let shared=false;try{const f=new File([x],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Auto Manag KVES'});shared=true;fileDone(name,'share')}}catch(e){if(e&&e.name==='AbortError')return false}
  if(!shared)saveFile(name,'application/json',x);db.lastBackup=nowIso();log(t('log.bk'));await persist();bkMirror();return true}
 function chart12(){const now=new Date(),a=[];for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);a.push({y:d.getFullYear(),m:d.getMonth(),v:0})}
  for(const e of db.encaissements){if(e.annule)continue;const d=pd(e.date),x=a.find(k=>k.y===d.getFullYear()&&k.m===d.getMonth());if(x)x.v+=e.montant}
@@ -192,7 +192,7 @@ const bigBrand=()=>`<div class="logobox mt8"><img src="logo-kves.svg" alt="KVES 
 function jauge(p,al){const P=Math.max(0,Math.min(p,100));return`<svg class="jauge${p>=100?' jo':p>=al?' jw':''}" width="100%" height="20" role="img" aria-label="${t('hero.aria',Math.round(p))}"><rect class="j0" y="4" width="100%" height="12" rx="6"/>${P>0?`<rect class="j1" y="4" width="${P.toFixed(2)}%" height="12" rx="6"/>`:''}<rect class="j2" x="${Math.min(al,99.5)}%" width="2" height="20"/></svg>`}
 const route={tab:'home',sub:null,arg:null,f:'all',q:''};
 const ic={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',clients:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/>',inv:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',ech:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'};
-const theme=()=>localStorage.getItem('amk.theme')||'auto';
+const theme=()=>localStorage.getItem('amk.theme')||'light';
 function applyTheme(){const x=theme();if(x==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=x}
 const show=h=>{app.innerHTML=h};
 const EYE='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -209,7 +209,7 @@ const busy=(b,on)=>{b.disabled=on;b.dataset.t=b.dataset.t||b.textContent;b.textC
 function nav(tab,sub=null,arg=null){document.getElementById('aidov')?.remove();route.tab=tab;route.sub=sub;route.arg=arg;viewApp();scrollTo(0,0)}
 // V2.1.7 : à l'impression, le nom du document est celui de la société (pas le nom de l'application)
 const docOwner=()=>(db&&db.entreprise&&db.entreprise.nom)||'Auto Manag KVES';
-function printDoc(label){const old=document.title;document.title=docOwner()+(label?' · '+label:'');const back=()=>{document.title=old;window.removeEventListener('afterprint',back)};window.addEventListener('afterprint',back);setTimeout(back,60000);window.print()}
+function printDoc(label){const old=document.title;document.title=docOwner()+(label?' · '+label:'')+'-'+lettreApp();const back=()=>{document.title=old;window.removeEventListener('afterprint',back)};window.addEventListener('afterprint',back);setTimeout(back,60000);window.print()}
 function confirmBox(m,msg,okLabel,onOk){const old=$('#cfb');if(old)old.remove();const d=document.createElement('div');d.id='cfb';d.className='card';d.innerHTML=`<div class="note">${esc(msg)}</div><button class="danger" id="cfok">${esc(okLabel)}</button><button class="sec" id="cfno">${t('cancel')}</button>`;m.appendChild(d);d.scrollIntoView({block:'center'});$('#cfno').onclick=()=>d.remove();$('#cfok').onclick=async()=>{d.remove();await onOk()}}
 const backBtn=(label,fn)=>`<button class="link j-start" id="bk">${esc(label)}</button>`;
 const wireBack=fn=>{$('#bk').onclick=fn};

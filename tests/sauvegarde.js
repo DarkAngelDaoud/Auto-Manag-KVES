@@ -6,7 +6,7 @@ await P.goto(BASE+'index.html');await P.locator('#pwopt').evaluate(d=>d.open=tru
 await P.evaluate(async()=>{db.clients.push({id:'c1',nom:'A',cree:nowIso()},{id:'c2',nom:'B',cree:nowIso()});await persist();nav('more','sav')});
 await P.waitForSelector('#ex');await P.click('#ex');await until(P,()=>document.querySelector('#outta').value.length>50);
 const bk=await P.inputValue('#outta');const fname=await P.getAttribute('#dla','download');
-T('nom de fichier clair AutoManagKVES_date_heure.kves',/^AutoManagKVES_\d{4}-\d{2}-\d{2}_\d{2}h\d{2}\.kves$/.test(fname));
+T('nom de fichier clair AutoManagKVES_date_heure.kves',/^AutoManagKVES_\d{4}-\d{2}-\d{2}_\d{2}h\d{2}-O\.kves$/.test(fname));
 T('rappel de tester la sauvegarde affiché',(await P.textContent('#out')).includes('Vérifier une sauvegarde'));
 T('la sauvegarde est chiffrée (aucun nom de client en clair)',!bk.includes('"nom"')&&bk.includes('"data"'));
 const f=path.join(os.tmpdir(),'t-bk.kves');fs.writeFileSync(f,bk);
