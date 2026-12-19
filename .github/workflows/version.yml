@@ -1,0 +1,43 @@
+# © KVES · crée une Release pour chaque nouvelle version signée, quand tous les tests ont réussi
+name: Version
+on:
+  workflow_run:
+    workflows: [Verification]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: version
+  cancel-in-progress: false
+jobs:
+  version:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Vérifier la signature du propriétaire
+        run: node outils/verifier.js
+      - name: Créer la version si elle est nouvelle
+        run: |
+          version="$(node -p "JSON.parse(require('fs').readFileSync('version.json','utf8')).v")"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if gh release view "V$version" >/dev/null 2>&1; then
+            echo "La version $version existe déjà"
+            exit 0
+          fi
+          avant="$(gh release list --limit 1 --json tagName --jq '.[0].tagName // ""')"
+          node outils/notes-version.mjs "$avant" > "$RUNNER_TEMP/notes.md"
+          git archive --format=zip --prefix="Auto-Manag-KVES-$version/" -o "$RUNNER_TEMP/Auto-Manag-KVES-$version.zip" HEAD
+          gh release create "V$version" "$RUNNER_TEMP/Auto-Manag-KVES-$version.zip" SIGNATURE-KVES.txt SIGNATURE-KVES.sig \
+            --target "$(git rev-parse HEAD)" --title "Version $version" --notes-file "$RUNNER_TEMP/notes.md"
