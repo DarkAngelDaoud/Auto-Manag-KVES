@@ -30,7 +30,7 @@ const KEYS=['enc','dep','decl','exp','ent','act','sim','loi','regles','trad','af
     const r=await P.evaluate(()=>({raw:/\b(tab|pl|more|cl|fac|enc|hero|tx|sm|dc|loi)\.[a-z0-9.]+\b/.test(document.body.textContent),ovf:document.documentElement.scrollWidth>document.documentElement.clientWidth,ar:/[؀-ۿ]/.test(document.body.textContent)&&false}));if(r.raw||r.ovf)bad.push(n+'/'+(a||'')+JSON.stringify(r))}
   T('écrans principaux en darija : pas de clé brute, pas de débordement (320 px)'+(bad.length?' '+bad.join(' '):''),bad.length===0);
   await P.evaluate(()=>nav('more'));
-  T('menu Plus en darija : cartes traduites',await P.evaluate(()=>[...document.querySelectorAll('.pcard .ph')].some(e=>e.textContent.trim()==='T-tasyir')));
+  T('menu Plus en darija : cartes traduites',await P.evaluate(()=>[...document.querySelectorAll('.mgt')].some(e=>e.textContent.trim()==='T-tasyir')));
   await P.reload();await P.waitForTimeout(500);
   T('langue darija conservée après rechargement (écran de verrouillage)',await P.evaluate(()=>document.documentElement.lang==='ary'&&document.documentElement.dir==='ltr'));
   await P.context().close()}

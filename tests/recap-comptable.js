@@ -11,7 +11,7 @@ const ref=await p.evaluate(()=>{const y=yr(),o={};for(const q of ['T1','T2','T3'
 await p.evaluate(()=>{route.xy=null;route.xq=0;nav("more","exp")});await p.waitForSelector("#x7");
 const dl=async sel=>{const [d]=await Promise.all([p.waitForEvent("download"),(await p.evaluate(()=>document.querySelectorAll('details.gd').forEach(d=>d.open=true)),p.click(sel))]);const fs=require("fs");const path=await d.path();return{name:d.suggestedFilename(),txt:fs.readFileSync(path,"utf8")}};
 const a=await dl("#x7");const L=a.txt.replace(/^﻿/,"").split("\r\n");
-T("fichier recapitulatif-AAAA.csv avec BOM et en-têtes",a.name==="recapitulatif-"+Y+".csv"&&a.txt.charCodeAt(0)===0xFEFF&&L[0]==="Période;Échéance;CA encaissé (DH);Impôt dû (DH);Déclaration;Date de déclaration;Date de paiement");
+T("fichier recapitulatif-AAAA.csv avec BOM et en-têtes",a.name==="recapitulatif-"+Y+"-O.csv"&&a.txt.charCodeAt(0)===0xFEFF&&L[0]==="Période;Échéance;CA encaissé (DH);Impôt dû (DH);Déclaration;Date de déclaration;Date de paiement");
 T("4 périodes + ligne Total",L.length===6&&L[5].startsWith("Total;"));
 T("T1 : CA 1000,00, déclarée et payée avec ses dates",L[1].startsWith("T1;")&&L[1].includes(";1000,00;")&&L[1].includes("Déclarée et payée")&&L[1].includes(Y+"-04-05;"+Y+"-04-20"));
 T("T2 : CA 2500,50, paiement à faire, date de déclaration seulement",L[2].includes(";2500,50;")&&L[2].includes("Déclarée, paiement à faire")&&L[2].endsWith(Y+"-07-05;"));
@@ -21,7 +21,7 @@ T("impôt exact identique au calcul des déclarations (T1 et T2)",L[1].split(";"
 T("total = somme des périodes",L[5].split(";")[2]==="3500,50"&&L[5].split(";")[3]===dx(ref.T1[1]+ref.T2[1]+ref.T3[1]+ref.T4[1]));
 await p.click("[data-q='2']");await p.waitForSelector("#x7");
 const q2=await dl("#x7");const M=q2.txt.replace(/^﻿/,"").split("\r\n");
-T("filtre T2 : seule la période T2 et le total",q2.name==="recapitulatif-"+Y+"-T2.csv"&&M.length===3&&M[1].startsWith("T2;")&&M[2].includes("2500,50"));
+T("filtre T2 : seule la période T2 et le total",q2.name==="recapitulatif-"+Y+"-T2-O.csv"&&M.length===3&&M[1].startsWith("T2;")&&M[2].includes("2500,50"));
 T("autres exports toujours présents, données inchangées",await p.locator("#x1,#x2,#x3,#x4,#x5,#x6").count()===6&&await p.evaluate(()=>db.encaissements.length===2&&db.declarations.length===2));
 await p.evaluate(()=>{db.params.periodicite='M';route.xq=0;nav("more","exp")});await p.waitForSelector("#x7");
 const m=await dl("#x7");const N=m.txt.replace(/^﻿/,"").split("\r\n");
