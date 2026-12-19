@@ -131,7 +131,6 @@ nav button[aria-current=page] svg{background:var(--tint)}
 [hidden]{display:none!important}
 
 /* V2.1.0 : page Plus en cartes (même disposition que Coach-Mass-KVES) */
-.ptitle{position:relative;padding-bottom:14px;margin-bottom:2px;font-size:32px}.ptitle::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:60px;height:6px;border-radius:3px;background:var(--pri)}
 .pcard{gap:12px;padding:20px;border-radius:24px;box-shadow:var(--sh)}.pcard .ph{font-size:21px;letter-spacing:-.01em;line-height:1.25}.pcard .pd{color:var(--mute);font-size:15px;line-height:1.55;overflow-wrap:anywhere}
 .pcard button{min-height:56px;border-radius:16px;font-size:17px;font-weight:700;width:100%}
 .pcard button.sec{border:0;color:var(--text);background:color-mix(in srgb,var(--pri) 10%,var(--card))}
@@ -156,11 +155,6 @@ nav button[aria-current=page] svg{background:var(--tint)}
 .aidtop{display:flex;justify-content:space-between;align-items:center;gap:8px}.aidtop h2{margin:0}
 .aidl dt{font-weight:700;margin-top:.6rem}.aidl dd{margin:.1rem 0 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .aidbox input[type=search]{width:100%}
-/* V2.1.64 : menu Plus en lignes à flèche (plus lisible, moins haut) */
-.pcard button.sec[data-s],.pcard button#lk{display:flex;justify-content:space-between;align-items:center;text-align:start;min-height:56px;border-radius:0;background:none;font-weight:600;font-size:17px;padding:0 4px;border-top:1px solid var(--line)}
-.pcard button.sec[data-s]::after,.pcard button#lk::after{content:"›";font-size:24px;font-weight:400;color:var(--mute);line-height:1}
-:root[dir=rtl] .pcard button.sec[data-s]::after,:root[dir=rtl] .pcard button#lk::after{display:inline-block;transform:scaleX(-1)}
-.pcard button#lk{color:var(--bad,#b3261e)}
 /* V2.1.65 : les puces de filtre passent à la ligne au lieu d'être coupées (V2.1.66 : règle sur le « ? » retirée, elle faisait déborder l'écran Encaissements en darija à 320 px) */
 .filters{flex-wrap:wrap;overflow-x:visible}
 /* V2.1.67 : Factures (devis et avoirs côte à côte), phrases sans mot orphelin, alerte rouge adaptée au mode sombre */
@@ -277,26 +271,10 @@ button.notego::after{content:"›";font-size:22px;line-height:1}:root[dir=rtl] b
 :root[data-fete=feux]{--fbg:#04304F;--ffg:#fff;--fmu:#C9DDEC;--ftr:rgba(255,255,255,.2);--fpr:#3DD68C;--ftk:#FFD27A;--fvo:#FFD27A;--fbt:#FFD27A;--fbf:#04304F}
 :root[data-fete=neige][data-theme=dark]{--fbg:#12324C;--ffg:#fff;--fmu:#C9DDEC;--ftr:rgba(255,255,255,.22);--fpr:#3DD68C;--ftk:#FFD27A;--fvo:#fff;--fsol:#1D4766}
 @media (prefers-color-scheme:dark){:root[data-fete=neige]:not([data-theme=light]){--fbg:#12324C;--ffg:#fff;--fmu:#C9DDEC;--ftr:rgba(255,255,255,.22);--fpr:#3DD68C;--ftk:#FFD27A;--fvo:#fff;--fsol:#1D4766}}
-.fete{position:relative;isolation:isolate;overflow:hidden;background:var(--fbg);color:var(--ffg);margin:-20px calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:20px max(16px,env(safe-area-inset-right,0px)) 22px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:18px}
-.fete::before{content:"";position:absolute;z-index:-2;right:0;top:0;width:200px;height:240px;background:no-repeat right top/contain}
-:root[dir=rtl] .fete::before{right:auto;left:0;transform:scaleX(-1)}
-:root[data-fete=feux] .fete::before{background-image:url(fete-feux.svg)}
-:root[data-fete=zellige] .fete::before{background-image:url(fete-zellige.svg)}
-:root[data-fete=neige] .fete::before{background-image:url(fete-neige.svg);top:auto;bottom:157px;width:220px;height:190px}
-:root[data-fete=neige] .fete::after{content:"";position:absolute;z-index:-1;inset-inline:-12%;bottom:0;height:183px;background:var(--fsol);border-radius:50% 50% 0 0/30px 30px 0 0}
-:root[data-fete=feux] .fete{padding-bottom:62px}
-:root[data-fete=feux] .fete::after{content:"";position:absolute;z-index:-1;inset-inline:0;bottom:0;height:44px;background:url(fete-toits.svg) repeat-x left bottom}
-.fete .brand b{color:var(--ffg)}.fete .brand small{color:var(--fmu)}.fete .mk{background:#fff;border-radius:10px;padding:3px}
-.fete .iconbtn{background:#fff;color:#0A2A47;border-color:transparent}
-.fetev{margin:0;max-width:56%;min-height:58px;font-size:25px;line-height:1.16;font-weight:800;letter-spacing:-.02em;color:var(--fvo);text-wrap:balance}
-main[data-v=home] .fete .hero{background:none;box-shadow:none;border-radius:0;padding:0;color:var(--ffg);overflow:visible}.fete .hero::after{display:none}.fete .hero .mute{color:var(--fmu)}
 :root[data-fete] #qe{background:var(--fbt);color:var(--fbf)}
 :root[data-fete=zellige] :is(main[data-v=home],nav){--pri:#0B6B3E}
 :root[data-fete=zellige][data-theme=dark] :is(main[data-v=home],nav){--pri:#6FE0A6}
 @media (prefers-color-scheme:dark){:root[data-fete=zellige]:not([data-theme=light]) :is(main[data-v=home],nav){--pri:#6FE0A6}}
-@media (min-width:600px){.fete{border-radius:0 0 26px 26px}}
-@media (min-width:1024px){main[data-v=home]>.fete{grid-column:1/-1}}
-
 /* V2.1.97 · thème de base « Tableau clair » : fond uni, plafond en jauge horizontale, échéance et montants réunis, retards sur une ligne, bouton principal vert KVES */
 :root{--sh:0 1px 2px rgba(5,69,113,.08);--sh2:0 1px 2px rgba(5,69,113,.12)}
 body{background-image:none}
@@ -312,31 +290,90 @@ main{gap:14px}
 #lateg{border-radius:14px;font-size:13px}#lateg b{font-size:15px}
 @media (min-width:1024px){main[data-v=home]>#nxt{grid-column:1/-1}}
 
-/* V2.1.99 · thème de fête sur tous les onglets : bandeau du titre, mêmes décors et mêmes dates que l'accueil */
-.fetet{color:var(--ffg);margin:-20px calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:20px max(16px,env(safe-area-inset-right,0px)) 34px max(16px,env(safe-area-inset-left,0px))}
-:root[data-fete=neige] .fetet{background:radial-gradient(90% 100% at 50% 100%,var(--fsol) 0 98%,transparent) center bottom/100% 14px no-repeat,url(fete-neige.svg) right 22% bottom 4px/auto 100% no-repeat,var(--fbg)}
-:root[data-fete=zellige] .fetet{background:url(fete-zellige.svg) right top/auto 150% no-repeat,var(--fbg)}
-:root[data-fete=feux] .fetet{background:url(fete-toits.svg) left bottom/auto 22px repeat-x,url(fete-feux.svg) right 22% top/auto 100% no-repeat,var(--fbg)}
-.fetet h1{color:var(--ffg);margin:0}.fetet .iconbtn{background:#fff;color:#0A2A47;border-color:transparent}.fetet .btn-pill{background:var(--fbt);color:var(--fbf)}
+/* V2.1.99 · thème de fête : couleurs des onglets */
 :root[data-fete=zellige] main:is([data-v=clients],[data-v=inv],[data-v=ech],[data-v=more]){--pri:#0B6B3E}
 :root[data-fete=zellige][data-theme=dark] main:is([data-v=clients],[data-v=inv],[data-v=ech],[data-v=more]){--pri:#6FE0A6}
 @media (prefers-color-scheme:dark){:root[data-fete=zellige]:not([data-theme=light]) main:is([data-v=clients],[data-v=inv],[data-v=ech],[data-v=more]){--pri:#6FE0A6}}
-@media (min-width:600px){.fetet{border-radius:0 0 22px 22px}}
-@media (min-width:1024px){main>.fetet{grid-column:1/-1}}
-
-/* V2.1.103 · ordinateur : barre de navigation à gauche (à droite en arabe) ; en bas sur téléphone et tablette étroite */
+/* V2.1.103 · ordinateur : barre de navigation à droite (V2.1.104), dans toutes les langues ; en bas sur téléphone et tablette étroite */
 @media screen and (min-width:1024px){
-  #app:has(>nav){max-width:none;padding-inline-start:232px}
-  #app:has(>nav)>main{width:100%;max-width:760px;margin-inline:auto}
-  #app:has(>nav)>main[data-v=home]{max-width:1040px}
-  #app>nav{position:fixed;inset-block:0;inset-inline-start:0;bottom:0;width:232px;flex-direction:column;gap:4px;padding:24px 12px;overflow-y:auto;border-radius:0;border-inline-end:1px solid var(--line);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card);z-index:5}
-  #app>nav::before{content:"Auto Manag KVES";flex:none;display:flex;align-items:center;min-height:44px;margin-bottom:16px;padding-inline-start:54px;background:url(icon-192.png) left center/44px 44px no-repeat;color:var(--pri);font-weight:700;font-size:16px;line-height:1.15}
+  #app:has(>nav){max-width:none;padding-right:232px}
+  #app:has(>nav)>main{width:100%;max-width:920px;margin-inline:auto}
+  #app:has(>nav)>.entete{width:100%;max-width:920px;margin-inline:auto}
+  #app>nav{position:fixed;inset-block:0;left:auto;right:0;bottom:0;width:232px;flex-direction:column;gap:4px;padding:24px 12px;overflow-y:auto;border-radius:0;border-left:1px solid var(--line);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card);z-index:5}
+  #app>nav::before{content:"Auto Manag KVES";flex:none;display:flex;align-items:center;min-height:44px;margin-bottom:16px;padding-inline-start:54px;background:url(icon-192.png) left center/44px 44px no-repeat;color:var(--pri);font-weight:800;font-size:16px;line-height:1.15}
   :root[dir=rtl] #app>nav::before{background-position:right center}
-  #app>nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;min-height:52px;padding:0 14px;border-radius:12px;font-size:15px;text-align:start}
+  #app>nav button,#app>nav button[aria-current=page]{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;min-height:52px;margin:0;padding:0 14px;border-radius:12px;font-size:15px;text-align:start}
   #app>nav button svg{padding:0;width:24px;height:24px;border-radius:0;flex:none}
   #app>nav button:hover{background:var(--tint)}
-  #app>nav button[aria-current=page]{background:var(--tint)}
-  #app>nav button[aria-current=page] svg{background:none}
-  body:has(#app>nav) :is(.fdone,#upd){bottom:24px}
-  body:has(#app>nav) .fdone{inset-inline:244px 12px}
+  #app>nav button[aria-current=page]{background:color-mix(in srgb,var(--c) 15%,transparent)}
+    body:has(#app>nav) :is(.fdone,#upd){bottom:24px}
+  body:has(#app>nav) .fdone{left:12px;right:244px}
 }
+
+/* V2.1.104 · même apparence que Coach-Mass : en-tête, barre, titres, cartes */
+.entete{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;padding:12px max(16px,env(safe-area-inset-right,0px)) 4px max(16px,env(safe-area-inset-left,0px))}
+.entete .brand{gap:10px}.entete .mk{width:40px;height:40px;border-radius:12px;flex:none;background:none!important;padding:0!important}
+.entete .brand b{display:block;font-size:17.6px;font-weight:800;line-height:1.15}.entete .brand small{font-size:10.5px;font-weight:700;letter-spacing:.22em;line-height:1.15}
+.hright{display:flex;align-items:center;gap:8px}
+.entete .iconbtn,.entete .aidebtn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--pri);font-size:19px;font-weight:800}
+.entete.deco{color:var(--ffg);padding-bottom:34px;margin-bottom:2px}
+.entete.deco .brand b{color:var(--ffg)}.entete.deco .brand small{color:var(--fmu)}.entete.deco .iconbtn{background:#fff;color:#0A2A47}
+:root[data-fete=neige] .entete.deco{background:radial-gradient(90% 100% at 50% 100%,var(--fsol) 0 98%,transparent) center bottom/100% 14px no-repeat,url(fete-neige.svg) right 22% bottom 4px/auto 100% no-repeat,var(--fbg)}
+:root[data-fete=zellige] .entete.deco{background:url(fete-zellige.svg) right top/130px auto no-repeat,var(--fbg)}
+:root[data-fete=feux] .entete.deco{background:url(fete-toits.svg) left bottom/auto 22px repeat-x,url(fete-feux.svg) right 22% top/auto 100% no-repeat,var(--fbg)}
+.fetev{grid-column:1/-1;margin:10px 0 0;max-width:62%;font-size:23.2px;line-height:1.16;font-weight:800;letter-spacing:-.02em;color:var(--fvo)}
+:root[data-fete=zellige] .hero{background:#07402E}:root[data-fete=feux] .hero{background:#04304F}
+:root[data-fete=neige] .hero{--ftr:rgba(255,255,255,.2);--fpr:#3DD68C;--ftk:#FFD27A}
+main{padding-top:8px}.entete.deco+main{padding-top:16px}
+h1{font-size:27px;font-weight:800;line-height:1.15}
+.card{border-radius:16px;box-shadow:var(--sh)}
+nav,nav button{border-radius:0}
+nav{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;border-top:1px solid var(--line);box-shadow:none}
+nav button{--c:var(--pri);min-height:60px;padding:8px 0 6px;gap:3px;font-size:clamp(10.5px,3vw,11.8px);font-weight:700;color:color-mix(in srgb,var(--c) 55%,var(--mute))}
+nav button:is([data-tab=clients],[data-tab=inv]){--c:var(--ok)}
+nav button[aria-current=page]{color:var(--c);min-height:52px;margin:4px 3px;border-radius:16px;background:color-mix(in srgb,var(--c) 15%,transparent)}
+nav button svg,nav button[aria-current=page] svg{padding:0;border-radius:0;background:none;flex:none}
+nav button span{max-width:100%;overflow-wrap:anywhere;line-height:1.15}
+@media (orientation:landscape) and (max-height:520px){nav button,nav button[aria-current=page]{min-height:44px;margin:2px 3px;padding:3px 0;gap:1px}nav button svg,nav button[aria-current=page] svg{width:18px;height:18px;padding:0}}
+.bigmk{width:96px;height:96px;border-radius:24px;box-shadow:0 8px 24px rgba(5,69,113,.28);align-self:center;margin-top:8px}
+.bign{text-align:center}.bign h1{font-size:25.6px;font-weight:300;letter-spacing:.04em;text-transform:uppercase}.bign h1 b{font-weight:800;color:var(--ok)}
+.bign small{display:block;margin-top:6px}.bigby{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+@media print{.entete{display:none!important}}
+.mgrid1{display:grid;gap:18px;min-width:0}
+.mbody .pd{color:var(--mute);font-size:14px;line-height:1.5;overflow-wrap:anywhere}.mbody .logobox{align-self:stretch;box-shadow:none;background:#F4F8FB;text-align:center;padding:14px;border-radius:14px}.mbody .logobox img{max-width:100%;height:auto;margin:0 auto}
+.mbody button.sec{border:0;background:color-mix(in srgb,var(--pri) 10%,var(--card))}
+.mbody button.prow{display:flex;justify-content:space-between;width:100%;min-height:48px;padding:0 4px;border-radius:0;background:none;box-shadow:none;color:var(--text);font-weight:500;text-align:start}.mbody button.prow+button.prow{border-top:1px solid var(--line)}
+button#lk{--mc:var(--bad)}button#lk .mtx{color:var(--bad)}
+
+/* V2.1.104 · menu Plus commun à toutes les applis KVES : rubriques courtes, une icône par ligne, volets repliés, carte vitrine */
+.mgrid { display: grid; gap: 18px; }
+.mgrp { display: flex; flex-direction: column; min-width: 0; }
+.mgt { margin: 0 4px 8px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); line-height: 1.3; }
+:root[dir="rtl"] .mgt { letter-spacing: 0; font-size: 0.9rem; }
+.mlist { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--sh); overflow: hidden; }
+.mlist > :is(button, details):nth-child(n+2) { border-top: 1px solid var(--line); }
+.mlist > button.mrow, .mlist > .mdet > summary { appearance: none; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; margin: 0; padding: 8px 14px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text); font: inherit; font-size: 1rem; font-weight: 600; line-height: 1.3; text-align: start; cursor: pointer; list-style: none; }
+.mdet > summary::-webkit-details-marker { display: none; }
+button.mrow:hover, .mdet > summary:hover { background: color-mix(in srgb, var(--mc, var(--pri)) 6%, transparent); }
+button.mrow:active { transform: none; }
+button.mrow:focus-visible, .mdet > summary:focus-visible { outline-offset: -3px; }
+.mic { flex: none; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--mc, var(--pri)); background: color-mix(in srgb, var(--mc, var(--pri)) 12%, transparent); }
+.mic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mgrp.vert { --mc: var(--ok); }
+.mtx { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.mdet > summary h2 { margin: 0; font: inherit; color: inherit; letter-spacing: 0; }
+.mlist > button.mrow::after, .mlist > .mdet > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-inline-end: 4px; border: solid var(--mute); border-width: 2px 2px 0 0; transform: rotate(45deg); transition: transform 0.15s; }
+:root[dir="rtl"] .mlist > button.mrow::after { transform: rotate(-135deg); }
+.mlist > .mdet > summary::after, :root[dir="rtl"] .mlist > .mdet > summary::after { transform: rotate(135deg); }
+.mlist > .mdet[open] > summary::after, :root[dir="rtl"] .mlist > .mdet[open] > summary::after { content: ""; transform: rotate(-45deg); }
+.mlist > .mdet, .mlist > .mdet:not([open]) { display: block; margin: 0; padding: 0; border-width: 0; border-radius: 0; box-shadow: none; background: none; }
+.mdet > .mbody { display: flex; flex-direction: column; gap: 10px; padding: 4px 14px 16px; }
+.mbody .abn { display: block; width: 100%; height: auto; border-radius: 14px; }
+.vitcard { appearance: none; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 16px; width: 100%; min-height: 0; padding: 20px; border: 0; border-radius: 22px; background: linear-gradient(150deg, #0E5489, #0B3F6B 55%, #06284A); color: #fff; font: inherit; text-align: start; cursor: pointer; box-shadow: 0 14px 28px -14px rgba(5, 69, 113, 0.65); }
+.vitcard::before { content: ""; position: absolute; z-index: -1; inset-inline-end: -54px; top: -62px; width: 200px; height: 220px; background: rgba(61, 214, 140, 0.16); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.vitcard img { grid-row: 1 / span 2; width: 60px; height: 60px; border-radius: 15px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18); }
+.vitcard b { align-self: end; min-width: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+.vitcard small { align-self: start; min-width: 0; color: #C9DDEC; font-size: 0.88rem; font-weight: 400; line-height: 1.4; }
+.vitcard .vgo { grid-column: 1 / -1; justify-self: start; margin-top: 12px; padding: 9px 16px; border-radius: 99px; background: #3DD68C; color: #04243F; font-size: 0.92rem; font-weight: 700; }
+@media (min-width: 720px) { .mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } .mgrid > .vitcard { grid-column: 1 / -1; } }
+@media screen and (min-width:1024px){#app>nav{border-top:0}}

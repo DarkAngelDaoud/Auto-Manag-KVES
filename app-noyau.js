@@ -185,13 +185,13 @@ const facSorted=()=>db.documents.filter(d=>d.type==='facture').sort((x,y)=>y.ann
 const task=txt=>db.taches.push({id:uid(),texte:txt,date:nowIso(),fait:false});
 
 /* ---- Interface ---- */
-const logo=n=>`<img class="mk" src="logo-kves-symbole.svg" height="${n}" alt="Logo KVES">`;
+const logo=n=>`<img class="mk" src="logo-auto-manag.svg" width="${n}" height="${n}" alt="">`;
 const brand=n=>`<div class="brand">${logo(n)}<div><b>Auto Manag</b><small>KVES</small></div></div>`;
-const bigBrand=()=>`<div class="logobox mt8"><img src="logo-kves.svg" alt="KVES Services & Tech" width="2400" height="844"></div><div><h1>Auto Manag KVES</h1><small class="mute tagline">${t('tagline')}</small></div>${langBar()}`;
+const bigBrand=()=>`<img class="bigmk" src="logo-auto-manag.svg" alt="Auto Manag KVES" width="96" height="96"><div class="bign"><h1>Auto Manag <b>KVES</b></h1><small class="mute tagline">${t('tagline')}</small><small class="bigby">KVES Services &amp; Tech</small></div>${langBar()}`;
 /* V2.1.97 : jauge horizontale du plafond (remplace l'anneau) ; repère = seuil d'alerte ; orange dès l'alerte, rouge au-delà du plafond */
 function jauge(p,al){const P=Math.max(0,Math.min(p,100));return`<svg class="jauge${p>=100?' jo':p>=al?' jw':''}" width="100%" height="20" role="img" aria-label="${t('hero.aria',Math.round(p))}"><rect class="j0" y="4" width="100%" height="12" rx="6"/>${P>0?`<rect class="j1" y="4" width="${P.toFixed(2)}%" height="12" rx="6"/>`:''}<rect class="j2" x="${Math.min(al,99.5)}%" width="2" height="20"/></svg>`}
 const route={tab:'home',sub:null,arg:null,f:'all',q:''};
-const ic={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',clients:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/>',inv:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',ech:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'};
+const ic={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/>',clients:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.7 3.1-6 7-6s7 2.3 7 6"/>',inv:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',ech:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',more:'<circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/>'};
 const theme=()=>localStorage.getItem('amk.theme')||'light';
 function applyTheme(){const x=theme();if(x==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=x}
 const show=h=>{app.innerHTML=h};
@@ -352,8 +352,12 @@ function viewWipe(back,authed){show(`<main class="stack16">${bigBrand()}<div cla
 let snapDone=false,dirState=null,dirName='';
 async function snapAuto(){if(snapDone)return;snapDone=true;try{let lv=null;try{lv=localStorage.getItem('amk.lastv')}catch{}const l=await snapList(),old=!l[0]||Date.now()-new Date(l[0].at)>=DAY;if(lv!==APP_VERSION||old)await snapPut(lv&&lv!==APP_VERSION?'maj':'jour');try{localStorage.setItem('amk.lastv',APP_VERSION)}catch{}}catch{}
  const h=await dirGet();if(!h){dirState=null;return}dirName=h.name||'';dirState=await dirPerm(h,false)?'on':'prompt';if(dirState==='on')dirWrite(h).catch(()=>{});else if(db&&!route.sub&&route.tab==='home')nav('home')}
+/* V2.1.104 : en-tête commun à tous les écrans (même modèle que Coach-Mass) : logo, nom, cadenas sur l'accueil, aide ; le décor de fête s'y place */
+const IC_LOCK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const entete=()=>{const h=route.tab==='home'&&!route.sub,f=route.sub?null:feteKey();return `<header class="entete${f?' deco':''}">${brand(40)}<span class="hright">${h?`<button class="iconbtn" id="hl" aria-label="${t(noPw()?'lock.set':'lock.now')}">${IC_LOCK}</button>`:''}<button class="iconbtn aidebtn" type="button" aria-label="${t('aide.btn')}"></button></span>${f&&h?`<p class="fetev">${t(f==='feux'?'fete.an':'fete.fin')}</p>`:''}</header>`};
+function enteteWire(){feteRoot();$('.entete .aidebtn').onclick=()=>aideOpen(aideKey());const l=$('.entete #hl');if(l)l.onclick=()=>{if(noPw())nav('more','sec');else lock()}}
 function viewApp(){if(raccSuite())return;bkMirror();rappSoon();chargerRegles();snapAuto();sigCheck(sigLocal).then(r=>{const pr=sigRes&&sigRes.state;sigRes=r;if(['badsig','tampered','missing'].includes(r.state)&&pr!==r.state&&db&&!route.sub&&route.tab==='home')nav('home')}).catch(()=>{});kvGet('vault').then(x=>{vaultBytes=x?x.length:0}).catch(()=>{});const tabs=['home','clients','inv','ech','more'];
- show(`<main id="m" data-v="${route.sub?'':route.tab}"></main><nav aria-label="Navigation principale">${tabs.map(k=>`<button data-tab="${k}" ${route.tab===k?'aria-current="page"':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>${t('tab.'+k)}</button>`).join('')}</nav>`);
+ show(`${entete()}<main id="m" data-v="${route.sub?'':route.tab}"></main><nav aria-label="Navigation principale">${tabs.map(k=>`<button data-tab="${k}" ${route.tab===k?'aria-current="page"':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg><span>${t('tab.'+k)}</span></button>`).join('')}</nav>`);
  document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>nav(b.dataset.tab));
- const m=$('#m');({home,clients:clientsView,ech,more,inv:invView})[route.tab](m);if(typeof aideBtn==='function')aideBtn(m);feteTab(m)}
+ const m=$('#m');({home,clients:clientsView,ech,more,inv:invView})[route.tab](m);enteteWire()}
 const subs={};

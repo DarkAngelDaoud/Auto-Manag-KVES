@@ -141,5 +141,3 @@ function aideOpen(key){const A0=window.AIDE||[],A=aideLoc(A0),TR=A!==A0;const cu
  document.body.appendChild(o);const close=()=>{o.remove();document.removeEventListener('keydown',esc_)},esc_=e=>{if(e.key==='Escape')close()};
  document.addEventListener('keydown',esc_);$('#aidx').onclick=close;$('#aidx').focus();
  $('#aids').oninput=e=>{const q=e.target.value.trim().toLowerCase();let n=0;o.querySelectorAll('#aidl details').forEach(d=>{const ok=!q||d.textContent.toLowerCase().includes(q);d.hidden=!ok;if(ok)n++;if(q&&ok)d.open=true});$('#aidn').hidden=n>0}}
-function aideBtn(m){if(m.querySelector('.aidebtn'))return;const b=document.createElement('button');b.className='iconbtn aidebtn';b.type='button';b.setAttribute('aria-label',t('aide.btn'));b.onclick=()=>aideOpen(aideKey());
- const h=m.querySelector('h1');if(h)h.appendChild(b);else{const top=m.querySelector('.top');if(top)top.appendChild(b)}}

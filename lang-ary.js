@@ -392,7 +392,7 @@ LANGS.ary={
 "fac.paid": "Li t7essel",
 "fac.rest": "Li bagi",
 "fac.sig": "T-tabi3 w t-tawqi3",
-"more.vit": "Kchef KVES (site dyal t-ta3rif)",
+"more.vit": "Kchef Auto Manag",
 "err.pw8": "L-mot de passe khassu ykoun 12 7rouf 3la l-a9all (jomla men chi kelmat hiya l-ahssan).",
 "err.pwweak": "Mot de passe sahl bzzaf: zid 7rouf mokhtalifa wla dir jomla.",
 "rk.title": "Clé dyal r-récupération dyalek",
@@ -789,5 +789,8 @@ LANGS.ary={
 "fdv.warn": "Had l'appareil machi howa l'appareil dyal facturation (« {0} »). Ila tsaybat chi wr9a f « {0} » men akhir synchronisation, hadi ghadi ykoun 3ndha nefs ra9m. Dir synchronisation lowel, wla sayebha f « {0} ».",
 "fdv.go": "Sayeb walakin",
 "log.fdv": "L'appareil dyal facturation: {0}",
-"log.fdv.off": "L'appareil dyal facturation t7ayed"
+"log.fdv.off": "L'appareil dyal facturation t7ayed",
+"pl.vits": "L-khedma dyalek dyal auto-entrepreneur. Bla internet. Mchiffrée.",
+"pl.vitgo": "Chouf site dyal t-ta3rif",
+"pl.app": "L-application"
 };

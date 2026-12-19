@@ -294,7 +294,7 @@ LANGS.en={
 "sm.tab": "Supplementary duty by quarterly turnover",
 "sm.from": "From {0}",
 "more.trad": "Translation review",
-"more.vit": "Discover KVES (showcase site)",
+"more.vit": "Discover Auto Manag",
 "tr.hint": "Compares French, English and Arabic. Alerts are automatic (missing text, missing variable, odd length) and do not replace a human reviewer. Export the CSV table to give to someone who reads Arabic.",
 "tr.total": "{0} texts compared",
 "tr.bad": "{0} text(s) with an automatic alert.",
@@ -1039,5 +1039,8 @@ LANGS.en={
 "fdv.warn": "This device is not the billing device (“{0}”). If a document was created on “{0}” since the last sync, this one will get the same number. Sync first, or create it on “{0}”.",
 "fdv.go": "Create anyway",
 "log.fdv": "Billing device: {0}",
-"log.fdv.off": "Billing device removed"
+"log.fdv.off": "Billing device removed",
+"pl.vits": "Your auto-entrepreneur business. Offline. Encrypted.",
+"pl.vitgo": "See the presentation site",
+"pl.app": "App"
 };
