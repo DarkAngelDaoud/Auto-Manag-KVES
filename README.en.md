@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.jpg" alt="Auto Manag KVES" width="100%"></p>
+<p align="center"><a href="https://auto-manag-kves.github.io/Auto-Manag-KVES/"><img src="docs/banner.jpg" alt="Auto Manag KVES" width="100%"></a></p>
 
 # Auto Manag KVES
 
@@ -7,6 +7,8 @@ The pocket manager for Moroccan auto-entrepreneurs: clients, PDF quotes and invo
 Version 2.1 ([what's new, in French](MISE-A-JOUR.txt)) · © KVES · Installable web app (PWA) · All your data stays on your phone
 
 **README languages:** [Français](README.md) · English · [العربية](README.ar.md) · [Darija](README.darija.md)
+
+**[Open the app](https://auto-manag-kves.github.io/Auto-Manag-KVES/)** · [See it in pictures and video](https://darkangeldaoud.github.io/KVES-Auto-Manag-Vitrine/) · [Publication repository](https://github.com/Auto-Manag-KVES/Auto-Manag-KVES)
 
 <p align="center"><img src="docs/captures.jpg" alt="Home, invoices, deadlines and simulator" width="100%"></p>
 <p align="center"><i>Screenshots taken with sample data. The app itself is in French, English, Arabic and Moroccan Darija; the screens shown are in French.</i></p>
@@ -45,7 +47,10 @@ Version 2.1 ([what's new, in French](MISE-A-JOUR.txt)) · © KVES · Installable
 
 Installation is done once, with internet. The app address:
 
-`https://darkangeldaoud.github.io/Auto-Manag-KVES/`
+**[https://auto-manag-kves.github.io/Auto-Manag-KVES/](https://auto-manag-kves.github.io/Auto-Manag-KVES/)**
+
+> [!NOTE]
+> Have you used the app for a while? This address replaces the old one, `darkangeldaoud.github.io/Auto-Manag-KVES/`. Your data does not follow by itself: at the old address, open **More > Backup**, then follow the **guided move**. Do not erase anything until you have compared the figures on both sides.
 
 **Android (Chrome)**
 1. Open the address in Chrome.
@@ -166,6 +171,30 @@ Full history: [MISE-A-JOUR.txt](MISE-A-JOUR.txt) (French).
 - Android version (APK), under study, for stronger protection of the app.
 - Review by native speakers of the app's Arabic and English translations, and of the Arabic and Moroccan Darija READMEs.
 - Confirmation of the legal points listed above.
+
+## KVES apps
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://darkangeldaoud.github.io/KVES-Auto-Manag-Vitrine/"><img src="https://darkangeldaoud.github.io/KVES-Auto-Manag-Vitrine/img/apercu.jpg" alt="Preview of Auto Manag KVES" width="100%"></a>
+      <p><b>Auto Manag KVES</b><br>PDF invoices, ceiling and declarations for Moroccan auto-entrepreneurs.</p>
+      <p><a href="https://auto-manag-kves.github.io/Auto-Manag-KVES/"><b>▶ Open</b></a> · <a href="https://darkangeldaoud.github.io/KVES-Auto-Manag-Vitrine/">Website</a> · <a href="https://github.com/DarkAngelDaoud/Auto-Manag-KVES">Code</a></p>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://darkangeldaoud.github.io/KVES-Coach-Mass-Vitrine/"><img src="https://darkangeldaoud.github.io/KVES-Coach-Mass-Vitrine/img/apercu.jpg" alt="Preview of Coach-Mass KVES" width="100%"></a>
+      <p><b>Coach-Mass KVES</b><br>Voice-guided workouts, meals and tracking, at home with no equipment.</p>
+      <p><a href="https://coach-mass-kves.github.io/Coach-Mass-KVES/"><b>▶ Open</b></a> · <a href="https://darkangeldaoud.github.io/KVES-Coach-Mass-Vitrine/">Website</a> · <a href="https://github.com/DarkAngelDaoud/Coach-Mass-KVES">Code</a></p>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://darkangeldaoud.github.io/badgequest-offline/"><img src="https://darkangeldaoud.github.io/badgequest-offline/docs/apercu.jpg" alt="Preview of BadgeQuest Offline" width="100%"></a>
+      <p><b>BadgeQuest Offline</b><br>Quests, timer and tracking to earn GitHub badges honestly.</p>
+      <p><a href="https://darkangeldaoud.github.io/badgequest-offline/"><b>▶ Open</b></a> · <a href="https://github.com/DarkAngelDaoud/badgequest-offline">Code</a></p>
+    </td>
+  </tr>
+</table>
+
+<p align="center">All projects: <a href="https://github.com/DarkAngelDaoud">KVES Services &amp; Tech profile</a></p>
 
 ---
 

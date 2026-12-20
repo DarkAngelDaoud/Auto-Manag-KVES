@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.jpg" alt="Auto Manag KVES" width="100%"></p>
+<p align="center"><a href="https://auto-manag-kves.github.io/Auto-Manag-KVES/"><img src="docs/banner.jpg" alt="Auto Manag KVES" width="100%"></a></p>
 
 # Auto Manag KVES
 
@@ -7,6 +7,8 @@ Le gestionnaire de poche de l'auto-entrepreneur marocain : clients, devis et fac
 Version 2.1 ([nouveautés](MISE-A-JOUR.txt)) · © KVES · Application web installable (PWA) · Toutes tes données restent sur ton téléphone
 
 **Langues du README :** Français · [English](README.en.md) · [العربية](README.ar.md) · [Darija](README.darija.md)
+
+**[Ouvrir l'application](https://auto-manag-kves.github.io/Auto-Manag-KVES/)** · [Découvrir en images et en vidéo](https://darkangeldaoud.github.io/KVES-Auto-Manag-Vitrine/) · [Dépôt de publication](https://github.com/Auto-Manag-KVES/Auto-Manag-KVES)
 
 <p align="center"><img src="docs/captures.jpg" alt="Accueil, factures, échéances et simulateur" width="100%"></p>
 <p align="center"><i>Captures réalisées avec des données de démonstration.</i></p>
@@ -45,7 +47,10 @@ Version 2.1 ([nouveautés](MISE-A-JOUR.txt)) · © KVES · Application web insta
 
 L'installation se fait une seule fois, avec internet. L'adresse de l'application :
 
-`https://darkangeldaoud.github.io/Auto-Manag-KVES/`
+**[https://auto-manag-kves.github.io/Auto-Manag-KVES/](https://auto-manag-kves.github.io/Auto-Manag-KVES/)**
+
+> [!NOTE]
+> Tu utilises l'application depuis longtemps ? Cette adresse remplace l'ancienne, `darkangeldaoud.github.io/Auto-Manag-KVES/`. Tes données ne suivent pas toutes seules : à l'ancienne adresse, ouvre **Plus > Sauvegarde**, puis suis le **déménagement guidé**. N'efface rien avant d'avoir comparé les chiffres des deux côtés.
 
 **Android (Chrome)**
 1. Ouvre l'adresse dans Chrome.
@@ -168,6 +173,30 @@ Historique complet : [MISE-A-JOUR.txt](MISE-A-JOUR.txt).
 - Version Android (APK), à l'étude, pour une protection de l'application plus forte.
 - Relecture par une personne de langue maternelle des traductions de l'application en arabe et en anglais, et des README en arabe et en darija.
 - Confirmation des points légaux listés ci-dessus.
+
+## Les applications KVES
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://darkangeldaoud.github.io/KVES-Auto-Manag-Vitrine/"><img src="https://darkangeldaoud.github.io/KVES-Auto-Manag-Vitrine/img/apercu.jpg" alt="Aperçu de Auto Manag KVES" width="100%"></a>
+      <p><b>Auto Manag KVES</b><br>Factures PDF, plafond et déclarations de l'auto-entrepreneur marocain.</p>
+      <p><a href="https://auto-manag-kves.github.io/Auto-Manag-KVES/"><b>▶ Ouvrir</b></a> · <a href="https://darkangeldaoud.github.io/KVES-Auto-Manag-Vitrine/">Vitrine</a> · <a href="https://github.com/DarkAngelDaoud/Auto-Manag-KVES">Code</a></p>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://darkangeldaoud.github.io/KVES-Coach-Mass-Vitrine/"><img src="https://darkangeldaoud.github.io/KVES-Coach-Mass-Vitrine/img/apercu.jpg" alt="Aperçu de Coach-Mass KVES" width="100%"></a>
+      <p><b>Coach-Mass KVES</b><br>Séances guidées à la voix, repas et suivi, à la maison et sans matériel.</p>
+      <p><a href="https://coach-mass-kves.github.io/Coach-Mass-KVES/"><b>▶ Ouvrir</b></a> · <a href="https://darkangeldaoud.github.io/KVES-Coach-Mass-Vitrine/">Vitrine</a> · <a href="https://github.com/DarkAngelDaoud/Coach-Mass-KVES">Code</a></p>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://darkangeldaoud.github.io/badgequest-offline/"><img src="https://darkangeldaoud.github.io/badgequest-offline/docs/apercu.jpg" alt="Aperçu de BadgeQuest Offline" width="100%"></a>
+      <p><b>BadgeQuest Offline</b><br>Quêtes, chrono et suivi pour gagner les badges GitHub honnêtement.</p>
+      <p><a href="https://darkangeldaoud.github.io/badgequest-offline/"><b>▶ Ouvrir</b></a> · <a href="https://github.com/DarkAngelDaoud/badgequest-offline">Code</a></p>
+    </td>
+  </tr>
+</table>
+
+<p align="center">Toutes les présentations : <a href="https://github.com/DarkAngelDaoud">profil KVES Services &amp; Tech</a></p>
 
 ---
 

@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.jpg" alt="Auto Manag KVES" width="100%"></p>
+<p align="center"><a href="https://auto-manag-kves.github.io/Auto-Manag-KVES/"><img src="docs/banner.jpg" alt="Auto Manag KVES" width="100%"></a></p>
 
 # Auto Manag KVES
 
@@ -7,6 +7,8 @@ L-application dyal jib l-moqawil dhati (auto-entrepreneur) f l-Maghrib: l-client
 Version 2.1 ([l-jdid, b l-français](MISE-A-JOUR.txt)) · © KVES · Application web li kat t-installa (PWA) · Kol l-données dyalek kat-bqa f telephone dyalek
 
 **Lghat dyal had l-README:** [Français](README.md) · [English](README.en.md) · [العربية](README.ar.md) · Darija
+
+**[Fte7 l-application](https://auto-manag-kves.github.io/Auto-Manag-KVES/)** · [Chouf-ha b t-tsawer w l-video](https://darkangeldaoud.github.io/KVES-Auto-Manag-Vitrine/) · [Dépôt dyal l-publication](https://github.com/Auto-Manag-KVES/Auto-Manag-KVES)
 
 > **Tanbih:** had t-tarjama l-darija (b l-harf latini) khassha t-t9ra men chi wahed li kay-hdar darija mzyan 9bel ma tn-chr l-l-3amm.
 
@@ -47,7 +49,10 @@ Version 2.1 ([l-jdid, b l-français](MISE-A-JOUR.txt)) · © KVES · Application
 
 T-installa merra wa7da, m3a internet. L-3onwan dyal l-application:
 
-`https://darkangeldaoud.github.io/Auto-Manag-KVES/`
+**[https://auto-manag-kves.github.io/Auto-Manag-KVES/](https://auto-manag-kves.github.io/Auto-Manag-KVES/)**
+
+> [!NOTE]
+> Kat-khdem b l-application men zman? Had l-3onwan kay-beddel l-3onwan l-9dim, `darkangeldaoud.github.io/Auto-Manag-KVES/`. L-données dyalek ma kay-t-n9louch bo7dhom: f l-3onwan l-9dim, fte7 **Plus > Sauvegarde**, w tbe3 **le déménagement guidé**. Ma tmse7 walo 9bel ma t9aren l-ar9am f j-jouj.
 
 **Android (Chrome)**
 1. Fte7 l-3onwan f Chrome.
@@ -148,6 +153,30 @@ L-tests: `cd tests && npm ci && npx playwright install chromium && node run.js` 
 - Version Android (APK) l-7imaya a9wa dyal l-application.
 - Murajaa dyal t-tarjamat men tara2 nas lughatohom l-oula.
 - Ta2kid n-nqat l-qanouniya li t-dekret lfo9.
+
+## L-applications dyal KVES
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://darkangeldaoud.github.io/KVES-Auto-Manag-Vitrine/"><img src="https://darkangeldaoud.github.io/KVES-Auto-Manag-Vitrine/img/apercu.jpg" alt="Aperçu dyal Auto Manag KVES" width="100%"></a>
+      <p><b>Auto Manag KVES</b><br>Factures PDF, plafond w déclarations dyal l-auto-entrepreneur l-maghribi.</p>
+      <p><a href="https://auto-manag-kves.github.io/Auto-Manag-KVES/"><b>▶ Fte7</b></a> · <a href="https://darkangeldaoud.github.io/KVES-Auto-Manag-Vitrine/">Vitrine</a> · <a href="https://github.com/DarkAngelDaoud/Auto-Manag-KVES">Code</a></p>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://darkangeldaoud.github.io/KVES-Coach-Mass-Vitrine/"><img src="https://darkangeldaoud.github.io/KVES-Coach-Mass-Vitrine/img/apercu.jpg" alt="Aperçu dyal Coach-Mass KVES" width="100%"></a>
+      <p><b>Coach-Mass KVES</b><br>Séances m-guidyin b s-sout, l-makla w s-suivi, f d-dar w bla matériel.</p>
+      <p><a href="https://coach-mass-kves.github.io/Coach-Mass-KVES/"><b>▶ Fte7</b></a> · <a href="https://darkangeldaoud.github.io/KVES-Coach-Mass-Vitrine/">Vitrine</a> · <a href="https://github.com/DarkAngelDaoud/Coach-Mass-KVES">Code</a></p>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://darkangeldaoud.github.io/badgequest-offline/"><img src="https://darkangeldaoud.github.io/badgequest-offline/docs/apercu.jpg" alt="Aperçu dyal BadgeQuest Offline" width="100%"></a>
+      <p><b>BadgeQuest Offline</b><br>Quêtes, chrono w suivi bach terbe7 les badges GitHub b n-nzaha.</p>
+      <p><a href="https://darkangeldaoud.github.io/badgequest-offline/"><b>▶ Fte7</b></a> · <a href="https://github.com/DarkAngelDaoud/badgequest-offline">Code</a></p>
+    </td>
+  </tr>
+</table>
+
+<p align="center">Ga3 l-présentations: <a href="https://github.com/DarkAngelDaoud">profil KVES Services &amp; Tech</a></p>
 
 ---
 
