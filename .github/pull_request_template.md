@@ -11,6 +11,7 @@
 
 ## Périmètre et risques
 
+- [ ] Une seule modification par demande.
 - [ ] Le diff reste limité à l'objectif annoncé.
 - [ ] Les effets sur les données, le stockage, les PWA et les utilisateurs sont décrits si concernés.
 - [ ] Un plan de sauvegarde et de retour arrière est indiqué pour toute modification de données ou de comportement en production.
@@ -42,7 +43,7 @@ Ne pas confondre notification, accusé de réception et avis rendu. Ne pas fusio
 
 ## Contrôles spécifiques Auto-Manag
 
-- [ ] `cd tests && node run.js` réussit; toute suite conditionnée par la signature est signalée distinctement.
+- [ ] `cd tests && node run.js` réussit; la suite `maj-lente.js`, qui échoue tant que la version n'est pas signée, est signalée distinctement.
 - [ ] Textes présents dans les quatre langues; arabe/darija à relire sont explicitement signalés.
 - [ ] Si un fichier applicatif change : version, `MISE-A-JOUR.txt` et `node outils/manifeste.js` sont cohérents.
 - [ ] Le manifeste et les vérifications de signature sont validés; la signature finale reste au propriétaire.
