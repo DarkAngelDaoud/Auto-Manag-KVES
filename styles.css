@@ -447,3 +447,11 @@ button.mrow:focus-visible, .mdet > summary:focus-visible { outline-offset: -3px;
 #fete-card select{width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;min-height:44px}
 #fete-card .row-between{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #fete-state{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--pri) 14%,transparent);color:var(--pri)}
+
+/* Correctif revue Claude #6501348724 : jauge des 4 saisons en clair + motifs RTL en arabe */
+:root:is([data-fete=printemps],[data-fete=ete],[data-fete=automne],[data-fete=hiver]) .hero{--ftr:rgba(255,255,255,.2);--fpr:#3DD68C;--ftk:#FFD27A}
+:root[dir=rtl][data-fete=aid_fitr] .entete.deco{background:radial-gradient(90% 100% at 12% 15%,rgba(245,207,118,.34),transparent 50%),url(fete-zellige.svg) left top/130px auto no-repeat,var(--fbg)}
+:root[dir=rtl][data-fete=maroc] .entete.deco{background:url(fete-zellige.svg) left top/130px auto no-repeat,linear-gradient(225deg,#7A1624,#0B4D35)}
+:root[dir=rtl][data-fete=mille_etoiles] .entete.deco{background:url(fete-toits.svg) left bottom/auto 22px repeat-x,url(fete-feux.svg) left 22% top/auto 100% no-repeat,linear-gradient(225deg,#10254D,#3E1F5C)}
+:root[dir=rtl][data-fete=zellige] .entete.deco{background:url(fete-zellige.svg) left top/130px auto no-repeat,var(--fbg)}
+:root[dir=rtl][data-fete=feux] .entete.deco{background:url(fete-toits.svg) left bottom/auto 22px repeat-x,url(fete-feux.svg) left 22% top/auto 100% no-repeat,var(--fbg)}
