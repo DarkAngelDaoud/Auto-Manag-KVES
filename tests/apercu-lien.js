@@ -1,6 +1,6 @@
 // Tests V2.1.95 : aperçu du lien partagé (titre, description, image) et présentations à jour. Lancés par run.js
 const fs=require('fs'),path=require('path');const R=path.join(__dirname,'..');let ok=0,ko=0;const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};
-const h=fs.readFileSync(path.join(R,'index.html'),'utf8'),U='https://darkangeldaoud.github.io/Auto-Manag-KVES/';
+const h=fs.readFileSync(path.join(R,'index.html'),'utf8'),U='https://auto-manag-kves.github.io/Auto-Manag-KVES/';
 const m=k=>{const r=h.match(new RegExp('<meta (?:property|name)="'+k+'" content="([^"]*)">'));return r?r[1]:''};
 T('titre et description présents',m('og:title').length>10&&m('og:description').length>40&&m('description')===m('og:description'));
 T('description assez courte pour les aperçus (160 caractères)',m('description').replace(/&#39;/g,"'").length<=160);
