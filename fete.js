@@ -115,9 +115,9 @@
   }
 
   function decorFinAnnee(md) {
-    for (let i = 0; i < FETES.length; i++) {
-      if (md >= FETES[i][1] && md <= FETES[i][2]) return FETES[i][0];
-    }
+    // Décision propriétaire 24/12/2026 (#8045761114) : « Le Royaume des Mille Étoiles » du 17 déc. au 10 janv.
+    // Les anciens décors (neige, zellige, feux) restent disponibles dans le sélecteur manuel avec leurs 4 SVG intacts.
+    if (md >= '12-17' || md <= '01-10') return 'mille_etoiles';
     return null;
   }
 
@@ -228,10 +228,10 @@
     if (isl.ramadan) {
       return { key: 'ramadan', season: sea, reason: 'ramadan', voeu: 'fete.v.ramadan', source: isl.source, islamic: isl.hijri };
     }
-    // 3b. Période longue : décor de fin d'année (17 déc. – 10 janv.).
+    // 3b. Période longue : décor de fin d'année (17 déc. – 10 janv. : « Le Royaume des Mille Étoiles »).
     const fin = decorFinAnnee(md);
     if (fin) {
-      return { key: fin, season: sea, reason: 'fin_annee', voeu: fin === 'feux' ? 'fete.an' : 'fete.fin', source: 'civil', islamic: isl.hijri };
+      return { key: fin, season: sea, reason: 'fin_annee', voeu: 'fete.v.' + fin, source: 'civil', islamic: isl.hijri };
     }
     // 4. Saison météorologique.
     return { key: sea, season: sea, reason: 'saison', voeu: 'fete.v.' + sea, source: 'season', islamic: isl.hijri };

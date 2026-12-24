@@ -126,24 +126,28 @@ T('fixture 2030-01-11 (Ramadan) : Manifeste gagne', fix20300111.key === 'maroc',
 T('fixture 2030-01-12 (Ramadan) : Ramadan reste actif', fix20300112.key === 'ramadan', fix20300112);
 
 // 8. Correction lunaire locale -1 / 0 / +1 (changement de mois/année + 2 janv. 2031 + limite 10 janv.)
-T('offset 0 : 2030-12-25 = zellige, 2030-12-26 = ramadan', F.resolveAuto(dt(2030, 12, 25), { offset: 0 }).key === 'zellige' && F.resolveAuto(dt(2030, 12, 26), { offset: 0 }).key === 'ramadan');
+T('offset 0 : 2030-12-25 = mille_etoiles, 2030-12-26 = ramadan', F.resolveAuto(dt(2030, 12, 25), { offset: 0 }).key === 'mille_etoiles' && F.resolveAuto(dt(2030, 12, 26), { offset: 0 }).key === 'ramadan');
 T('offset -1 : 2030-12-25 = ramadan (avance 1 j)', F.resolveAuto(dt(2030, 12, 25), { offset: -1 }).key === 'ramadan');
-T('offset +1 : 2030-12-26 = zellige, 2030-12-27 = ramadan (décale +1 j)', F.resolveAuto(dt(2030, 12, 26), { offset: 1 }).key === 'zellige' && F.resolveAuto(dt(2030, 12, 27), { offset: 1 }).key === 'ramadan');
+T('offset +1 : 2030-12-26 = mille_etoiles, 2030-12-27 = ramadan (décale +1 j)', F.resolveAuto(dt(2030, 12, 26), { offset: 1 }).key === 'mille_etoiles' && F.resolveAuto(dt(2030, 12, 27), { offset: 1 }).key === 'ramadan');
 T('offset -1/+1 sur 2031-01-02 : Ramadan actif', F.resolveAuto(dt(2031, 1, 2), { offset: -1 }).key === 'ramadan' && F.resolveAuto(dt(2031, 1, 2), { offset: 1 }).key === 'ramadan');
-T('offset -1/+1 sur limite 2030-01-10 : Ramadan (vs décor)', F.resolveAuto(dt(2030, 1, 10), { offset: -1 }).key === 'ramadan' && F.resolveAuto(dt(2030, 1, 10), { offset: 1 }).key === 'ramadan');
+T('offset -1/+1 sur limite 2031-01-10 : Ramadan (vs décor)', F.resolveAuto(dt(2031, 1, 10), { offset: -1 }).key === 'ramadan' && F.resolveAuto(dt(2031, 1, 10), { offset: 1 }).key === 'ramadan');
 T('offset +1 passage année : 2031-12-16 = hiver (pas encore ramadan), 2031-12-17 = ramadan', F.resolveAuto(dt(2031, 12, 16), { offset: 1 }).key === 'hiver' && F.resolveAuto(dt(2031, 12, 17), { offset: 1 }).key === 'ramadan');
 
 // 9. Migration amk.fete = '0' et modes manuels
 T('migration "0" reste off', F.normalizeMode('0') === 'off' && F.resolve(dt(2026, 12, 20), { mode: '0' }).key === null);
 T('mode "season" renvoie la saison même pendant fête', F.resolve(dt(2031, 1, 1), { mode: 'season' }).key === 'hiver');
 T('mode manuel "yennayer" prime sur automatique', F.resolve(dt(2026, 7, 15), { mode: 'yennayer' }).key === 'yennayer');
-T('mode "auto" ou "1" rétablit le calcul automatique', F.normalizeMode('1') === 'auto' && F.resolve(dt(2026, 12, 20), { mode: 'auto' }).key === 'neige');
+T('mode "auto" ou "1" rétablit le calcul automatique', F.normalizeMode('1') === 'auto' && F.resolve(dt(2026, 12, 20), { mode: 'auto' }).key === 'mille_etoiles');
 
 // 10. Décor fin d'année hérité + budget 50 KiB (51 200 o)
-T('décor 17-24 déc. = neige, 25-31 = zellige, 2-10 janv. = feux',
-  F.resolveAuto(dt(2026, 12, 17), { hijriFn: () => ({ y: 1448, m: 7, d: 1 }) }).key === 'neige' &&
-  F.resolveAuto(dt(2026, 12, 25), { hijriFn: () => ({ y: 1448, m: 7, d: 9 }) }).key === 'zellige' &&
-  F.resolveAuto(dt(2027, 1, 2), { hijriFn: () => ({ y: 1448, m: 7, d: 17 }) }).key === 'feux'
+T('décor 17 déc. – 10 janv. = mille_etoiles (anciens thèmes dispo en manuel)',
+  F.resolveAuto(dt(2026, 12, 17), { hijriFn: () => ({ y: 1448, m: 7, d: 1 }) }).key === 'mille_etoiles' &&
+  F.resolveAuto(dt(2026, 12, 25), { hijriFn: () => ({ y: 1448, m: 7, d: 9 }) }).key === 'mille_etoiles' &&
+  F.resolveAuto(dt(2027, 1, 2), { hijriFn: () => ({ y: 1448, m: 7, d: 17 }) }).key === 'mille_etoiles' &&
+  F.resolveAuto(dt(2027, 1, 10), { hijriFn: () => ({ y: 1448, m: 7, d: 25 }) }).key === 'mille_etoiles' &&
+  F.resolve(dt(2026, 7, 15), { mode: 'neige' }).key === 'neige' &&
+  F.resolve(dt(2026, 7, 15), { mode: 'zellige' }).key === 'zellige' &&
+  F.resolve(dt(2026, 7, 15), { mode: 'feux' }).key === 'feux'
 );
 const root = path.resolve(__dirname, '..');
 const svgs = ['fete-neige.svg', 'fete-zellige.svg', 'fete-feux.svg', 'fete-toits.svg'];

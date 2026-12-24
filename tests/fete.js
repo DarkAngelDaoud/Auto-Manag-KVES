@@ -43,13 +43,13 @@ const T = (n, c) => { console.log(c ? 'OK  ' : 'FAIL', n); c ? ok++ : ko++; };
   let ca = null;
   for (const [d, k] of [
     ['2026-12-16T23:59:59', 'hiver'],
-    ['2026-12-17T00:00:01', 'neige'],
-    ['2026-12-24T23:59:59', 'neige'],
-    ['2026-12-25T00:00:01', 'zellige'],
-    ['2026-12-31T23:59:59', 'zellige'],
+    ['2026-12-17T00:00:01', 'mille_etoiles'],
+    ['2026-12-24T23:59:59', 'mille_etoiles'],
+    ['2026-12-25T00:00:01', 'mille_etoiles'],
+    ['2026-12-31T23:59:59', 'mille_etoiles'],
     ['2027-01-01T00:00:01', 'mille_etoiles'],
-    ['2027-01-02T00:00:01', 'feux'],
-    ['2027-01-10T23:59:59', 'feux'],
+    ['2027-01-02T00:00:01', 'mille_etoiles'],
+    ['2027-01-10T23:59:59', 'mille_etoiles'],
     ['2027-01-11T00:00:01', 'maroc'],
     ['2027-01-12T00:00:01', 'hiver'],
     ['2027-01-14T00:00:01', 'yennayer'],
@@ -102,7 +102,7 @@ const T = (n, c) => { console.log(c ? 'OK  ' : 'FAIL', n); c ? ok++ : ko++; };
   await p.click('[data-foff="1"]');
   await p.evaluate(() => nav('home'));
   e = await etat();
-  T('ajustement lunaire +1 : 2030-12-26 reste zellige', e.k === 'zellige');
+  T('ajustement lunaire +1 : 2030-12-26 reste mille_etoiles', e.k === 'mille_etoiles');
   await p.evaluate(() => nav('more', 'aff'));
   await p.click('[data-foff="0"]');
   await p.evaluate(() => nav('home'));
@@ -110,9 +110,9 @@ const T = (n, c) => { console.log(c ? 'OK  ' : 'FAIL', n); c ? ok++ : ko++; };
   T('ajustement lunaire 0 : 2030-12-26 repasse ramadan', e.k === 'ramadan');
 
   // Retour au premier plan après minuit sans rechargement
-  await at('2026-12-25T08:00:00');
+  await at('2027-01-14T08:00:00');
   await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
-  T('visibilitychange : décor suit la nouvelle date', await p.evaluate(() => document.documentElement.dataset.fete === 'zellige' && !!document.querySelector('.entete.deco')));
+  T('visibilitychange : décor suit la nouvelle date', await p.evaluate(() => document.documentElement.dataset.fete === 'yennayer' && !!document.querySelector('.entete.deco')));
 
   // Saisie sans décor & conservation au changement de date
   await p.evaluate(() => nav('inv', 'form'));
@@ -120,6 +120,58 @@ const T = (n, c) => { console.log(c ? 'OK  ' : 'FAIL', n); c ? ok++ : ko++; };
   await at('2027-01-11T08:00:00');
   await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   T('saisie conservée au changement de date', await p.evaluate(() => !!route.sub && document.documentElement.dataset.fete === 'maroc'));
+
+
+  // Vœu feux sans année figée (2028)
+  await at('2028-01-05T10:00:00');
+  await p.evaluate(() => nav('more', 'aff'));
+  await p.selectOption('#fete-mode', 'feux');
+  await p.evaluate(() => nav('home'));
+  e = await etat();
+  T('vœu feux sans année figée (pas de « 2027 »)', e.k === 'feux' && !/2027/.test(e.v));
+
+  // Contraste WCAG ≥ 3.0 en mode sombre ET clair, FR et AR, pour les 4 saisons (titre .fetev + sous-titre .entete small)
+  const lum = (r, g, b) => {
+    const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const ratio = (c1, c2) => {
+    const l1 = lum(...c1), l2 = lum(...c2);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  };
+  const parseRgb = s => (s.match(/\d+(\.\d+)?/g) || []).slice(0, 3).map(Number);
+  let minC = 99, minLabel = '';
+  for (const th of ['light', 'dark']) {
+    for (const l of ['fr', 'ar']) {
+      for (const s of ['printemps', 'ete', 'automne', 'hiver']) {
+        const res = await p.evaluate(({ th, l, s }) => {
+          localStorage.setItem('amk.theme', th);
+          document.documentElement.dataset.theme = th;
+          localStorage.setItem('amk.fete', s);
+          setLang(l);
+          nav('home');
+          const el = document.querySelector('.entete.deco');
+          const cs = getComputedStyle(el);
+          const bg1 = getComputedStyle(document.documentElement).getPropertyValue('--fbg').trim();
+          const bg2 = getComputedStyle(document.documentElement).getPropertyValue('--fbg2').trim() || bg1;
+          const vCol = getComputedStyle(document.querySelector('.fetev')).color;
+          const bCol = getComputedStyle(document.querySelector('.entete .brand')).color;
+          const tmp = document.createElement('span');
+          const resolveColor = c => { tmp.style.color = c; document.body.appendChild(tmp); const out = getComputedStyle(tmp).color; tmp.remove(); return out; };
+          return { bg1: resolveColor(bg1), bg2: resolveColor(bg2), vCol, bCol, hasBg2: cs.backgroundImage.includes('linear-gradient') };
+        }, { th, l, s });
+        for (const [fn, fc] of [['titre', parseRgb(res.vCol)], ['brand', parseRgb(res.bCol)]]) {
+          for (const [bn, bc] of [['bg1', parseRgb(res.bg1)], ['bg2', parseRgb(res.bg2)]]) {
+            const cr = ratio(fc, bc);
+            if (cr < minC) { minC = cr; minLabel = `${th} ${l} ${s} ${fn}/${bn}=${cr.toFixed(2)}`; }
+            if (cr < 3.0) T(`contraste faible: ${th} ${l} ${s} ${fn}/${bn}=${cr.toFixed(2)}`, false);
+          }
+        }
+      }
+    }
+  }
+  T(`contraste WCAG 4 saisons light/dark FR/AR (min ${minC.toFixed(2)} >= 3.0 : ${minLabel})`, minC >= 3.0);
+  await p.evaluate(() => { localStorage.setItem('amk.theme', 'light'); document.documentElement.dataset.theme = 'light'; localStorage.setItem('amk.fete', 'auto'); setLang('fr'); });
 
   // FR / EN / AR (RTL) × 320 / 390 / 1280 sans débordement
   for (const l of ['fr', 'en', 'ar']) {
