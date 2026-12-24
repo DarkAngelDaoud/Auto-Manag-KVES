@@ -1092,5 +1092,8 @@ LANGS.en={
 "log.fdv.off": "Billing device removed",
 "pl.vits": "Your auto-entrepreneur business. Offline. Encrypted.",
 "pl.vitgo": "See the presentation site",
-"pl.app": "App"
+"pl.pref": "Preferences",
+"pl.dsec": "Data and security",
+"pl.help": "Help and support",
+"pl.app": "Application"
 };
