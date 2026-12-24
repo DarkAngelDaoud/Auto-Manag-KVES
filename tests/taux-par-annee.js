@@ -26,6 +26,6 @@ T('Réglages : note des années conservées',/propres taux/.test(await p.textCon
 await p.fill('#p_taux','3');await p.click('#ps');await p.waitForTimeout(400);
 T('second changement : l\'année déjà figée n\'est pas écrasée',await p.evaluate(y=>db.paramsAn[y-1].taux===1,Y)&&await tax(Y-1)===10&&await tax(Y)===30);
 T('données inchangées',await p.evaluate(()=>db.encaissements.length===2));
-for(const f of['langues.js','lang-en.js','lang-ar.js','lang-ary.js']){const s=await (await fetch(BASE+f)).text();T('clé loi.hist dans '+f,s.includes('loi.hist'))}
+for(const f of['langues.js','lang-en.js','lang-ar.js']){const s=await (await fetch(BASE+f)).text();T('clé loi.hist dans '+f,s.includes('loi.hist'))}
 T('aucune erreur JS/CSP',errs.length===0);if(errs.length)console.log(errs);
 console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();

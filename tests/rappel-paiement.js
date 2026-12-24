@@ -32,6 +32,6 @@ await p.waitForTimeout(300);
 T('déclaration payée : plus de rappel de paiement',!/Déclaration T1 \d{4} faite : paiement/.test(N(await p.textContent('body'))));
 // langues
 const keys=['dc.topay.d','dc.topay.0','dc.paylate','dc.paylate.0'];
-for(const f of ['langues.js','lang-en.js','lang-ar.js','lang-ary.js']){const s=await (await fetch(BASE+f)).text();T('clés présentes dans '+f,keys.every(k=>s.includes(k)))}
+for(const f of ['langues.js','lang-en.js','lang-ar.js']){const s=await (await fetch(BASE+f)).text();T('clés présentes dans '+f,keys.every(k=>s.includes(k)))}
 T('aucune erreur JS',errs.length===0);if(errs.length)console.log(errs.join('\n'));
 console.log(ko?'ECHECS '+ko:'OK '+ok);await b.close();process.exit(ko?1:0)})();

@@ -6,7 +6,7 @@ Le gestionnaire de poche de l'auto-entrepreneur marocain : clients, devis et fac
 
 Version 2.1 ([nouveautés](MISE-A-JOUR.txt)) · © KVES · Application web installable (PWA) · Toutes tes données restent sur ton téléphone
 
-**Langues du README :** Français · [English](README.en.md) · [العربية](README.ar.md) · [Darija](README.darija.md)
+**Langues du README :** Français · [English](README.en.md) · [العربية](README.ar.md)
 
 **[Ouvrir l'application](https://auto-manag-kves.github.io/Auto-Manag-KVES/)** · [Découvrir en images et en vidéo](https://darkangeldaoud.github.io/KVES-Auto-Manag-Vitrine/) · [Dépôt de publication](https://github.com/Auto-Manag-KVES/Auto-Manag-KVES)
 
@@ -20,7 +20,7 @@ Version 2.1 ([nouveautés](MISE-A-JOUR.txt)) · © KVES · Application web insta
 - **Hors ligne** : après la première ouverture, tout fonctionne sans internet.
 - **Chiffré** : tes données sont toujours chiffrées (AES-256) ; le mot de passe maître est facultatif (tu peux l'activer ou le désactiver dans Plus > Sécurité) et une clé de récupération protège tes sauvegardes. Aucun compte, aucune publicité, aucun suivi, aucun envoi de données.
 - **Pensé pour le régime auto-entrepreneur marocain** : plafond annuel, impôt de 1 % ou 0,5 %, échéances des déclarations, droit complémentaire, règles de retard.
-- **Quatre langues** : français, English, العربية (écriture de droite à gauche), darija.
+- **Trois langues** : français, English, العربية (écriture de droite à gauche).
 - **Deux appareils** : synchronisation directe par QR code, sans serveur.
 
 ## À quoi ça sert
@@ -122,7 +122,7 @@ Limite honnête : la signature prouve l'origine et détecte toute modification ;
 
 Les règles sont dans l'application (Plus > Règles légales) avec leur source, et modifiables si la loi change : loi 114-13 (statut de l'auto-entrepreneur), Code général des impôts (art. 73, 82 bis, 184, 208), décret 2-21-928 (droit complémentaire et cotisation sociale), loi 98-15.
 
-**Encore à confirmer auprès de ton guichet ou de ton comptable :** l'obligation de l'ICE du client sur les factures, le cumul de deux catégories d'activité, la façon dont la tranche de droit complémentaire est retenue en cours d'année (le simulateur fait une estimation), l'arrêté fixant la majoration de 1 % par mois, et les montants exacts de cotisation. La traduction en darija a été relue par un locuteur natif ; les traductions anglaise et arabe restent à faire relire.
+**Encore à confirmer auprès de ton guichet ou de ton comptable :** l'obligation de l'ICE du client sur les factures, le cumul de deux catégories d'activité, la façon dont la tranche de droit complémentaire est retenue en cours d'année (le simulateur fait une estimation), l'arrêté fixant la majoration de 1 % par mois, et les montants exacts de cotisation. Les traductions anglaise et arabe restent à faire relire.
 
 ---
 
@@ -136,8 +136,8 @@ Application web statique : HTML, CSS et JavaScript, sans outil de compilation. U
 | `app-noyau.js`, `app-vues.js`, `app-factures.js`, `app-declarations.js`, `app-depenses.js`, `app-encaissements.js`, `app-reglages.js`, `app-maj.js` | Logique, par domaine |
 | `securite.js` | Chiffrement et coffre |
 | `donnees.js`, `regles-2026.js`, `regles-2027.js` | Version et règles légales par année (avec sources) |
-| `langues.js`, `lang-en.js`, `lang-ar.js`, `lang-ary.js` | Textes en français (référence), anglais, arabe, darija |
-| `aide.js`, `aide-en.js`, `aide-ar.js`, `aide-ary.js` | Mode d'emploi intégré |
+| `langues.js`, `lang-en.js`, `lang-ar.js` | Textes en français (référence), anglais, arabe |
+| `aide.js`, `aide-en.js`, `aide-ar.js` | Mode d'emploi intégré |
 | `synchro.js`, `qr.js`, `jsqr.js` | Synchronisation entre deux appareils, QR codes |
 | `pdf.js` | Factures, devis, avoirs et récapitulatifs PDF |
 | `signature.js`, `kves-automanag-cle-publique.txt`, `SIGNATURE-KVES.txt`, `SIGNATURE-KVES.sig` | Vérification de la signature |
@@ -154,7 +154,7 @@ Le détail est dans [ARCHITECTURE.md](ARCHITECTURE.md). Tests : `cd tests && npm
 
 | Version | Apports |
 |---|---|
-| 2.1 | Devis, avoirs, relances, factures récurrentes ; règles légales par année ; mot de passe facultatif ; mode d'emploi intégré ; darija ; copies automatiques ; synchronisation entre deux appareils |
+| 2.1 | Devis, avoirs, relances, factures récurrentes ; règles légales par année ; mot de passe facultatif ; mode d'emploi intégré ; copies automatiques ; synchronisation entre deux appareils |
 | 2.0 | Signature numérique KVES (Ed25519) vérifiable dans l'application, mises à jour mal signées refusées |
 | 1.8 | Visuel moderne et aéré, sécurité renforcée (politique stricte, délai après échecs), relecture des traductions |
 | 1.7 | Conformité : règles de retard (CGI), droit complémentaire, cotisation sociale, simulateur, santé du coffre, alertes de radiation, déclaration mensuelle ou trimestrielle |
@@ -171,7 +171,7 @@ Historique complet : [MISE-A-JOUR.txt](MISE-A-JOUR.txt).
 ## Feuille de route
 
 - Version Android (APK), à l'étude, pour une protection de l'application plus forte.
-- Relecture par une personne de langue maternelle des traductions de l'application en arabe et en anglais, et des README en arabe et en darija.
+- Relecture par une personne de langue maternelle des traductions de l'application en arabe et en anglais, et du README en arabe.
 - Confirmation des points légaux listés ci-dessus.
 
 ## Les applications KVES

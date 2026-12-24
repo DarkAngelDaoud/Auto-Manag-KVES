@@ -51,5 +51,5 @@ const r=await boot(b,true);await r.p.waitForFunction(()=>window.REGLES_FICHIERS&
 await r.p.evaluate(()=>{(window.REGLES_FICHIERS=window.REGLES_FICHIERS||{})[2027]={annee:2027,verifie:'2027-01-10',source:'test',params:{taux:2,plafond:250000,tauxCommerce:1,plafondCommerce:600000}};nav('more','regles')});await r.p.waitForSelector('#rgno');
 await r.p.click('#rgno');await r.p.waitForTimeout(500);
 T('Garder mes valeurs : réglages inchangés, plus de proposition',await r.p.evaluate(()=>db.params.taux===1&&db.params.plafond===200000&&db.params.reglesAn===2027&&reglesPropo()===null));
-for(const f of['langues.js','lang-en.js','lang-ar.js','lang-ary.js']){const s=await (await fetch(BASE+f)).text();T('clés rg.pr.* dans '+f,['rg.pr.t','rg.pr.d','rg.pr.ok','rg.pr.no','rg.pr.n'].every(k=>s.includes(k)))}
+for(const f of['langues.js','lang-en.js','lang-ar.js']){const s=await (await fetch(BASE+f)).text();T('clés rg.pr.* dans '+f,['rg.pr.t','rg.pr.d','rg.pr.ok','rg.pr.no','rg.pr.n'].every(k=>s.includes(k)))}
 console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();

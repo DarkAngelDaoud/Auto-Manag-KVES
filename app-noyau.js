@@ -79,7 +79,7 @@ let nf2=new Intl.NumberFormat(NFLOC(),{minimumFractionDigits:2,maximumFractionDi
 const nfFr2=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}),dhxFr=c=>nfFr2.format(c/100)+' DH',nfFrE=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:8}),fmtFr=d=>d.getDate()+' '+LANGS.fr.m[d.getMonth()]+' '+d.getFullYear();   // documents : toujours en français
 function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=isAr()?'rtl':'ltr';MOIS=t('m');nf=new Intl.NumberFormat(NFLOC());nf2=new Intl.NumberFormat(NFLOC(),{minimumFractionDigits:2,maximumFractionDigits:2});nfE=new Intl.NumberFormat(NFLOC(),{minimumFractionDigits:2,maximumFractionDigits:8})}
 function setLang(l){if(!LANGS[l])return;LANG=l;try{localStorage.setItem('amk.lang',l)}catch{}applyLang()}
-const langBar=()=>`<div class="seg langbar" dir="ltr">${[['fr','Français'],['en','English'],['ar','العربية'],['ary','Darija']].map(([k,n])=>`<button data-lang="${k}" aria-pressed="${LANG===k}" lang="${k}">${n}</button>`).join('')}</div>`;
+const langBar=()=>`<div class="seg langbar" dir="ltr">${[['fr','Français'],['en','English'],['ar','العربية']].map(([k,n])=>`<button data-lang="${k}" aria-pressed="${LANG===k}" lang="${k}">${n}</button>`).join('')}</div>`;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lang]');if(!b)return;setLang(b.dataset.lang);if(typeof db!=='undefined'&&db)viewApp();else location.reload()});
 applyLang();
 const dhx=c=>ltr(nf2.format(c/100)+SP()+'DH');   // centimes -> DH avec décimales

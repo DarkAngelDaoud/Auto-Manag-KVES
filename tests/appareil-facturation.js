@@ -31,6 +31,6 @@ await B.evaluate(()=>nav('more','sync'));await B.waitForSelector('#fdvset');awai
 await emit(B);await B.waitForFunction(()=>db.documents.length===2);await B.waitForSelector('#fpdf');T('B devenu appareil de facturation : plus d\'avertissement',await B.locator('#cfb').count()===0);
 await B.evaluate(()=>nav('more','sync'));await B.waitForSelector('#fdvoff');await B.click('#fdvoff');await B.waitForFunction(()=>/Aucun appareil/.test(document.querySelector('#fdv').textContent));
 T('« Ne plus utiliser » : aucun appareil choisi',await B.evaluate(()=>!db.factDev.id));
-for(const f of['langues.js','lang-en.js','lang-ar.js','lang-ary.js']){const s=await (await fetch(BASE+f)).text();T('clés fdv.* dans '+f,['fdv.title','fdv.hint','fdv.warn','fdv.go','fdv.off','fdv.n.mac','log.fdv.off'].every(k=>s.includes(k+"'")||s.includes(k+'"')))}
+for(const f of['langues.js','lang-en.js','lang-ar.js']){const s=await (await fetch(BASE+f)).text();T('clés fdv.* dans '+f,['fdv.title','fdv.hint','fdv.warn','fdv.go','fdv.off','fdv.n.mac','log.fdv.off'].every(k=>s.includes(k+"'")||s.includes(k+'"')))}
 T('aucune erreur JS/CSP',errs.length===0);if(errs.length)console.log(errs);
 console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();

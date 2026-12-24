@@ -23,5 +23,5 @@ await q.p.evaluate(()=>nav('more','regles'));await q.p.waitForSelector('#ai');
 T('2027 : bandeau aussi dans l\'écran Règles',/datent de la loi de finances 2026/.test(N(await q.p.textContent('body'))));
 T('aucune donnée stockée par le bandeau',await q.p.evaluate(()=>!JSON.stringify(db).includes('REGLES_')));
 T('aucune erreur (2027)',q.errs.length===0);if(q.errs.length)console.log(q.errs);
-for(const f of['langues.js','lang-en.js','lang-ar.js','lang-ary.js']){const s=await (await fetch(BASE+f)).text();T('clés rg.old et rg.fresh dans '+f,s.includes('rg.old')&&s.includes('rg.fresh'))}
+for(const f of['langues.js','lang-en.js','lang-ar.js']){const s=await (await fetch(BASE+f)).text();T('clés rg.old et rg.fresh dans '+f,s.includes('rg.old')&&s.includes('rg.fresh'))}
 console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();

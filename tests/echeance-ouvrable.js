@@ -20,6 +20,6 @@ T('alerte et prochaine échéance basées sur la date reportée',await p.evaluat
 await p.evaluate(()=>nav('more','decl'));await p.waitForSelector('.card');
 T('fiche de période : échéance initiale et report indiqués',/Échéance initiale : \d+ \S+ \d{4}\. Reportée au premier jour ouvrable qui suit \(CGI, art\. 163-I\)/.test(N(await p.textContent('body'))));
 T('règle « Déclaration » : mention du report, source art. 163-I',await p.evaluate(()=>{const r=REGLES.find(x=>x.id==='dc');return /premier jour ouvrable/.test(r.t)&&/163-I/.test(r.s)}));
-for(const f of['langues.js','lang-en.js','lang-ar.js','lang-ary.js']){const s=await (await fetch(BASE+f)).text();T('clé dc.report et 163-I dans '+f,s.includes('dc.report')&&s.includes('163-I'))}
+for(const f of['langues.js','lang-en.js','lang-ar.js']){const s=await (await fetch(BASE+f)).text();T('clé dc.report et 163-I dans '+f,s.includes('dc.report')&&s.includes('163-I'))}
 T('aucune erreur JS/CSP',errs.length===0);if(errs.length)console.log(errs);
 console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();

@@ -1,7 +1,7 @@
 /* Auto Manag KVES · signé KVES · applique le thème choisi avant l'affichage (évite le clignotement). */
 /* V2.1.103 : clair par défaut ; « Automatique » et « Sombre » restent au choix */
 try{var x=localStorage.getItem('amk.theme')||'light';if(x!=='auto')document.documentElement.dataset.theme=x==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}
-try{var l=localStorage.getItem('amk.lang');if(l==='en'||l==='ar'||l==='ary'){document.documentElement.lang=l;if(l==='ar')document.documentElement.dir='rtl'}}catch(e){}
+try{var l=localStorage.getItem('amk.lang');if(l==='ary')l='ar';if(l==='en'||l==='ar'){document.documentElement.lang=l;if(l==='ar')document.documentElement.dir='rtl'}}catch(e){}
 /* V1.8.1 : refuse de s'afficher dans un cadre (anti-détournement de clic) */
 try{if(window.top!==window.self){document.documentElement.hidden=true;window.top.location=window.self.location}}catch(e){document.documentElement.hidden=true}
 /* V1.8.3 : styles dynamiques appliqués par le script (la CSP interdit les styles en ligne) */

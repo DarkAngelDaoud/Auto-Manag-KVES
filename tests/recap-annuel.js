@@ -19,6 +19,6 @@ T("impôt total identique au calcul des déclarations",tx.includes(N(ref)));
 T("bouton Imprimer présent, retour vers Exporter",await p.locator("#fp").count()===1);
 await p.click(".noprint button, .noprint .back, .noprint [data-back]").catch(()=>{});
 T("données inchangées",await p.evaluate(()=>db.encaissements.length===2&&db.declarations.length===1));
-for(const f of["langues.js","lang-en.js","lang-ar.js","lang-ary.js"]){const s=await (await fetch(BASE+f)).text();T("clés dans "+f,["ex.recp","dc.recan","dc.period","dc.stat","dc.total"].every(k=>s.includes(k)))}
+for(const f of["langues.js","lang-en.js","lang-ar.js"]){const s=await (await fetch(BASE+f)).text();T("clés dans "+f,["ex.recp","dc.recan","dc.period","dc.stat","dc.total"].every(k=>s.includes(k)))}
 T("aucune erreur JS/CSP",errs.length===0);if(errs.length)console.log(errs);
 console.log(ok+" OK, "+ko+" échecs");await b.close();process.exit(ko?1:0)})();

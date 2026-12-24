@@ -5,7 +5,7 @@ Merci de vouloir aider. Le code est visible par tous, mais il reste la propriét
 ## Ce qui aide le plus
 
 - **Signaler un bug** : formulaire [« Signaler un bug »](../../issues/new?template=bug.yml).
-- **Corriger une traduction** (arabe, darija, anglais) : formulaire [« Corriger une traduction »](../../issues/new?template=traduction.yml). Une relecture par une personne de langue maternelle est précieuse.
+- **Corriger une traduction** (arabe, anglais) : formulaire [« Corriger une traduction »](../../issues/new?template=traduction.yml). Une relecture par une personne de langue maternelle est précieuse.
 - **Proposer une idée** : formulaire [« Proposer une idée »](../../issues/new?template=idee.yml).
 
 Pour une modification de code, ouvre d'abord une issue et attends l'accord du propriétaire.

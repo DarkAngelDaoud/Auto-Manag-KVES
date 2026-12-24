@@ -54,6 +54,6 @@ T('déclaration payée en retard : montants réels avec les dates enregistrées'
 await p.evaluate(([Y,dd])=>{const r=db.declarations[0];r.dateDecl=dd.due;r.datePaie=dd.due},[Y,dd]);
 await p.evaluate(Y=>{route.xy=Y;nav('more','decl')},Y);await p.waitForSelector('.card .chip');
 T('déclaration et paiement à l\'échéance : aucune pénalité affichée',!/Majoration de retard de déclaration/.test(await p.textContent('body'))&&!/Pénalité de paiement en retard/.test(await p.textContent('body')));
-for(const l of ['en','ar','ary'])T('clés lt.* et dc.cal.* présentes en '+l,await p.evaluate(l=>['lt.title','lt.warn','lt.imp','lt.due','lt.dec','lt.paid','lt.off','lt.inc','lt.maj','lt.pay','lt.min','lt.amd','lt.none','lt.zero','dc.cal.p','dc.cal.d','dc.cal.r'].every(k=>LANGS[l][k]),l));
+for(const l of ['en','ar'])T('clés lt.* et dc.cal.* présentes en '+l,await p.evaluate(l=>['lt.title','lt.warn','lt.imp','lt.due','lt.dec','lt.paid','lt.off','lt.inc','lt.maj','lt.pay','lt.min','lt.amd','lt.none','lt.zero','dc.cal.p','dc.cal.d','dc.cal.r'].every(k=>LANGS[l][k]),l));
 T('aucune erreur JS/CSP',errs.length===0);if(errs.length)console.log(errs);
 console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();

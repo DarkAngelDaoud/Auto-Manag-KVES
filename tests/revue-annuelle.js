@@ -17,6 +17,6 @@ T('cocher : date enregistrée sous revAAAA-id, compteur 1 sur 12',await p.evalua
 await p.locator('[data-rv]').first().uncheck();await p.waitForTimeout(400);
 T('décocher : remis à zéro',await p.evaluate(ry=>db.verifie['rev'+ry+'-pf1']===null,I.ry)&&/0 points relus sur 12/.test(N(await p.textContent('#rvp'))));
 T('les règles et les calculs ne changent pas',await p.evaluate(()=>db.params.taux===1&&db.params.plafond===200000&&REGLES.length>30));
-for(const f of['langues.js','lang-en.js','lang-ar.js','lang-ary.js']){const s=await (await fetch(BASE+f)).text();T('clés rg.rev dans '+f,['rg.rev','rg.rev.n','rg.rev.p'].every(k=>s.includes(k)))}
+for(const f of['langues.js','lang-en.js','lang-ar.js']){const s=await (await fetch(BASE+f)).text();T('clés rg.rev dans '+f,['rg.rev','rg.rev.n','rg.rev.p'].every(k=>s.includes(k)))}
 T('aucune erreur JS/CSP',errs.length===0);if(errs.length)console.log(errs);
 console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();
