@@ -377,3 +377,61 @@ button.mrow:focus-visible, .mdet > summary:focus-visible { outline-offset: -3px;
 .vitcard .vgo { grid-column: 1 / -1; justify-self: start; margin-top: 12px; padding: 9px 16px; border-radius: 99px; background: #3DD68C; color: #04243F; font-size: 0.92rem; font-weight: 700; }
 @media (min-width: 720px) { .mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } .mgrid > .vitcard { grid-column: 1 / -1; } }
 @media screen and (min-width:1024px){#app>nav{border-top:0}}
+
+/* Lot 4 (KVES-DNA-PRIVACY-2026-12-24) : palettes des 4 saisons et des fêtes (zéro image ajoutée ; 4 SVG historiques conservés) */
+:root[data-fete=printemps]{--fbg:#E4F3EC;--ffg:#0E3B2B;--fmu:#2C5E4A;--ftr:rgba(14,59,43,.16);--fpr:#0B6B3E;--ftk:#B05E78;--fvo:#0E3B2B;--fbt:#0B6B3E;--fbf:#fff}
+:root[data-fete=printemps][data-theme=dark]{--fbg:#12372A;--ffg:#F4FAF7;--fmu:#B9DDD0;--ftr:rgba(255,255,255,.2);--fpr:#6FE0A6;--ftk:#F4A9C0;--fvo:#F4FAF7}
+@media (prefers-color-scheme:dark){:root[data-fete=printemps]:not([data-theme=light]){--fbg:#12372A;--ffg:#F4FAF7;--fmu:#B9DDD0;--ftr:rgba(255,255,255,.2);--fpr:#6FE0A6;--ftk:#F4A9C0;--fvo:#F4FAF7}}
+:root[data-fete=printemps] .entete.deco{background:radial-gradient(120% 90% at 90% 10%,rgba(232,165,186,.35),transparent 55%),linear-gradient(135deg,var(--fbg),#F5FBF8)}
+
+:root[data-fete=ete]{--fbg:#DDF2F8;--ffg:#073A54;--fmu:#1F5C77;--ftr:rgba(7,58,84,.16);--fpr:#0C6E8F;--ftk:#C88A00;--fvo:#073A54;--fbt:#0C6E8F;--fbf:#fff}
+:root[data-fete=ete][data-theme=dark]{--fbg:#0B3B50;--ffg:#F2FBFE;--fmu:#BFE4EE;--ftr:rgba(255,255,255,.2);--fpr:#5AD4E6;--ftk:#FFD27A;--fvo:#F2FBFE}
+@media (prefers-color-scheme:dark){:root[data-fete=ete]:not([data-theme=light]){--fbg:#0B3B50;--ffg:#F2FBFE;--fmu:#BFE4EE;--ftr:rgba(255,255,255,.2);--fpr:#5AD4E6;--ftk:#FFD27A;--fvo:#F2FBFE}}
+:root[data-fete=ete] .entete.deco{background:radial-gradient(90% 110% at 88% 0%,rgba(255,210,122,.4),transparent 52%),linear-gradient(135deg,var(--fbg),#F7F3E6)}
+
+:root[data-fete=automne]{--fbg:#F7E7D5;--ffg:#4E230E;--fmu:#764123;--ftr:rgba(78,35,14,.16);--fpr:#9A3E1A;--ftk:#9A5B13;--fvo:#4E230E;--fbt:#9A3E1A;--fbf:#fff}
+:root[data-fete=automne][data-theme=dark]{--fbg:#432010;--ffg:#FFF6EC;--fmu:#EBC9AE;--ftr:rgba(255,255,255,.2);--fpr:#F0A05E;--ftk:#FFD27A;--fvo:#FFF6EC}
+@media (prefers-color-scheme:dark){:root[data-fete=automne]:not([data-theme=light]){--fbg:#432010;--ffg:#FFF6EC;--fmu:#EBC9AE;--ftr:rgba(255,255,255,.2);--fpr:#F0A05E;--ftk:#FFD27A;--fvo:#FFF6EC}}
+:root[data-fete=automne] .entete.deco{background:radial-gradient(110% 100% at 92% 15%,rgba(196,102,45,.28),transparent 55%),linear-gradient(135deg,var(--fbg),#F1D7C0)}
+
+:root[data-fete=hiver]{--fbg:#E3EEF8;--ffg:#102D4B;--fmu:#32506F;--ftr:rgba(16,45,75,.16);--fpr:#1A4E82;--ftk:#4B6B8F;--fvo:#102D4B;--fbt:#1A4E82;--fbf:#fff}
+:root[data-fete=hiver][data-theme=dark]{--fbg:#102740;--ffg:#F5F9FD;--fmu:#C4D6EA;--ftr:rgba(255,255,255,.22);--fpr:#7EC0F2;--ftk:#D9E5F2;--fvo:#F5F9FD}
+@media (prefers-color-scheme:dark){:root[data-fete=hiver]:not([data-theme=light]){--fbg:#102740;--ffg:#F5F9FD;--fmu:#C4D6EA;--ftr:rgba(255,255,255,.22);--fpr:#7EC0F2;--ftk:#D9E5F2;--fvo:#F5F9FD}}
+:root[data-fete=hiver] .entete.deco{background:radial-gradient(95% 110% at 88% 10%,rgba(255,255,255,.65),transparent 50%),linear-gradient(135deg,var(--fbg),#F7FAFD)}
+
+:root[data-fete=ramadan]{--fbg:#182B54;--ffg:#fff;--fmu:#C8D9EE;--ftr:rgba(255,255,255,.2);--fpr:#4AD1CE;--ftk:#F2CF7E;--fvo:#F7E1A4;--fbt:#F2CF7E;--fbf:#12203E}
+:root[data-fete=ramadan] .entete.deco{background:radial-gradient(80% 100% at 86% 12%,rgba(242,207,126,.32),transparent 48%),linear-gradient(135deg,#142447,#114B5F)}
+:root[data-fete=ramadan] .hero{background:#182B54}
+
+:root[data-fete=aid_fitr]{--fbg:#0B4D3A;--ffg:#fff;--fmu:#D0E9DF;--ftr:rgba(255,255,255,.2);--fpr:#F5CF76;--ftk:#F7C9D4;--fvo:#FBE3A7;--fbt:#F5CF76;--fbf:#073528}
+:root[data-fete=aid_fitr] .entete.deco{background:radial-gradient(90% 100% at 88% 15%,rgba(245,207,118,.34),transparent 50%),url(fete-zellige.svg) right top/130px auto no-repeat,var(--fbg)}
+:root[data-fete=aid_fitr] .hero{background:#0B4D3A}
+
+:root[data-fete=aid_adha]{--fbg:#133F2E;--ffg:#fff;--fmu:#D6E5DC;--ftr:rgba(255,255,255,.2);--fpr:#E0A46B;--ftk:#F3D9B1;--fvo:#F5DEC0;--fbt:#E0A46B;--fbf:#102F23}
+:root[data-fete=aid_adha] .entete.deco{background:radial-gradient(95% 100% at 88% 15%,rgba(224,164,107,.3),transparent 52%),var(--fbg)}
+:root[data-fete=aid_adha] .hero{background:#133F2E}
+
+:root[data-fete=moharrem]{--fbg:#14233C;--ffg:#fff;--fmu:#C8D4E6;--ftr:rgba(255,255,255,.2);--fpr:#DCE6F4;--ftk:#C8D4E6;--fvo:#EEF3FA;--fbt:#DCE6F4;--fbf:#14233C}
+:root[data-fete=moharrem] .entete.deco{background:radial-gradient(85% 95% at 85% 15%,rgba(220,230,244,.25),transparent 48%),linear-gradient(135deg,#0F1C31,#263B5E)}
+:root[data-fete=moharrem] .hero{background:#14233C}
+
+:root[data-fete=mawlid]{--fbg:#0F4C54;--ffg:#fff;--fmu:#CBE4E6;--ftr:rgba(255,255,255,.2);--fpr:#F2CE7D;--ftk:#8EE0BA;--fvo:#F9E0A4;--fbt:#F2CE7D;--fbf:#0B363C}
+:root[data-fete=mawlid] .entete.deco{background:radial-gradient(85% 100% at 86% 18%,rgba(242,206,125,.3),transparent 50%),linear-gradient(135deg,#0F4C54,#145B4D)}
+:root[data-fete=mawlid] .hero{background:#0F4C54}
+
+:root[data-fete=maroc]{--fbg:#7A1624;--ffg:#fff;--fmu:#F2D5D9;--ftr:rgba(255,255,255,.22);--fpr:#3ED08B;--ftk:#F4CE74;--fvo:#FBE09F;--fbt:#F4CE74;--fbf:#4A0D16}
+:root[data-fete=maroc] .entete.deco{background:url(fete-zellige.svg) right top/130px auto no-repeat,linear-gradient(135deg,#7A1624,#0B4D35)}
+:root[data-fete=maroc] .hero{background:#7A1624}
+
+:root[data-fete=yennayer]{--fbg:#6E331A;--ffg:#fff;--fmu:#F0D6C4;--ftr:rgba(255,255,255,.22);--fpr:#F2B84B;--ftk:#E4ECF7;--fvo:#F8D487;--fbt:#F2B84B;--fbf:#3B1B0D}
+:root[data-fete=yennayer] .entete.deco{background:repeating-linear-gradient(135deg,rgba(242,184,75,.12) 0 10px,transparent 10px 20px),linear-gradient(135deg,#7B3418,#1B3459)}
+:root[data-fete=yennayer] .hero{background:#6E331A}
+
+:root[data-fete=mille_etoiles]{--fbg:#1A1F4A;--ffg:#fff;--fmu:#D4D8F0;--ftr:rgba(255,255,255,.22);--fpr:#3DD68C;--ftk:#FFD27A;--fvo:#FFE29A;--fbt:#FFD27A;--fbf:#1A1F4A}
+:root[data-fete=mille_etoiles] .entete.deco{background:url(fete-toits.svg) left bottom/auto 22px repeat-x,url(fete-feux.svg) right 22% top/auto 100% no-repeat,linear-gradient(135deg,#10254D,#3E1F5C)}
+:root[data-fete=mille_etoiles] .hero{background:#1A1F4A}
+
+:root[dir="rtl"][data-fete] .fetev{max-width:66%}
+#fete-card select{width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;min-height:44px}
+#fete-card .row-between{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#fete-state{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--pri) 14%,transparent);color:var(--pri)}
