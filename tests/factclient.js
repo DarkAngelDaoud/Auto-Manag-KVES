@@ -10,7 +10,7 @@ const setup=async(P,u)=>{await P.goto(u+'index.html');await P.locator('#pwopt').
 const KEYS=['enc','dep','decl','exp','ent','act','sim','loi','regles','trad','aff','sec','sav','demo','sgn','shr','lgw','lgp','lgc'];
 (async()=>{const b=await chromium.launch();const errs=[];
  const mk=async(u,vp,lang)=>{const ctx=await b.newContext({viewport:vp||{width:390,height:844}});if(lang)await ctx.addInitScript(l=>{try{localStorage.setItem('amk.lang',l)}catch{}},lang);const P=await ctx.newPage();P.on('pageerror',e=>errs.push(e.message));await setup(P,u);return P};
- for(const [l,re] of [['fr',/Facturé en \d{4}/],['en',/Invoiced in \d{4}/],['ar',/المفوتر في/],['ary',/Mfawtar f/]]){const P=await mk(BASE,null,l);
+ for(const [l,re] of [['fr',/Facturé en \d{4}/],['en',/Invoiced in \d{4}/],['ar',/المفوتر في/]]){const P=await mk(BASE,null,l);
   const r=await P.evaluate(()=>{const Y=yr();db.activites.push({id:'s',nom:'Conseil',cat:'services',archive:null},{id:'c',nom:'Vente',cat:'commerce',archive:null});db.clients.push({id:'k1',nom:'Client',archive:null});
    const F=(id,t,a,x)=>({id,type:'facture',annee:Y,date:Y+'-02-01',clientId:'k1',activiteId:a,total:t,statut:'emise',annule:x||null,lignes:[],numero:Y+'-'+id});
    db.documents.push(F('1',6000000,'s'),F('2',4000000,'s'),F('3',9000000,'c'),F('4',7000000,'s',{d:'x'}));return factClient('k1')});

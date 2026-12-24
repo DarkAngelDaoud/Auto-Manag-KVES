@@ -26,6 +26,6 @@ T("autres exports toujours présents, données inchangées",await p.locator("#x1
 await p.evaluate(()=>{db.params.periodicite='M';route.xq=0;nav("more","exp")});await p.waitForSelector("#x7");
 const m=await dl("#x7");const N=m.txt.replace(/^﻿/,"").split("\r\n");
 T("périodicité mensuelle : 12 lignes + Total",N.length===14&&N[1].startsWith("M01;")&&N[12].startsWith("M12;"));
-for(const f of ["langues.js","lang-en.js","lang-ar.js","lang-ary.js"]){const s=await (await fetch(BASE+f)).text();T("clés ex.rec dans "+f,s.includes("ex.rec")&&s.includes("ex.rec.w"))}
+for(const f of ["langues.js","lang-en.js","lang-ar.js"]){const s=await (await fetch(BASE+f)).text();T("clés ex.rec dans "+f,s.includes("ex.rec")&&s.includes("ex.rec.w"))}
 T("aucune erreur JS/CSP",errs.length===0);if(errs.length)console.log(errs);
 console.log(ok+" OK, "+ko+" échecs");await b.close();process.exit(ko?1:0)})();

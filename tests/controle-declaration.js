@@ -25,6 +25,6 @@ T('période propre : « aucune anomalie détectée »',/aucune anomalie détect�
 T('rien n\'est modifié ni bloqué : bouton Enregistrer présent',await p.evaluate(()=>db.declarations.length===0)&&await p.locator('#sv').count()===1);
 await p.click('#sv');await p.waitForTimeout(500);
 T('enregistrer fonctionne : déclaration créée',await p.evaluate(y=>db.declarations.some(d=>d.annee===y&&d.t==='T1'),Y));
-for(const f of['langues.js','lang-en.js','lang-ar.js','lang-ary.js']){const s=await (await fetch(BASE+f)).text();T('clés ck.* dans '+f,['ck.noact','ck.dup','ck.fut','ck.ok'].every(k=>s.includes(k)))}
+for(const f of['langues.js','lang-en.js','lang-ar.js']){const s=await (await fetch(BASE+f)).text();T('clés ck.* dans '+f,['ck.noact','ck.dup','ck.fut','ck.ok'].every(k=>s.includes(k)))}
 T('aucune erreur JS/CSP',errs.length===0);if(errs.length)console.log(errs);
 console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();

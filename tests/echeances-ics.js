@@ -20,6 +20,6 @@ const m=await dl();
 T('mensuel : 12 événements, rappel 3 jours, M01 à la fin février (reportée si non ouvrable)',(m.txt.match(/BEGIN:VEVENT/g)||[]).length===12&&m.txt.includes('TRIGGER:-P3D')&&m.txt.includes('DTSTART;VALUE=DATE:'+(await p.evaluate(Y=>isoOf(dueDate(Y,'M01')),Y)).replace(/-/g,'')));
 await p.evaluate(()=>{route.xy=null;});
 T('aucune donnée modifiée',await p.evaluate(()=>db.encaissements.length===0&&db.declarations.length===0));
-for(const f of['langues.js','lang-en.js','lang-ar.js','lang-ary.js']){const s=await (await fetch(BASE+f)).text();T('clés ex.ics dans '+f,s.includes('ex.ics')&&s.includes('ex.ics.w'))}
+for(const f of['langues.js','lang-en.js','lang-ar.js']){const s=await (await fetch(BASE+f)).text();T('clés ex.ics dans '+f,s.includes('ex.ics')&&s.includes('ex.ics.w'))}
 T('aucune erreur JS/CSP',errs.length===0);if(errs.length)console.log(errs);
 console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();

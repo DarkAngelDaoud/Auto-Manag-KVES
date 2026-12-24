@@ -44,6 +44,6 @@ Ne pas confondre notification, accusé de réception et avis rendu. Ne pas fusio
 ## Contrôles spécifiques Auto-Manag
 
 - [ ] `cd tests && node run.js` réussit; la suite `maj-lente.js`, qui échoue tant que la version n'est pas signée, est signalée distinctement.
-- [ ] Textes présents dans les quatre langues; arabe/darija à relire sont explicitement signalés.
+- [ ] Textes présents dans les trois langues; les textes arabes à relire sont explicitement signalés.
 - [ ] Si un fichier applicatif change : version, `MISE-A-JOUR.txt` et `node outils/manifeste.js` sont cohérents.
 - [ ] Le manifeste et les vérifications de signature sont validés; la signature finale reste au propriétaire.

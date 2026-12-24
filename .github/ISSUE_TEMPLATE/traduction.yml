@@ -1,10 +1,10 @@
 name: Corriger une traduction
-description: Un texte en arabe, en darija ou en anglais à corriger
+description: Un texte en arabe ou en anglais à corriger
 title: "Traduction : "
 body:
   - type: dropdown
     id: langue
-    attributes: {label: "Langue", options: [Arabe, Darija, Anglais, Français]}
+    attributes: {label: "Langue", options: [Arabe, Anglais, Français]}
     validations: {required: true}
   - type: textarea
     id: actuel

@@ -9,5 +9,5 @@ const img=m('og:image');T('image : adresse complète et fichier présent',img.st
 const b=fs.readFileSync(path.join(R,img.slice(U.length)));let i=2,w=0,t=0;while(i<b.length&&!w){if(b[i]!==255)break;const c=b[i+1];if(c>=0xC0&&c<=0xC3){t=b.readUInt16BE(i+5);w=b.readUInt16BE(i+7)}i+=2+b.readUInt16BE(i+2)}
 T('image : taille annoncée exacte, moins de 300 Ko',String(w)===m('og:image:width')&&String(t)===m('og:image:height')&&b.length<3e5);
 T('grande image sur X (twitter:card)',m('twitter:card')==='summary_large_image');
-T('présentations : aucun numéro de version détaillé périmé',['README.md','README.en.md','README.ar.md','README.darija.md'].every(f=>!/(Version|الإصدار) 2\.\d+\.\d+/.test(fs.readFileSync(path.join(R,f),'utf8'))));
+T('présentations : aucun numéro de version détaillé périmé',['README.md','README.en.md','README.ar.md'].every(f=>!/(Version|الإصدار) 2\.\d+\.\d+/.test(fs.readFileSync(path.join(R,f),'utf8'))));
 console.log(`\napercu-lien : ${ok} OK, ${ko} échec(s)`);process.exit(ko?1:0);

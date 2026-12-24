@@ -23,7 +23,7 @@ T('2.1.99 : écrans de saisie sans décor',await p.evaluate(()=>{nav('inv','form
 await p.evaluate(()=>nav('clients'));T('2.1.99 : bouton « + Client » utilisable',await p.locator('main #ca').isVisible());await p.evaluate(()=>document.querySelector('main #ca').click());T('2.1.99 : il ouvre bien la saisie',await p.evaluate(()=>!!route.sub));
 await at('2027-01-11T08:00:00');await p.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));T('2.1.99 : saisie en cours conservée au changement de date',await p.evaluate(()=>!!route.sub&&!document.documentElement.dataset.fete));
 await p.evaluate(()=>nav('more','aff'));T('réglage masqué hors des fêtes',await p.locator('[data-fe]').count()===0);
-for(const l of ['fr','en','ar','ary'])for(const w of [320,390,1280])for(const d of ['2026-12-20','2026-12-26','2027-01-02']){await p.setViewportSize({width:w,height:844});await at(d+'T10:00:00');
+for(const l of ['fr','en','ar'])for(const w of [320,390,1280])for(const d of ['2026-12-20','2026-12-26','2027-01-02']){await p.setViewportSize({width:w,height:844});await at(d+'T10:00:00');
  const r=await p.evaluate(l=>{setLang(l);nav('home');const q=s=>document.querySelector(s).getBoundingClientRect(),f=q('.entete.deco'),v=q('.fetev'),h=q('.hero'),B=q('.hero .big');return document.documentElement.scrollWidth<=innerWidth&&v.bottom<=f.bottom&&f.bottom<=h.top&&B.left>=0&&B.right<=innerWidth},l);if(!r)T(l+' '+w+' px '+d+' : rien ne déborde',false)}
 T('4 langues, 3 largeurs, 3 décors : contrôlés',true);
 T('aucune erreur JS/CSP',errs.length===0);if(errs.length)console.log(errs);

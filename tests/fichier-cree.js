@@ -51,6 +51,6 @@ T('iPhone : appli Fichiers et « Enregistrer dans Fichiers »',/iPhone ou iPad/.
 ({ctx,p}=await open({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15',hasTouch:true}));
 await p.evaluate(()=>{Object.defineProperty(navigator,'platform',{get:()=>'MacIntel'});Object.defineProperty(navigator,'maxTouchPoints',{get:()=>5})});await p.evaluate(()=>saveFile('a.csv','text/csv','x'));
 T('iPad : reconnu comme iPhone/iPad, pas comme Mac',/iPhone ou iPad/.test(await p.textContent('#fdone .fdw')));await ctx.close();
-for(const f of['langues.js','lang-en.js','lang-ar.js','lang-ary.js']){const s=await (await fetch(BASE+f)).text();T('clés fd.* dans '+f,['fd.t','fd.t.sh','fd.and','fd.ios','fd.pc','fd.mac','fd.shared','fd.share','fd.ok'].every(k=>s.includes(k+"'")||s.includes(k+'"')))}
+for(const f of['langues.js','lang-en.js','lang-ar.js']){const s=await (await fetch(BASE+f)).text();T('clés fd.* dans '+f,['fd.t','fd.t.sh','fd.and','fd.ios','fd.pc','fd.mac','fd.shared','fd.share','fd.ok'].every(k=>s.includes(k+"'")||s.includes(k+'"')))}
 T('aucune erreur JS/CSP',errs.length===0);if(errs.length)console.log(errs);
 console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();
