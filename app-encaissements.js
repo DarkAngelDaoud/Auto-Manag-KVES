@@ -28,5 +28,5 @@ encform(m){const act=db.activites.filter(a=>!a.archive),pre=route.pre||{};
  wireBack(retGo);
  $('#sv').onclick=async()=>{const d=$('#e_date').value,c=parseCts($('#e_m').value);if(!/^\d{4}-\d\d-\d\d$/.test(d)||d>today||isNaN(pd(d)))return err(t('enc.e.date'));if(!c)return err(t('enc.e.montant'));if(!$('#e_act').value)return err(t('enc.e.act'));let fid=null,fc=$('#e_cl').value||null,fa=$('#e_act').value;if(pre.factureId){const fx=db.documents.find(x=>x.id===pre.factureId);if(!fx||c>reste(fx))return err(t('fac.e.over',dhx(fx?reste(fx):0)));fid=fx.id;fc=fx.clientId;fa=fx.activiteId}
   db.encaissements.push({id:uid(),date:d,clientId:fc,activiteId:fa,factureId:fid,montant:c,mode:$('#e_mode').value,note:$('#e_note').value.trim(),annule:null,cree:nowIso()});
-  log(t('log.enc.add',dhx(c)));await persist();retGo()}}
+  log(t('log.enc.add',dhx(c)));await persist();{const fx=fid&&db.documents.find(x=>x.id===fid),fini=fx&&reste(fx)===0;route.tampon=fini?fid:null;vibre(fini?[40,60,40]:40)}retGo()}}
 });

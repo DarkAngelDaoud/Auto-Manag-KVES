@@ -192,6 +192,8 @@ const bigBrand=()=>`<img class="bigmk" src="logo-auto-manag.svg" alt="Auto Manag
 function jauge(p,al){const P=Math.max(0,Math.min(p,100));return`<svg class="jauge${p>=100?' jo':p>=al?' jw':''}" width="100%" height="20" role="img" aria-label="${t('hero.aria',Math.round(p))}"><rect class="j0" y="4" width="100%" height="12" rx="6"/>${P>0?`<rect class="j1" y="4" width="${P.toFixed(2)}%" height="12" rx="6"/>`:''}<rect class="j2" x="${Math.min(al,99.5)}%" width="2" height="20"/></svg>`}
 const route={tab:'home',sub:null,arg:null,f:'all',q:''};
 const ic={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/>',clients:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.7 3.1-6 7-6s7 2.3 7 6"/>',inv:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',ech:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',more:'<circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/>'};
+/* V2.1.109 : vibration courte à l'enregistrement d'un paiement (réglage local amk.vib, actif par défaut ; absente sur iPhone) */
+const vibPeut=()=>typeof navigator.vibrate==='function',vibOn=()=>{try{return localStorage.getItem('amk.vib')!=='0'}catch{return true}},vibre=p=>{if(vibPeut()&&vibOn())try{navigator.vibrate(p)}catch{}};
 const theme=()=>localStorage.getItem('amk.theme')||'light';
 function applyTheme(){const x=theme();if(x==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=x}
 const show=h=>{app.innerHTML=h};
@@ -337,7 +339,7 @@ const iosWeb=()=>{try{return(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navi
 const healthNotes=()=>{const o=[],r=integ();if(sigRes&&['badsig','tampered','missing'].includes(sigRes.state))o.push(`<div class="note bad" role="alert">${t('sg.home')}</div>`);if(iosWeb())o.push(`<div class="note warn" role="status">${t('ios.hint')}</div>`);if(r.length)o.push(`<button type="button" class="note warn notego" id="hlgo">${t('hl.home',r.length)}</button>`);if(vaultBytes>SIZE_WARN)o.push(`<div class="note warn" role="status">${t('hl.big',fmtBytes(vaultBytes))}</div>`);if(dirState==='prompt')o.push(`<div class="note warn" role="status">${t('dir.paused',esc(dirName))}<button class="sec mt8" id="dirgo">${t('dir.resume')}</button></div>`);return o.join('')};
 async function dirResume(){const h=await dirGet();if(h&&await dirPerm(h,true)){dirState='on';await dirWrite(h).catch(()=>{})}return dirState==='on'}
 
-async function wipeAll(keep){const run=async()=>{await kvClear();await rappStop();try{localStorage.removeItem('amk.pwn')}catch{}if(!keep)try{['amk.theme','amk.lang','amk.rstlink','amk.fail','amk.fete','amk.fete.offset'].forEach(k=>localStorage.removeItem(k))}catch{}};
+async function wipeAll(keep){const run=async()=>{await kvClear();await rappStop();try{localStorage.removeItem('amk.pwn')}catch{}if(!keep)try{['amk.theme','amk.lang','amk.rstlink','amk.fail','amk.fete','amk.fete.offset','amk.vib'].forEach(k=>localStorage.removeItem(k))}catch{}};
  if(navigator.locks)await navigator.locks.request('amk-vault',run);else await run();
  dek=null;db=null;vault=null;clearTimeout(lockTimer);location.reload()}
 const lockBk=()=>{try{const v=+localStorage.getItem('amk.bkd');if(!v)return'';const d=Math.floor((Date.now()-v)/DAY);return bkNote({days:d,never:false},false)}catch{return''}};
