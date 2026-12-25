@@ -205,6 +205,8 @@ LANGS.en={
 "aff.light": "Light",
 "aff.dark": "Dark",
 "aff.hint": "Automatic follows the device theme.",
+"aff.vib": "Vibrate when a payment is saved",
+"aff.vib.h": "Short, once per receipt. It also depends on your phone settings.",
 "loi.plafG": "Overall ceiling services + trade (MAD, 0 = none)",
 "lg.capg": "{0}: your receipts (services and trade together, {1}) exceed the overall ceiling you entered ({2}).",
 "lg.capgw": "{0}: your receipts (services and trade together, {1}) are close to the overall ceiling you entered ({2}).",
