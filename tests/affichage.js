@@ -1,12 +1,12 @@
-// Tests V2.1.103 : clair par défaut, barre à gauche sur ordinateur, lettre O ou M dans les noms de fichiers. Lancés par run.js
+// Tests V2.1.110 : automatique par défaut, barre à gauche sur ordinateur, lettre O ou M dans les noms de fichiers. Lancés par run.js
 const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=0,ko=0;const T=(n,c,x)=>{console.log(c?'OK  ':'FAIL',n,c?'':(x===undefined?'':JSON.stringify(x)));c?ok++:ko++};
 (async()=>{const b=await chromium.launch();const errs=[];
 const open=async(o,avant)=>{const ctx=await b.newContext({serviceWorkers:'block',acceptDownloads:true,...o});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});if(avant)await p.addInitScript(avant);await p.goto(BASE+'index.html');await p.waitForSelector('#nopw');await p.click('#nopw');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');return p};
 const fond=p=>p.evaluate(()=>getComputedStyle(document.body).backgroundColor),CL='rgb(238, 243, 247)',SO='rgb(11, 22, 33)';
 const UA='Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36',PC={viewport:{width:1280,height:800},colorScheme:'dark'},MO={viewport:{width:390,height:844},userAgent:UA,isMobile:true,hasTouch:true,colorScheme:'dark'};
 let p=await open(PC);
-T('appareil en sombre, aucun choix : application claire',await fond(p)===CL);
-await p.evaluate(()=>nav('more','aff'));T('réglage : Clair coché, puis Sombre et Automatique',await p.evaluate(()=>[...document.querySelectorAll('[data-t]')].map(x=>x.dataset.t+x.getAttribute('aria-pressed')).join()==='lighttrue,darkfalse,autofalse'));
+T('appareil en sombre, aucun choix : application sombre (auto)',await fond(p)===SO);
+await p.evaluate(()=>nav('more','aff'));T('réglage : Automatique coché par défaut',await p.evaluate(()=>[...document.querySelectorAll('[data-t]')].map(x=>x.dataset.t+x.getAttribute('aria-pressed')).join()==='lightfalse,darkfalse,autotrue'));
 await p.click('[data-t=dark]');T('Sombre reste au choix',await fond(p)===SO);await p.click('[data-t=auto]');T('Automatique suit l\'appareil',await fond(p)===SO);await p.emulateMedia({colorScheme:'light'});T('Automatique : clair si l\'appareil est clair',await fond(p)===CL);
 await p.emulateMedia({colorScheme:'dark'});await p.reload();await p.waitForSelector('nav');T('Automatique choisi avant : gardé après rechargement',await fond(p)===SO);await p.evaluate(()=>{localStorage.removeItem('amk.theme');applyTheme()});
 const geo=()=>p.evaluate(()=>{const n=document.querySelector('nav').getBoundingClientRect(),m=document.querySelector('main').getBoundingClientRect(),B=[...document.querySelectorAll('nav button')].map(x=>x.getBoundingClientRect());return{l:n.left,r:innerWidth-n.right,w:n.width,h:n.height,ml:m.left,mr:m.right,nr:n.right,nl:n.left,bas:Math.round(n.bottom)===innerHeight,col:B.every((x,i)=>!i||x.top>=B[i-1].bottom-1),vis:B.every(x=>x.top>=0&&x.bottom<=innerHeight+1&&x.height>=44),sc:document.documentElement.scrollWidth<=innerWidth}});
@@ -24,7 +24,7 @@ await p.evaluate(()=>{db.clients.push({id:'c1',nom:'Témoin',type:'entreprise',c
 const s=await dl(p,()=>p.evaluate(()=>quickBackup()));T('sauvegarde sur ordinateur : -O.kves',/-O\.kves$/.test(s.n),s.n);
 T('message « Fichier créé » : même nom',await p.textContent('#fdone .fdn')===s.n);T('message : ne cache pas la barre',await p.evaluate(()=>document.querySelector('#fdone').getBoundingClientRect().right<=document.querySelector('nav').getBoundingClientRect().left));
 const titre=await p.evaluate(()=>{const o=window.print;let x;window.print=()=>{x=document.title};printDoc('Facture 2026-001');window.print=o;return x});T('PDF par impression : nom proposé avec -O',titre.endsWith('Facture 2026-001-O'),titre);
-const m=await open(MO);T('mobile en sombre, aucun choix : application claire',await fond(m)===CL);n=await noms(m);T('mobile : -M partout',n[0]==='a-M.kves'&&n[3].endsWith('-M.pdf')&&/-M\.kves$/.test(n[2]),n);
+const m=await open(MO);T('mobile en sombre, aucun choix : application sombre (auto)',await fond(m)===SO);n=await noms(m);T('mobile : -M partout',n[0]==='a-M.kves'&&n[3].endsWith('-M.pdf')&&/-M\.kves$/.test(n[2]),n);
 T('mobile : barre en bas',await m.evaluate(()=>Math.round(document.querySelector('nav').getBoundingClientRect().bottom)===innerHeight));
 T('fichier venu d\'un ordinateur ouvert sur mobile, malgré le nom',await m.evaluate(async x=>{const o=JSON.parse(x);return o.app==='KVES'&&!!o.rk&&!!o.data},require('fs').readFileSync(s.f,'utf8')));
 const a=await open(PC,()=>{try{if(!localStorage.getItem('amk.theme'))localStorage.setItem('amk.theme','dark')}catch{}});T('Sombre choisi avant la mise à jour : gardé',await fond(a)===SO);

@@ -54,7 +54,7 @@ Installation is done once, with internet. The app address:
 
 **Android (Chrome)**
 1. Open the address in Chrome.
-2. Tap the menu, then **Install app** (or **Add to Home screen**).
+2. Tap the **⋮** menu, then **Install and create shortcut** → **Install** (or **Install app** / **Add to Home screen**, depending on your Chrome version).
 3. Open the Auto Manag icon and let it load for a few seconds.
 4. Test in airplane mode: the app must open normally.
 

@@ -54,7 +54,7 @@ L'installation se fait une seule fois, avec internet. L'adresse de l'application
 
 **Android (Chrome)**
 1. Ouvre l'adresse dans Chrome.
-2. Touche le menu, puis **Installer l'application** (ou **Ajouter à l'écran d'accueil**).
+2. Touche le menu **⋮**, puis **Installer et créer un raccourci** → **Installer** (ou **Installer l'application** / **Ajouter à l'écran d'accueil** selon ta version de Chrome).
 3. Ouvre l'icône Auto Manag et laisse-la charger quelques secondes.
 4. Teste en mode avion : l'application doit s'ouvrir normalement.
 
