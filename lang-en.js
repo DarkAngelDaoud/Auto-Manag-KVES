@@ -431,7 +431,7 @@ LANGS.en={
 "shr.copied": "Link copied.",
 "shr.fail": "Copy failed: select the link and copy it by hand.",
 "shr.msg": "Auto Manag KVES: manage your auto-entrepreneur activity, offline and encrypted.",
-"shr.note": "The link and the code contain no data: only the app is shared, never your data.",
+"shr.note": "The link and code go through the showcase page (visit counted anonymously). They contain no data: only the app is shared, never your data.",
 "shr.qr": "QR code of the Auto Manag KVES link",
 "shr.cta": "Scan me",
 "shr.full": "Show to a friend",
