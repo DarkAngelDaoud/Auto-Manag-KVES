@@ -799,7 +799,7 @@ LANGS.en={
 "gd.link": "Open the getting started guide",
 "gd.intro": "The essentials to get started. This page changes nothing and works offline.",
 "gd.h1": "Install the app on your home screen",
-"gd.p1": "Open your browser menu, then choose “Install app” or “Add to Home screen” (on iPhone: Share button, then “Add to Home Screen”). The app then opens like a normal app and works without internet.",
+"gd.p1": "Open your browser menu, then choose “Install and create shortcut” then “Install”, or “Install app” / “Add to Home screen” (on iPhone: Share button, then “Add to Home Screen”). The app then opens like a normal app and works without internet.",
 "gd.h2": "Where is my data?",
 "gd.p2": "It stays on your phone, encrypted with your password. No server receives it. If you clear the browser data or lose your phone, it is gone: only a backup can bring it back.",
 "gd.h3": "Make my first backup",

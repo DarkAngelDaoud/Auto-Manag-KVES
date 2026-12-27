@@ -194,7 +194,7 @@ const route={tab:'home',sub:null,arg:null,f:'all',q:''};
 const ic={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/>',clients:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.7 3.1-6 7-6s7 2.3 7 6"/>',inv:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',ech:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',more:'<circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/>'};
 /* V2.1.109 : vibration courte à l'enregistrement d'un paiement (réglage local amk.vib, actif par défaut ; absente sur iPhone) */
 const vibPeut=()=>typeof navigator.vibrate==='function',vibOn=()=>{try{return localStorage.getItem('amk.vib')!=='0'}catch{return true}},vibre=p=>{if(vibPeut()&&vibOn())try{navigator.vibrate(p)}catch{}};
-const theme=()=>localStorage.getItem('amk.theme')||'light';
+const theme=()=>localStorage.getItem('amk.theme')||'auto';
 function applyTheme(){const x=theme();if(x==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=x}
 const show=h=>{app.innerHTML=h};
 const EYE='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
