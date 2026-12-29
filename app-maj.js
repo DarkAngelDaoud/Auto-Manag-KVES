@@ -4,15 +4,18 @@
 const upd={p:null,ign:false,reg:null};
 const vnum=v=>String(v).split('.').map(Number);
 const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
-function updBox(h){let b=document.getElementById('upd');if(!b){b=document.createElement('div');b.id='upd';b.setAttribute('role','dialog');document.body.appendChild(b)}b.innerHTML=h;return b}
-function updStep(n){const p=upd.p;if(!p)return;
- if(n===1){const b=updBox(`<b>${t('upd.news',esc(p.v))}</b><ul>${(p.notes||[]).map(x=>`<li>${esc(x)}</li>`).join('')||`<li>${t('upd.misc')}</li>`}</ul><button id="u1">${t('continue')}</button>`);b.querySelector('#u1').onclick=()=>updStep(2)}
- else{const b=updBox(`<b>${t('upd.install',esc(p.v))}</b><span class="mute">${t('upd.keep')}</span><span class="note warn">${t('upd.nowipe')}</span><label class="row-center"><input class="ico22" type="checkbox" id="ubk" checked> ${t('upd.bk')}</label><div class="row2"><button id="u2">${t('upd.go')}</button><button class="sec" id="u3">${t('upd.ign',APP_VERSION)}</button></div>`);
-  b.querySelector('#u3').onclick=()=>{upd.ign=true;b.remove()};
-  b.querySelector('#u2').onclick=async e=>{e.target.disabled=true;e.target.textContent=t('upd.wait');await updSafe(p.v,b.querySelector('#ubk').checked);try{await upd.reg.update()}catch{}if(!await updVerify(p.v)){b.remove();return updRefuse(p.v)}
+let updTrap=null;
+function updClose(restore=true){const b=document.getElementById('upd'),tr=updTrap;updTrap=null;if(b)b.remove();if(tr)tr.release(restore)}
+function updBox(h,onClose,focusSel){let b=document.getElementById('upd');if(!b){b=document.createElement('div');b.id='upd';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('aria-labelledby','updt');document.body.appendChild(b)}b.innerHTML=h;
+ if(!updTrap||updTrap.ov!==b)updTrap=trapOverlay(b,onClose,{focus:focusSel});else{updTrap.setOnClose(onClose);const f=focusSel?b.querySelector(focusSel):null;if(f)f.focus()}return b}
+function updStep(n){const p=upd.p;if(!p)return;const dismiss=()=>{upd.ign=true;updClose(true)};
+ if(n===1){const b=updBox(`<b id="updt">${t('upd.news',esc(p.v))}</b><ul>${(p.notes||[]).map(x=>`<li>${esc(x)}</li>`).join('')||`<li>${t('upd.misc')}</li>`}</ul><button id="u1">${t('continue')}</button>`,dismiss,'#u1');b.querySelector('#u1').onclick=()=>updStep(2)}
+ else{const b=updBox(`<b id="updt">${t('upd.install',esc(p.v))}</b><span class="mute">${t('upd.keep')}</span><span class="note warn">${t('upd.nowipe')}</span><label class="row-center"><input class="ico22" type="checkbox" id="ubk" checked> ${t('upd.bk')}</label><div class="row2"><button id="u2">${t('upd.go')}</button><button class="sec" id="u3">${t('upd.ign',APP_VERSION)}</button></div>`,dismiss,'#u2');
+  b.querySelector('#u3').onclick=dismiss;
+  b.querySelector('#u2').onclick=async e=>{e.target.disabled=true;e.target.textContent=t('upd.wait');await updSafe(p.v,b.querySelector('#ubk').checked);try{await upd.reg.update()}catch{}if(!await updVerify(p.v))return updRefuse(p.v);
    const want='amk-v'+p.v;let k=0;const sw=navigator.serviceWorker;sw.onmessage=m=>{if(m.data===want)location.reload()};
    const ping=()=>{if(++k>25){e.target.disabled=false;e.target.textContent=t('upd.retry');return}(sw.controller||upd.reg.active).postMessage('accept');setTimeout(ping,1000)};ping()}}}
-function updRefuse(v){const b=updBox(`<b>${t('sg.refuse.t')}</b><span>${t('sg.refuse',esc(v))}</span><span class="note warn">${t('upd.nowipe')}</span><div class="row2"><button class="sec" id="urb">${t('upd.bkdl')}</button><button class="sec" id="ur">${t('done')}</button></div>`);b.querySelector('#ur').onclick=()=>b.remove();b.querySelector('#urb').onclick=e=>{updDl('');e.target.disabled=true}}
+function updRefuse(v){const dismiss=()=>updClose(true);const b=updBox(`<b id="updt">${t('sg.refuse.t')}</b><span>${t('sg.refuse',esc(v))}</span><span class="note warn">${t('upd.nowipe')}</span><div class="row2"><button class="sec" id="urb">${t('upd.bkdl')}</button><button class="sec" id="ur">${t('done')}</button></div>`,dismiss,'#ur');b.querySelector('#ur').onclick=dismiss;b.querySelector('#urb').onclick=e=>{updDl('');e.target.disabled=true}}
 /* V2.1.88 : avant d'installer une mise à jour : copie automatique sur l'appareil, copie dans le dossier de sauvegarde s'il est choisi, et (case cochée par défaut) fichier de sauvegarde chiffré téléchargé.
    Le fichier est le coffre chiffré tel quel (sans la clé d'appareil) : il se restaure avec le mot de passe ou la clé de récupération, même si le navigateur a tout effacé. */
 async function updDl(v){try{const s=await kvGet('vault');if(!s)return false;saveFile('AutoManagKVES_avant-maj'+(v?'-'+v:'')+'_'+localIso()+'.kves','application/json',expS(s));return true}catch{return false}}
