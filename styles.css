@@ -91,7 +91,9 @@ button:active{transform:scale(.98)}
 button.sec,button.link,.iconbtn,nav button,.filters button,.seg button,.eye,.item,button:disabled{box-shadow:none}
 button.sec{border-radius:14px}
 :where(input,select,textarea){border-radius:14px}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible,[role="button"]:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+h1[tabindex="-1"]:focus,main[tabindex="-1"]:focus,#updt[tabindex="-1"]:focus{outline:none}
+h1[tabindex="-1"]:focus-visible,#updt[tabindex="-1"]:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
 .item{border-radius:var(--r);box-shadow:var(--sh);transition:transform .12s}.item:active{transform:scale(.99)}
 .list{gap:12px}
 .row{min-height:48px}
@@ -103,7 +105,7 @@ nav button{min-height:68px;font-size:11.5px}
 nav button[aria-current=page] svg{background:var(--tint)}
 .logobox{align-self:center;box-shadow:var(--sh);border-radius:20px;padding:18px 22px}
 @media print{.card,.item,.hero{box-shadow:none!important}.hero::after{display:none}nav{box-shadow:none}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* V1.8.3 · classes utilitaires (CSP stricte, aucun style en ligne) ; noms parlants depuis la V2.1.85 */
 .btn-pill{border-radius:22px}
@@ -181,7 +183,7 @@ nav button[aria-current=page] svg{background:var(--tint)}
 /* QR KVES : animation superposée (les modules ne bougent jamais), coupée si « réduire les animations » */
 .qrbeam{animation:qrsweep 3.2s ease-in-out infinite}.qrlogo{transform-box:fill-box;transform-origin:center;animation:qrpulse 2.4s ease-in-out infinite}
 .qrcta{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 0;font-weight:700;color:var(--pri)}.qrcta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:qrbob 1.2s ease-in-out infinite}
-.qrfull{position:fixed;inset:0;z-index:200;background:#054571;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;cursor:pointer}.qrfull .qrsvg{width:min(88vw,62vh);height:auto;border-radius:16px}.qrfull .qrcta{color:#fff;font-size:1.25rem}.qrfullsub{margin:0;color:#cfe2ee;font-size:.85rem}
+.qrfull{position:fixed;inset:0;z-index:200;background:#054571;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;cursor:pointer}.qrfull .qrsvg{width:min(88vw,62vh);height:auto;border-radius:16px}.qrfull .qrcta{color:#fff;font-size:1.25rem}.qrfullsub{margin:0;color:#cfe2ee;font-size:.85rem}.qrfullclose{margin-top:6px;min-height:44px;padding:10px 22px;border:2px solid #fff;border-radius:999px;background:#fff;color:#054571;font-weight:700;width:auto}.qrfullclose:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @keyframes qrsweep{0%{transform:translateY(0)}100%{transform:translateY(41px)}}@keyframes qrpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}@keyframes qrbob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 @media (prefers-reduced-motion:reduce){.qrbeam,.qrlogo,.qrcta svg{animation:none}.qrbeam{display:none}}
 

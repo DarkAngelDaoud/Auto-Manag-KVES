@@ -18,17 +18,38 @@ async function persistRun(creating){const run=async()=>{const cur=await kvGet('v
 /* V2.1.100 : écriture refusée (stockage plein ou bloqué) : rien n'est perdu en silence. La saisie reste en mémoire et une fenêtre propose de sauvegarder, de réessayer ou d'abandonner ;
    persist() attend la réponse, donc l'écran en cours reprend normalement après une nouvelle tentative réussie (aucun doublon). */
 let sf=null;
+const ovStack=[];
+const ovFocusables=ov=>[...ov.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])')].filter(el=>!el.closest('[hidden]')&&(!el.closest('details:not([open])')||(el.tagName==='SUMMARY'&&el.parentElement.matches('details:not([open])')))&&(el.getClientRects().length>0||el===document.activeElement));
+function ovSync(){for(let i=ovStack.length-1;i>=0;i--)if(!ovStack[i].ov.isConnected)ovStack.splice(i,1);app.inert=ovStack.length>0;ovStack.forEach((x,i)=>{x.ov.inert=i!==ovStack.length-1})}
+function trapOverlay(ov,onClose,opts={}){
+ const prev=opts.restore!==undefined?opts.restore:(document.activeElement&&!ov.contains(document.activeElement)?document.activeElement:null);
+ const idx=ovStack.findIndex(x=>x.ov===ov);if(idx>=0){ovStack[idx].release(false)}
+ const entry={ov,prev,onClose,release:null};
+ const onKey=e=>{if(ovStack[ovStack.length-1]!==entry)return;
+  if(e.key==='Escape'&&entry.onClose){e.preventDefault();e.stopPropagation();entry.onClose();return}
+  if(e.key==='Tab'){const L=ovFocusables(ov);if(!L.length){e.preventDefault();ov.tabIndex=-1;ov.focus();return}
+   const cur=document.activeElement,first=L[0],last=L[L.length-1];
+   if(e.shiftKey){if(!ov.contains(cur)||cur===first||!L.includes(cur)){e.preventDefault();last.focus()}}
+   else{if(!ov.contains(cur)||cur===last||!L.includes(cur)){e.preventDefault();first.focus()}}}};
+ let done=false;
+ entry.release=(restore=true)=>{if(done)return;done=true;document.removeEventListener('keydown',onKey,true);const i=ovStack.indexOf(entry);if(i>=0)ovStack.splice(i,1);ovSync();
+  if(restore&&prev&&prev.isConnected&&!prev.disabled&&typeof prev.focus==='function'){try{prev.focus()}catch{}}};
+ entry.setOnClose=fn=>{entry.onClose=fn};
+ ovStack.push(entry);ovSync();document.addEventListener('keydown',onKey,true);
+ const tgt=typeof opts.focus==='string'?ov.querySelector(opts.focus):opts.focus;
+ if(tgt&&typeof tgt.focus==='function')tgt.focus();else{const L=ovFocusables(ov);if(L[0])L[0].focus();else{ov.tabIndex=-1;ov.focus()}}
+ return entry}
 async function persist(creating){try{return await persistRun(creating)}catch(e){if(creating||!db||(e&&e.message==='conflict'))throw e;return saveFail()}}
 function saveFail(){if(sf)return sf.p;const s=sf={};s.p=new Promise((res,rej)=>{s.res=res;s.rej=rej});
  const ov=s.ov=document.createElement('div');ov.id='sfov';ov.className='pwnov';ov.innerHTML=`<div class="pwnbox" role="alertdialog" aria-modal="true" aria-labelledby="sft" aria-describedby="sfx"><b class="pwnt" id="sft">${t('sf.t')}</b><p id="sfx">${t('sf.x')}</p><p>${t('sf.x2')}</p><div class="note" id="sfm" role="status" hidden></div><button id="sfexp">${t('sf.exp')}</button><button class="sec" id="sfgo">${t('sf.retry')}</button><button class="link" id="sfno">${t('sf.drop')}</button></div>`;
- document.body.appendChild(ov);app.inert=true;const q=k=>ov.querySelector(k),say=k=>{const m=q('#sfm');m.textContent=t(k);m.hidden=false},end=()=>{sf=null;ov.remove();app.inert=false},drop=()=>{end();s.rej(new Error('conflict'))};s.drop=drop;
+ document.body.appendChild(ov);const trap=trapOverlay(ov,null,{focus:'#sfexp'}),q=k=>ov.querySelector(k),say=k=>{const m=q('#sfm');m.textContent=t(k);m.hidden=false},end=(restore=true)=>{sf=null;ov.remove();trap.release(restore)},drop=()=>{end(false);s.rej(new Error('conflict'))};s.drop=drop;
  q('#sfexp').onclick=async e=>{busy(e.target,true);try{const r=expV();r.data=await seal(dek,enc.encode(JSON.stringify(db)));r.updated=nowIso();saveFile('auto-manag-kves-sauvegarde-'+localIso()+'.kves','application/json',JSON.stringify(r));say('sf.done')}catch{say('se.title')}busy(e.target,false)};
- q('#sfgo').onclick=async e=>{busy(e.target,true);try{await persistRun();end();s.res()}catch(x){if(sf!==s)return;if(x&&x.message==='conflict')return drop();busy(e.target,false);say('sf.again')}};
+ q('#sfgo').onclick=async e=>{busy(e.target,true);try{await persistRun();end(true);s.res()}catch(x){if(sf!==s)return;if(x&&x.message==='conflict')return drop();busy(e.target,false);say('sf.again')}};
  let sure=false;q('#sfno').onclick=async e=>{if(!sure){sure=true;e.target.textContent=t('sf.drop2');return}   // retour à ce qui est réellement enregistré
   try{const v=JSON.parse(await kvGet('vault')),d=norm(JSON.parse(dec.decode(await aesOpen(dek,v.data))));vault=v;db=d;if(typeof syncInit==='function')syncInit(db);drop();setTimeout(()=>{if(db)nav('home')},0)}catch{drop();lock(true)}};
- q('#sfexp').focus();return s.p}
+ return s.p}
 /* verrouillage pendant l'attente : la saisie ne peut plus être gardée, on le dit */
-function saveFailLock(){if(!sf)return;sf.drop();const ov=document.createElement('div');ov.id='sfov';ov.className='pwnov';ov.innerHTML=`<div class="pwnbox" role="alertdialog" aria-modal="true" aria-describedby="sfx"><p id="sfx">${t('sf.lost')}</p><button id="sfok">${t('sf.ok')}</button></div>`;document.body.appendChild(ov);ov.querySelector('#sfok').onclick=()=>ov.remove();ov.querySelector('#sfok').focus()}
+function saveFailLock(){if(!sf)return;sf.drop();const ov=document.createElement('div');ov.id='sfov';ov.className='pwnov';ov.innerHTML=`<div class="pwnbox" role="alertdialog" aria-modal="true" aria-describedby="sfx"><p id="sfx">${t('sf.lost')}</p><button id="sfok">${t('sf.ok')}</button></div>`;document.body.appendChild(ov);const trap=trapOverlay(ov,null,{focus:'#sfok'});ov.querySelector('#sfok').onclick=()=>{ov.remove();trap.release(false);const f=$('#upw')||$('#rkin')||$('#nopw');if(f)f.focus()}}
 addEventListener('beforeunload',e=>{if(sf){e.preventDefault();e.returnValue=''}});
 addEventListener('unhandledrejection',e=>{if(e.reason&&e.reason.message==='conflict')e.preventDefault()});
 async function setup(pw){if(await getVault())throw new Error('exists');const raw=crypto.getRandomValues(new Uint8Array(32)),rk=newRk();vault={v:1,app:'KVES',pw:pw?await wrap(pw,PW_ITER,raw):null,rk:await wrap(normRk(rk),RK_ITER,raw)};if(!pw)vault.dk=await devWrap(raw);dek=await importDek(raw);db=defaultDb();await persist(true);return rk}
@@ -51,7 +72,7 @@ const noPw=()=>!!vault&&!vault.pw;
 const expV=()=>{const r={...vault};delete r.dk;return r};
 async function enablePw(npw){const raw=new Uint8Array(await crypto.subtle.exportKey('raw',dek));vault.pw=await wrap(npw,PW_ITER,raw);delete vault.dk;log(t('log.pwon'));await persist();arm()}
 async function disablePw(cur){const raw=await unwrap(cur,vault.pw);vault.dk=await devWrap(raw);vault.pw=null;log(t('log.pwoff'));await persist();clearTimeout(lockTimer)}
-function lock(force){if(!force&&noPw())return;saveFailLock();dek=null;db=null;vault=null;clearTimeout(lockTimer);route.tab='home';route.sub=null;route.arg=null;boot()}
+function lock(force){if(!force&&noPw())return;if(typeof aideClose==='function')aideClose(false);if(typeof updClose==='function')updClose(false);saveFailLock();dek=null;db=null;vault=null;clearTimeout(lockTimer);route.tab='home';route.sub=null;route.arg=null;boot()}
 function arm(){clearTimeout(lockTimer);if(db&&vault&&vault.pw)lockTimer=setTimeout(lock,AUTOLOCK_MS)}
 ['pointerdown','keydown','scroll'].forEach(e=>addEventListener(e,arm,{passive:true}));
 // V1.5.3 : verrouillage dès que l'appli passe en arrière-plan (réglable)
@@ -208,7 +229,7 @@ function eyes(){document.querySelectorAll('input[type=password]:not([data-eye])'
 new MutationObserver(eyes).observe(app,{childList:true,subtree:true});
 const err=m=>{const e=$('#err');e.textContent=m;e.hidden=false};
 const busy=(b,on)=>{b.disabled=on;b.dataset.t=b.dataset.t||b.textContent;b.textContent=on?t('busy'):b.dataset.t};
-function nav(tab,sub=null,arg=null){document.getElementById('aidov')?.remove();route.tab=tab;route.sub=sub;route.arg=arg;viewApp();scrollTo(0,0)}
+function nav(tab,sub=null,arg=null){if(typeof aideClose==='function')aideClose(false);else document.getElementById('aidov')?.remove();route.tab=tab;route.sub=sub;route.arg=arg;viewApp();scrollTo(0,0);if(!ovStack.length){const h=$('#m h1')||$('#m');if(h){if(h.tagName==='H1'&&!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');if(h.tagName==='MAIN'&&!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true})}catch{}}}}
 // V2.1.7 : à l'impression, le nom du document est celui de la société (pas le nom de l'application)
 const docOwner=()=>(db&&db.entreprise&&db.entreprise.nom)||'Auto Manag KVES';
 function printDoc(label){const old=document.title;document.title=docOwner()+(label?' · '+label:'')+'-'+lettreApp();const back=()=>{document.title=old;window.removeEventListener('afterprint',back)};window.addEventListener('afterprint',back);setTimeout(back,60000);window.print()}
@@ -243,9 +264,9 @@ const PWN_KEY='amk.pwn',pwnGet=()=>{try{const o=JSON.parse(localStorage.getItem(
 const pwnDue=()=>{const o=pwnGet();return noPw()&&!o.off&&Date.now()>=(o.u||0)};
 function pwNudge(){setTimeout(()=>{if(!db||!pwnDue()||route.tab!=='home'||route.sub||document.getElementById('pwnov')||document.getElementById('upd')||document.getElementById('aidov'))return;
  const o=pwnGet(),ov=document.createElement('div');ov.id='pwnov';ov.className='pwnov';ov.innerHTML=`<div class="pwnbox" role="dialog" aria-modal="true" aria-labelledby="pwnt" aria-describedby="pwnx"><span class="pwnico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b class="pwnt" id="pwnt">${t('pwn.t')}</b><p id="pwnx">${t('pwn.x')}</p><p class="mute">${t('pwn.n')}</p><button id="pwngo">${t('pwn.go')}</button><button class="sec" id="pwnlater">${t('pwn.later')}</button>${o.n>=1?`<button class="link" id="pwnoff">${t('pwn.off')}</button>`:''}</div>`;
- document.body.appendChild(ov);const close=()=>{ov.remove();document.removeEventListener('keydown',esc_)},later=()=>{const n=o.n+1;pwnSet({n,u:Date.now()+[3,7,30][Math.min(n,3)-1]*DAY});close()},esc_=e=>{if(e.key==='Escape')later()};
- document.addEventListener('keydown',esc_);$('#pwnlater').onclick=later;if($('#pwnoff'))$('#pwnoff').onclick=()=>{pwnSet({n:o.n+1,u:0,off:1});close()};
- $('#pwngo').onclick=()=>{pwnSet({n:o.n,u:Date.now()+DAY});close();nav('more','sec');const f=$('#n');if(f)f.focus()};$('#pwngo').focus()},400)}
+ document.body.appendChild(ov);let trap=null;const close=(restore=true)=>{ov.remove();if(trap)trap.release(restore)},later=()=>{const n=o.n+1;pwnSet({n,u:Date.now()+[3,7,30][Math.min(n,3)-1]*DAY});close(true)};
+ trap=trapOverlay(ov,later,{focus:'#pwngo'});$('#pwnlater').onclick=later;if($('#pwnoff'))$('#pwnoff').onclick=()=>{pwnSet({n:o.n+1,u:0,off:1});close(true)};
+ $('#pwngo').onclick=()=>{pwnSet({n:o.n,u:Date.now()+DAY});close(false);nav('more','sec');const f=$('#n');if(f)f.focus()}},400)}
 const BK_MAX=32*1024*1024,noProtoObj=(o,d=0)=>{if(d>24||!o||typeof o!=='object')return d<=24;if(Array.isArray(o))return o.every(x=>noProtoObj(x,d+1));for(const k of Object.getOwnPropertyNames(o)){if(k==='__proto__'||k==='constructor'||k==='prototype')return false;if(!noProtoObj(o[k],d+1))return false}return true};
 const okBackup=x=>{if(typeof x!=='string'||x.length>BK_MAX)return false;try{const v=JSON.parse(x);return !!v&&typeof v==='object'&&!Array.isArray(v)&&noProtoObj(v)&&v.app==='KVES'&&v.v===1&&!!v.rk&&!!v.data}catch{return false}};
 function viewImportStart(){show(`<main class="stack16">${bigBrand()}<div class="card"><b>${t('rs.title')}</b><p class="mute">${t('rs.t')}</p><input type="file" id="impfile" accept=".kves,application/json,text/plain"><textarea id="imptxt" placeholder="${t('sav.ph')}" aria-label="${t('sav.ph')}"></textarea><div id="err" class="note bad" role="alert" hidden></div><button id="imp">${t('sav.restore')}</button><button class="link" id="back">${t('back')}</button></div></main>`);
