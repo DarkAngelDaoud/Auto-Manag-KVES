@@ -31,13 +31,14 @@ const T = (n, c) => { console.log(c ? 'OK  ' : 'FAIL', n); c ? ok++ : ko++; };
 
   await at('2026-12-20T10:00:00');
   await p.goto(BASE + 'index.html');
+  // Désactive le rappel mot de passe (testé séparément dans tests/mdp-rappel.js) pour que les sauts d'horloge (2026→2033) ne rouvrent pas #pwnov et ne rendent pas #app inert.
+  await p.evaluate(() => localStorage.setItem('amk.pwn', JSON.stringify({ n: 1, u: 0, off: 1 })));
   await p.waitForSelector('#nopw');
   await p.click('#nopw');
   await p.waitForSelector('#rk');
   await p.check('#ok');
   await p.click('#next');
   await p.waitForSelector('nav');
-  await p.evaluate(() => { const x = document.querySelector('#pwnlater'); if (x) x.click(); });
   await p.evaluate(() => { db.encaissements.push({ id: 'e1', date: '2026-06-10', montant: 8370000, annule: null, cat: 'services' }); });
 
   let ca = null;
@@ -75,6 +76,7 @@ const T = (n, c) => { console.log(c ? 'OK  ' : 'FAIL', n); c ? ok++ : ko++; };
   await at('2026-12-20T10:00:00');
   await p.evaluate(() => nav('more', 'aff'));
   await p.waitForSelector('#fete-mode');
+  T('aucun rappel bloquant avant sélection du thème (#pwnov absent, #app actif)', await p.evaluate(() => !document.querySelector('#pwnov') && !document.querySelector('#app').inert));
   await p.selectOption('#fete-mode', 'off');
   await p.evaluate(() => nav('home'));
   let e = await etat();
