@@ -92,8 +92,8 @@ button.sec,button.link,.iconbtn,nav button,.filters button,.seg button,.eye,.ite
 button.sec{border-radius:14px}
 :where(input,select,textarea){border-radius:14px}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible,[role="button"]:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
-h1[tabindex="-1"]:focus,main[tabindex="-1"]:focus{outline:none}
-h1[tabindex="-1"]:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+h1[tabindex="-1"]:focus,main[tabindex="-1"]:focus,#updt[tabindex="-1"]:focus{outline:none}
+h1[tabindex="-1"]:focus-visible,#updt[tabindex="-1"]:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
 .item{border-radius:var(--r);box-shadow:var(--sh);transition:transform .12s}.item:active{transform:scale(.99)}
 .list{gap:12px}
 .row{min-height:48px}

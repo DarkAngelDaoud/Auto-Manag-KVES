@@ -91,9 +91,9 @@ const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};
   await p.waitForFunction(()=>!document.querySelector('.qrfull'));
   T(`[${lang}] .qrfull : Entrée sur bouton Fermer ferme et restaure #shq`,await p.evaluate(()=>!document.querySelector('#app').inert&&document.activeElement?.id==='shq'));
 
-  // 5. #upd : role=dialog, aria-modal=true, aria-labelledby, inert, Tab trap, Escape + restauration
+  // 5. #upd : role=dialog, aria-modal=true, aria-labelledby, inert, focus initial sur #updt (pas bouton), Tab trap, Escape + restauration
   await p.locator('#shc').focus();
-  await p.evaluate(()=>{upd.p={v:'99.9.9',notes:['Test']};updStep(1)});
+  await p.evaluate(()=>{upd.ign=false;upd.p={v:'99.9.9',notes:['Test']};updStep(1)});
   await p.waitForSelector('#upd');
   const u1=await p.evaluate(()=>({
    modal:document.querySelector('#upd')?.getAttribute('aria-modal'),
@@ -102,15 +102,42 @@ const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};
    inert:document.querySelector('#app').inert,
    focus:document.activeElement?.id
   }));
-  T(`[${lang}] #upd étape 1 : aria-modal, aria-labelledby, app.inert=true, focus #u1`,u1.modal==='true'&&u1.lbl==='updt'&&u1.hasLbl&&u1.inert&&u1.focus==='u1');
+  T(`[${lang}] #upd étape 1 : aria-modal, aria-labelledby, app.inert=true, focus sur titre #updt`,u1.modal==='true'&&u1.lbl==='updt'&&u1.hasLbl&&u1.inert&&u1.focus==='updt',u1);
+  await p.keyboard.press('Space');
+  T(`[${lang}] #upd étape 1 : Espace sur #updt ne déclenche pas Continuer`,await p.evaluate(()=>!!document.querySelector('#u1')&&!document.querySelector('#u2')));
+  await p.keyboard.press('Tab');
+  T(`[${lang}] #upd étape 1 : Tab va sur #u1`,await p.evaluate(()=>document.activeElement?.id==='u1'));
   await p.keyboard.press('Enter');
   await p.waitForSelector('#u2');
-  T(`[${lang}] #upd étape 2 : focus sur #u2 et app.inert=true`,await p.evaluate(()=>document.querySelector('#app').inert&&document.activeElement?.id==='u2'));
+  T(`[${lang}] #upd étape 2 : focus sur titre #updt et app.inert=true`,await p.evaluate(()=>document.querySelector('#app').inert&&document.activeElement?.id==='updt'));
+  await p.keyboard.press('Space');
+  T(`[${lang}] #upd étape 2 : Espace sur #updt ne lance pas la mise à jour`,await p.evaluate(()=>document.querySelector('#u2')&&!document.querySelector('#u2').disabled));
   await p.keyboard.press('Shift+Tab');
   T(`[${lang}] #upd étape 2 : Shift+Tab reste confiné`,await p.evaluate(()=>document.querySelector('#upd').contains(document.activeElement)));
   await p.keyboard.press('Escape');
   await p.waitForFunction(()=>!document.querySelector('#upd'));
   T(`[${lang}] #upd : Échap ferme, app.inert=false et focus restauré sur #shc`,await p.evaluate(()=>!document.querySelector('#app').inert&&document.activeElement?.id==='shc'));
+
+  // 5b. Scénario bloquant Claude (#5#8185166984) : saisie en cours + mise à jour disponible -> différée, aucun espace capturé
+  await p.evaluate(()=>{upd.ign=false;upd.p={v:'99.9.9',notes:['Test']};nav('clients','form')});
+  await p.waitForSelector('#f_nom');
+  await p.locator('#f_nom').focus();
+  await p.keyboard.type('de f ');
+  await p.evaluate(()=>{updSchedule(()=>updStep(1))});
+  await p.keyboard.type('de la rue');
+  await p.waitForTimeout(150);
+  const typed=await p.evaluate(()=>({val:document.querySelector('#f_nom')?.value,updOpen:!!document.querySelector('#upd'),appInert:document.querySelector('#app').inert}));
+  T(`[${lang}] #upd différée pendant saisie : texte intact, aucune modale ouverte`,typed.val==='de f de la rue'&&!typed.updOpen&&!typed.appInert,typed);
+  await p.evaluate(()=>{nav('home');document.activeElement?.blur?.()});
+  await p.waitForSelector('#upd',{timeout:4000});
+  T(`[${lang}] #upd différée : s'ouvre après sortie du formulaire avec focus sur #updt`,await p.evaluate(()=>document.activeElement?.id==='updt'&&document.querySelector('#app').inert));
+  await p.keyboard.press('Escape');
+  await p.waitForFunction(()=>!document.querySelector('#upd'));
+
+  // 5c. Verrouillage avec modale ouverte (#aidov / #upd) : ferme proprement sans laisser app.inert=true
+  await p.evaluate(()=>{aideOpen('home:');upd.ign=false;upd.p={v:'99.9.9',notes:['Test']};updStep(1);lock(true)});
+  await p.waitForSelector('nav');
+  T(`[${lang}] lock(true) avec #aidov et #upd ouvertes : ferme les modales et libère app.inert`,await p.evaluate(()=>!document.querySelector('#aidov')&&!document.querySelector('#upd')&&!document.querySelector('#app').inert));
 
   // 6. #sfov (saveFail) : alertdialog, inert, Tab trap, Échap ne ferme pas
   await p.evaluate(()=>{window.__sfp=saveFail().catch(()=>{})});

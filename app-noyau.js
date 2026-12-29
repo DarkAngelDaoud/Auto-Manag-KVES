@@ -29,8 +29,8 @@ function trapOverlay(ov,onClose,opts={}){
   if(e.key==='Escape'&&entry.onClose){e.preventDefault();e.stopPropagation();entry.onClose();return}
   if(e.key==='Tab'){const L=ovFocusables(ov);if(!L.length){e.preventDefault();ov.tabIndex=-1;ov.focus();return}
    const cur=document.activeElement,first=L[0],last=L[L.length-1];
-   if(e.shiftKey){if(!ov.contains(cur)||cur===first){e.preventDefault();last.focus()}}
-   else{if(!ov.contains(cur)||cur===last){e.preventDefault();first.focus()}}}};
+   if(e.shiftKey){if(!ov.contains(cur)||cur===first||!L.includes(cur)){e.preventDefault();last.focus()}}
+   else{if(!ov.contains(cur)||cur===last||!L.includes(cur)){e.preventDefault();first.focus()}}}};
  let done=false;
  entry.release=(restore=true)=>{if(done)return;done=true;document.removeEventListener('keydown',onKey,true);const i=ovStack.indexOf(entry);if(i>=0)ovStack.splice(i,1);ovSync();
   if(restore&&prev&&prev.isConnected&&!prev.disabled&&typeof prev.focus==='function'){try{prev.focus()}catch{}}};
@@ -72,7 +72,7 @@ const noPw=()=>!!vault&&!vault.pw;
 const expV=()=>{const r={...vault};delete r.dk;return r};
 async function enablePw(npw){const raw=new Uint8Array(await crypto.subtle.exportKey('raw',dek));vault.pw=await wrap(npw,PW_ITER,raw);delete vault.dk;log(t('log.pwon'));await persist();arm()}
 async function disablePw(cur){const raw=await unwrap(cur,vault.pw);vault.dk=await devWrap(raw);vault.pw=null;log(t('log.pwoff'));await persist();clearTimeout(lockTimer)}
-function lock(force){if(!force&&noPw())return;saveFailLock();dek=null;db=null;vault=null;clearTimeout(lockTimer);route.tab='home';route.sub=null;route.arg=null;boot()}
+function lock(force){if(!force&&noPw())return;if(typeof aideClose==='function')aideClose(false);if(typeof updClose==='function')updClose(false);saveFailLock();dek=null;db=null;vault=null;clearTimeout(lockTimer);route.tab='home';route.sub=null;route.arg=null;boot()}
 function arm(){clearTimeout(lockTimer);if(db&&vault&&vault.pw)lockTimer=setTimeout(lock,AUTOLOCK_MS)}
 ['pointerdown','keydown','scroll'].forEach(e=>addEventListener(e,arm,{passive:true}));
 // V1.5.3 : verrouillage dès que l'appli passe en arrière-plan (réglable)
