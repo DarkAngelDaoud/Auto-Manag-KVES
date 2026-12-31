@@ -1,5 +1,5 @@
 // Tests : encaissements, annulation avec trace, impôt par trimestre. Lancés par run.js
-const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=0,ko=0;const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};
+const {chromium}=require('playwright');const fs=require('fs');const BASE=process.env.BASE_LOCAL;let ok=0,ko=0;const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
 await p.goto(BASE+'index.html');
@@ -30,6 +30,18 @@ T('annulation : trace conservée, exclue du CA',a.n===2&&a.an===1&&a.ca<1250050)
 // persistance
 await p.reload();await p.fill('#upw','Phrase-test-2026!');await p.click('#ugo');await p.waitForSelector('nav');
 T('encaissements persistants, annulation incluse',await p.evaluate(()=>db.encaissements.length===2&&db.encaissements.filter(e=>e.annule).length===1));
+// Régression AM-CSV : un mode absent, vide ou inconnu doit rester vide dans l'export.
+await p.evaluate(()=>{const d=localIso();db.encaissements=[
+ {id:'csv-undef',clientId:null,activiteId:null,date:d,montant:10000,note:'sans mode'},
+ {id:'csv-empty',clientId:null,activiteId:null,date:d,montant:20000,mode:'',note:'mode vide'},
+ {id:'csv-unknown',clientId:null,activiteId:null,date:d,montant:30000,mode:'inconnu',note:'mode inconnu'},
+ {id:'csv-valid',clientId:null,activiteId:null,date:d,montant:40000,mode:'esp',note:'mode valide'}
+];route.xy=yr();route.xq=0;nav('more','exp')});
+await p.waitForSelector('details.gd');await p.locator('details.gd').evaluate(d=>d.open=true);await p.waitForSelector('#x1');
+const [csvDownload]=await Promise.all([p.waitForEvent('download'),p.click('#x1')]);
+const csvText=fs.readFileSync(await csvDownload.path(),'utf8');
+T('AM-CSV export : modes absent/vide/inconnu vides, mode connu traduit',!/mode\.(undefined|inconnu)/.test(csvText)&&csvText.includes('Espèces'),csvText.slice(0,320));
+await p.click('nav [data-tab=home]');
 T('accueil : carte « À déclarer »',(await p.textContent('body')).includes('À déclarer'));
 T('aucune erreur JS/CSP',errs.length===0);if(errs.length)console.log(errs);
 console.log(ok+' OK, '+ko+' échecs');await b.close();process.exit(ko?1:0)})();
