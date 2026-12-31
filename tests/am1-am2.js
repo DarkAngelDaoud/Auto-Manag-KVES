@@ -106,7 +106,7 @@ const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=
     {id:"csv_e",clientId:null,activiteId:a,date:localIso(),montant:30000,mode:"esp"}
    ];
    nav("more","exp");
-   return{plur,dayCases,arNoBad:/فاتورة دائنة|الإقرار|الاشتراك التكميلي|شباكك/.test(JSON.stringify(LANGS.ar)),enNoBad:/My company|Walk-in client|complementary contribution|confirm with your counter|MAD, 0 = none/.test(JSON.stringify(LANGS.en))};
+   return{plur,dayCases,arNoBad:/فاتورة دائنة|الفاتورة الدائنة|فواتير الأرصدة الدائنة|الإقرار|الاشتراك التكميلي|شباكك/.test(JSON.stringify(LANGS.ar)),enNoBad:/My company|Walk-in client|complementary contribution|confirm with your counter|MAD, 0 = none/.test(JSON.stringify(LANGS.en))};
   });
   T("AM-7 pluriels arabes (1, 2, 5, 33, 100)",r.plur.join("|")==="بعد يوم واحد|بعد يومين|بعد 5 أيام|بعد 33 يومًا|بعد 100 يوم",r.plur.join(" | "));
   T("AM-7 cas du duel : nominatif يومان, cas oblique يومين",r.dayCases.bkcrit.includes("يومان")&&r.dayCases.validity==="يومان"&&r.dayCases.bkold.includes("يومين")&&r.dayCases.bkwarn.includes("يومين")&&r.dayCases.bknev.includes("يومين")&&r.dayCases.reminder.includes("يومين")&&r.dayCases.due.includes("يومين")&&r.dayCases.late.includes("يومين")&&!r.dayCases.late.includes("بـ يومين")&&r.dayCases.late0.includes("يومين")&&r.dayCases.maturity.includes("يومين")&&r.dayCases.overdue.includes("يومين"),JSON.stringify(r.dayCases));
