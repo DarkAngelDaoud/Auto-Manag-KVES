@@ -4,7 +4,7 @@
 
 The pocket manager for Moroccan auto-entrepreneurs: clients, PDF quotes and invoices, receipts, expenses, tax declarations and a tax simulator, **offline**, **encrypted** and **with no account**.
 
-Version 2.1 ([what's new, in French](MISE-A-JOUR.txt)) · © KVES · Installable web app (PWA) · All your data stays on your phone
+Version 2.1.114 ([what's new, in French](MISE-A-JOUR.txt)) · © KVES · Installable web app (PWA) · All your data stays on your phone
 
 **README languages:** [Français](README.md) · English · [العربية](README.ar.md)
 
