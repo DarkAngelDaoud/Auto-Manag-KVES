@@ -1,3 +1,4 @@
+const fs=require('fs');
 // Tests de régression AM-1 (mode.undefined) et AM-2 (avertissements EN/AR et balisage FR/LTR des règles légales)
 const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=0,ko=0;const T=(n,c,d='')=>{console.log((c?'OK  ':'FAIL'),n,d?'— '+d:'');c?ok++:ko++};
 (async()=>{
@@ -81,6 +82,40 @@ const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=
   T(`AM-2 (${lg}) tous les blocs et sources juridiques balisés lang="fr" dir="ltr"`,rg.bFr===rg.totalCards&&rg.sFr===rg.totalCards&&rg.pf1Intact,JSON.stringify({bFr:rg.bFr,sFr:rg.sFr,totalCards:rg.totalCards}));
   T(`AM-2 (${lg}) libellé source conservé dans la langue active et 0 débordement`,rg.hasSrcLabel.includes(expSrc)&&rg.ov,JSON.stringify({dir:rg.htmlDir,ov:rg.ov,src:rg.hasSrcLabel.slice(0,40)}));
   T(`AM-2 (${lg}) zéro erreur JS/CSP`,errs.length===0,JSON.stringify(errs));
+  await ctx.close();
+ }
+
+ // AM-1 export CSV (mode absent/inconnu) + AM-7 pluriels arabes + AM-3..10 lexique
+ {
+  const ctx=await b.newContext({viewport:{width:390,height:844},acceptDownloads:true,serviceWorkers:"block"});
+  const p=await ctx.newPage();const errs=[];
+  p.on("pageerror",e=>errs.push(e.message));
+  await p.goto(BASE+"index.html");
+  await p.evaluate(()=>localStorage.setItem("amk.lang","ar"));
+  await p.reload();
+  await p.locator("#pwopt").evaluate(d=>d.open=true);
+  await p.fill("#pw","Phrase-test-2026!");await p.fill("#pw2","Phrase-test-2026!");
+  await p.click("#go");await p.waitForSelector("#rk");await p.check("#ok");await p.click("#next");await p.waitForSelector("nav");
+  const r=await p.evaluate(()=>{
+   const plur=[t("inN",1),t("inN",2),t("inN",5),t("inN",33),t("inN",100)];
+   const a=db.activites[0]?.id||"a1";if(!db.activites.length)db.activites=[{id:a,nom:"Conseil",cat:"services"}];
+   db.encaissements=[
+    {id:"csv_u",clientId:null,activiteId:a,date:localIso(),montant:10000},
+    {id:"csv_k",clientId:null,activiteId:a,date:localIso(),montant:20000,mode:"inconnu"},
+    {id:"csv_e",clientId:null,activiteId:a,date:localIso(),montant:30000,mode:"esp"}
+   ];
+   nav("more","exp");
+   return{plur,arNoBad:/فاتورة دائنة|الإقرار|الاشتراك التكميلي|شباكك/.test(JSON.stringify(LANGS.ar)),enNoBad:/My company|Walk-in client|complementary contribution|confirm with your counter|MAD, 0 = none/.test(JSON.stringify(LANGS.en))};
+  });
+  T("AM-7 pluriels arabes (1, 2, 5, 33, 100)",r.plur.join("|")==="بعد يوم واحد|بعد يومان|بعد 5 أيام|بعد 33 يومًا|بعد 100 يوم",r.plur.join(" | "));
+  const aarTxt=fs.readFileSync(require("path").join(__dirname,"..","aide-ar.js"),"utf8");const aenTxt=fs.readFileSync(require("path").join(__dirname,"..","aide-en.js"),"utf8");T("AM-3 aide-ar cadenas en haut à gauche",aarTxt.includes("أعلى اليسار")&&!aarTxt.includes("أعلى اليمين"));T("AM-9 aide-en libellés alignés",!/My company|Collections|Walk-in client|Declaration Q|Payment Q/.test(aenTxt));
+  T("AM-4/5/6/8 aucun ancien terme arabe concurrent",!r.arNoBad);
+  T("AM-8/9/10 termes EN uniformisés",!r.enNoBad);
+  await p.waitForSelector("details.gd");await p.evaluate(()=>document.querySelector("details.gd").open=true);await p.waitForSelector("#x1");
+  const dl=await Promise.all([p.waitForEvent("download"),p.click("#x1")]);
+  const csvTxt=fs.readFileSync(await dl[0].path(),"utf8");
+  T("AM-1 export CSV sans mode.undefined ni mode.inconnu",!csvTxt.includes("mode.")&&csvTxt.includes("Espèces"),csvTxt.slice(0,220));
+  T("AM-1..10 zéro erreur JS",errs.length===0,JSON.stringify(errs));
   await ctx.close();
  }
  await b.close();

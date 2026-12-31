@@ -30,11 +30,11 @@ window.AIDE_T.en=[
 ["Contact details","ICE, phone, e-mail, address and note, if filled in."],["+ Collection","Opens a collection already linked to this client."],["Edit","Reopens the form."],
 ["Archive / Restore","Removes the client from current lists (or brings it back). If there are unpaid invoices, a confirmation is asked; they remain to be collected."]]],
 ["Invoices","List of your invoices with their status: X left (to collect), Late, Paid, Cancelled.",[
-["+ Invoice","Creates an invoice. “My company” must be filled in first, with at least one activity: otherwise the screen offers to do it."],
+["+ Invoice","Creates an invoice. “My business” must be filled in first, with at least one activity: otherwise the screen offers to do it."],
 ["Search","Filters invoices by number or client."],["My quotes (n)","Opens the quotes list."],["My credit notes (n)","Opens the credit notes list."],["An invoice row","Opens the file."]]],
 ["New invoice","You prepare the invoice, check it in the preview, then issue it.",[
-["Invoice date","Issue date."],["Client","Pick a saved client or “Walk-in client (no file)” with an optional free name."],["Activity","Sets the category (services or trade) and therefore the rate."],
-["Payment due","On receipt or within a number of days; it appears on the invoice and triggers “Late”."],["Payment method","Transfer, cash, etc. (IBAN / RIB if filled in My company)."],
+["Invoice date","Issue date."],["Client","Pick a saved client or “Walk-in customer (no record)” with an optional free name."],["Activity","Sets the category (services or trade) and therefore the rate."],
+["Payment due","On receipt or within a number of days; it appears on the invoice and triggers “Late”."],["Payment method","Transfer, cash, etc. (IBAN / RIB if filled in My business)."],
 ["Saved service (optional)","Fills in the description and price from your saved services; editable."],["Description, Quantity, Unit price (DH)","One line; the total is computed automatically."],
 ["+ Add a line / Remove this line","Adds or deletes a line."],["Preview before issuing","Shows the invoice as it will be issued."]]],
 ["Preview before issuing","Read your invoice (or quote, or credit note) before issuing it. Nothing is created before issuing.",[
@@ -66,11 +66,11 @@ window.AIDE_T.en=[
 ["Declaration tracking","Opens the Declarations screen to mark each period declared then paid."],
 ["Deadline reminder","Optional. A notification warns you during the week before, the day before and on the day itself, with no amount and no client name. The phone chooses the time and may skip a reminder: “Add to my calendar” is safer."]]],
 ["More","Menu for everything else, in groups.",[
-["Management","Collections, Expenses, Declarations, Exports, My year."],["My activity","My company, Activities, Saved services, Recurring invoices, User guide (opens this help)."],
+["Management","Receipts, Expenses, Declarations, Exports, My year."],["My activity","My business, Activities, Saved services, Recurring invoices, User guide (opens this help)."],
 ["Tools and rules","Tax + contribution simulator, Legal rules (settings and sources together)."],["Settings","Display, Security, Backup, Lock now."],
 ["About","Version, KVES signature, Check the app, and a discreet link Translation review (checking tool)."],["Update to version…","Appears when a new version is ready; it is installed only after its signature is checked."],
 ["Share / Legal","Link and QR code of the app (no data at all); disclaimer, privacy, terms."],["Sample data (at the very bottom)","Loads or clears fictional data to try the app."]]],
-["Collections","The basis of everything: tax and declarations are computed on revenue actually collected.",[
+["Receipts","The basis of everything: tax and declarations are computed on revenue actually collected.",[
 ["Filters year / Whole year, Q1 to Q4","Choose the period shown."],["+ Collection","New payment received."],["Collection date","Date you were paid: it determines the declaration period."],
 ["Client (optional)","“No client” if empty."],["Activity","Services or trade: different rates and ceilings. The “Add an activity” button appears if none exists."],["Amount collected (DH)","What you received."],["Payment method and Note","Cash, transfer, etc.; free note."],
 ["Save the collection","Validates."],["Cancel / Restore (in the list)","Cancel after confirmation: the collection stays visible, crossed out, and is no longer counted in revenue or tax. Restore brings it back."]]],
@@ -79,19 +79,19 @@ window.AIDE_T.en=[
 ["Cancel / Restore (in the list)","As for collections: a cancelled expense stays visible and is no longer counted."],["Expense categories","Manage your list: field New category + “Add the category”, and “Remove”."]]],
 ["Declarations","Tracking of each period to declare then pay on rn.ae.gov.ma. The app declares nothing and pays nothing for you: it guides and reminds you.",[
 ["Status of a period","To declare, Late, Declared · payment due, Paid."],["Period card","Deadline, calculated tax, declaration and payment dates, any delay with penalties computed from the CGI (art. 184 and 208-I)."],
-["Mark declared","Opens “Declaration Q…”: checks before declaring, then Declaration date (today by default, after the end of the period) and optional Reference. If tax is 0 DH, the period goes straight to “Paid”."],
-["Mark paid","Opens “Payment Q…”: Payment date, Amount paid (DH, pre-filled with the calculated tax; a difference is flagged) and optional Reference or receipt number."],
+["Mark declared","Opens “Declaration T…”: checks before declaring, then Declaration date (today by default, after the end of the period) and optional Reference. If tax is 0 DH, the period goes straight to “Paid”."],
+["Mark paid","Opens “Payment T…”: Payment date, Amount paid (DH, pre-filled with the calculated tax; a difference is flagged) and optional Reference or receipt number."],
 ["Summary (PDF)","Printable page of the period, indicative, to check on the portal."],["Undo last status","After confirmation, goes back to the previous status."],
 ["Penalties and AMO","AMO is not included in the penalties shown, for lack of an implementing text."]]],
 ["Annual summary","Printable view of the year.",[["Print / save as PDF","For your accountant or your records."]]],
 ["Exports","CSV files open in Excel. They are not encrypted: keep them safe.",[
 ["Year and Q1 to Q4 (top buttons)","Choose the exported period, or the whole year."],["Summary for the accountant (CSV)","One line per declaration period: revenue, tax, declaration and payment."],
 ["Print the annual summary","Opens the printable view of the year (can be saved as PDF)."],["Deadlines in my calendar (.ics)","File to import into your calendar."],["Detailed exports (CSV and JSON): collapsed section","Tap the title to expand."],
-["Collections / Invoices / Expenses / Export quotes / Export credit notes (CSV)","One list per type, for the chosen period."],["Export as JSON","Technical copy of your data, not encrypted; a confirmation is asked. For a real backup, use Backup."]]],
+["Receipts / Invoices / Expenses / Export quotes / Export credit notes (CSV)","One list per type, for the chosen period."],["Export as JSON","Technical copy of your data, not encrypted; a confirmation is asked. For a real backup, use Backup."]]],
 ["My year","Statistics for the chosen year, based on non-cancelled collections, by collection date, like your declarations.",[
 ["Year","Changes the year shown."],["Revenue collected","Total for the year and summary sentence (best month, best client)."],["By month, Best clients, By activity","Breakdown of your revenue."],
 ["Quotes of the year","Quotes issued, amount offered, accepted or invoiced, pending, acceptance rate. Quotes are not revenue."]]],
-["My company","This information appears on every invoice. An issued invoice keeps the information of its day: changing it here does not change old invoices.",[
+["My business","This information appears on every invoice. An issued invoice keeps the information of its day: changing it here does not change old invoices.",[
 ["Name or company name, address, identifiers","Your legal identity (ICE, IF, TP, etc.)."],["IBAN / RIB","For transfers."],["VAT mention","Legal text shown on invoices."],
 ["Payment terms and late penalties","Default text of invoices."],["Default quote terms","Default text of quotes."],
 ["Logo: Choose a logo / Use the KVES Services & Tech logo / Remove the logo","PNG, JPEG or WebP, 5 MB maximum; reduced and saved encrypted. Invoices already issued keep their logo."],["Invoice colour","Accent colour of documents."],["Save","Validates."]]],

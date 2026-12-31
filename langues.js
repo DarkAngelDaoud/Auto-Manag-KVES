@@ -75,5 +75,8 @@ const LANGS={fr:{
 'm':['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],'locale':'fr-FR'
 }};
 let LANG='fr';try{const l0=localStorage.getItem('amk.lang');if(l0==='en'||l0==='ar')LANG=l0;else if(l0==='ary'){LANG='ar';localStorage.setItem('amk.lang','ar')}}catch{}
-const t=(k,...a)=>{let s=(LANGS[LANG]&&LANGS[LANG][k]);if(s===undefined)s=LANGS.fr[k];if(s===undefined)return k;if(typeof s!=='string')return s;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};
+const _arPR=typeof Intl!=='undefined'&&Intl.PluralRules?new Intl.PluralRules('ar'):null;
+const _arDay=n=>{n=Math.abs(Math.round(+n||0));const c=_arPR?_arPR.select(n):(n===1?'one':n===2?'two':n>=3&&n<=10?'few':n>=11&&n<=99?'many':'other');return c==='one'?'يوم واحد':c==='two'?'يومان':c==='few'?n+' أيام':c==='many'?n+' يومًا':n+' يوم'};
+const _arDayK={inN:0,'bk.old':0,'ech.sub':0,'bk.warn':0,'bk.crit':0,'bk.nev':0,'rlh.late':0,'dv.val.n':0,'fac.ech.n':0,'rel.firm':7};
+const t=(k,...a)=>{let s=(LANGS[LANG]&&LANGS[LANG][k]);if(s===undefined)s=LANGS.fr[k];if(s===undefined)return k;if(typeof s!=='string')return s;if(LANG==='ar'&&k in _arDayK){const i=_arDayK[k],n=a[i];if(n!==undefined&&n!==null&&!isNaN(+n)){const re=new RegExp('\\{'+i+'\\}\\s*(?:أيام|يومًا|يوماً|يوم)');s=s.replace(re,_arDay(n))}}a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};
 const tf=(k,...a)=>{let s=LANGS.fr[k];if(s===undefined)return k;if(typeof s!=='string')return s;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};   // toujours en français : factures, récapitulatifs, exports
