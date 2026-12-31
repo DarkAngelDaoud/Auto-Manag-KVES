@@ -98,6 +98,7 @@ const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=
   await p.click("#go");await p.waitForSelector("#rk");await p.check("#ok");await p.click("#next");await p.waitForSelector("nav");
   const r=await p.evaluate(()=>{
    const plur=[t("inN",1),t("inN",2),t("inN",5),t("inN",33),t("inN",100)];
+   const dayCases={bkcrit:t("bk.crit",2),bkold:t("bk.old",2),bkwarn:t("bk.warn",2),bknev:t("bk.nev",2),reminder:t("ech.sub",2),due:t("dc.topay.d","2026","T1","01/01/2027",2),late:t("dc.paylate","2026","T1",2,"10","100"),late0:t("dc.paylate.0","2026","T1",2),validity:t("dv.val.n",2),maturity:t("fac.ech.n",2),overdue:t("rlh.late",2)};
    const a=db.activites[0]?.id||"a1";if(!db.activites.length)db.activites=[{id:a,nom:"Conseil",cat:"services"}];
    db.encaissements=[
     {id:"csv_u",clientId:null,activiteId:a,date:localIso(),montant:10000},
@@ -105,9 +106,10 @@ const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=
     {id:"csv_e",clientId:null,activiteId:a,date:localIso(),montant:30000,mode:"esp"}
    ];
    nav("more","exp");
-   return{plur,arNoBad:/فاتورة دائنة|الإقرار|الاشتراك التكميلي|شباكك/.test(JSON.stringify(LANGS.ar)),enNoBad:/My company|Walk-in client|complementary contribution|confirm with your counter|MAD, 0 = none/.test(JSON.stringify(LANGS.en))};
+   return{plur,dayCases,arNoBad:/فاتورة دائنة|الإقرار|الاشتراك التكميلي|شباكك/.test(JSON.stringify(LANGS.ar)),enNoBad:/My company|Walk-in client|complementary contribution|confirm with your counter|MAD, 0 = none/.test(JSON.stringify(LANGS.en))};
   });
-  T("AM-7 pluriels arabes (1, 2, 5, 33, 100)",r.plur.join("|")==="بعد يوم واحد|بعد يومان|بعد 5 أيام|بعد 33 يومًا|بعد 100 يوم",r.plur.join(" | "));
+  T("AM-7 pluriels arabes (1, 2, 5, 33, 100)",r.plur.join("|")==="بعد يوم واحد|بعد يومين|بعد 5 أيام|بعد 33 يومًا|بعد 100 يوم",r.plur.join(" | "));
+  T("AM-7 cas du duel : nominatif يومان, cas oblique يومين",r.dayCases.bkcrit.includes("يومان")&&r.dayCases.validity==="يومان"&&r.dayCases.bkold.includes("يومين")&&r.dayCases.bkwarn.includes("يومين")&&r.dayCases.bknev.includes("يومين")&&r.dayCases.reminder.includes("يومين")&&r.dayCases.due.includes("يومين")&&r.dayCases.late.includes("يومين")&&!r.dayCases.late.includes("بـ يومين")&&r.dayCases.late0.includes("يومين")&&r.dayCases.maturity.includes("يومين")&&r.dayCases.overdue.includes("يومين"),JSON.stringify(r.dayCases));
   const aarTxt=fs.readFileSync(require("path").join(__dirname,"..","aide-ar.js"),"utf8");const aenTxt=fs.readFileSync(require("path").join(__dirname,"..","aide-en.js"),"utf8");T("AM-3 aide-ar cadenas en haut à gauche",aarTxt.includes("أعلى اليسار")&&!aarTxt.includes("أعلى اليمين"));T("AM-9 aide-en libellés alignés",!/My company|Collections|Walk-in client|Declaration Q|Payment Q/.test(aenTxt));
   T("AM-4/5/6/8 aucun ancien terme arabe concurrent",!r.arNoBad);
   T("AM-8/9/10 termes EN uniformisés",!r.enNoBad);
