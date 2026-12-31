@@ -81,6 +81,39 @@ const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=
   T(`AM-2 (${lg}) tous les blocs et sources juridiques balisés lang="fr" dir="ltr"`,rg.bFr===rg.totalCards&&rg.sFr===rg.totalCards&&rg.pf1Intact,JSON.stringify({bFr:rg.bFr,sFr:rg.sFr,totalCards:rg.totalCards}));
   T(`AM-2 (${lg}) libellé source conservé dans la langue active et 0 débordement`,rg.hasSrcLabel.includes(expSrc)&&rg.ov,JSON.stringify({dir:rg.htmlDir,ov:rg.ov,src:rg.hasSrcLabel.slice(0,40)}));
   T(`AM-2 (${lg}) zéro erreur JS/CSP`,errs.length===0,JSON.stringify(errs));
+
+  if(lg==='ar'){
+   const a=await p.evaluate(()=>{const d=JSON.stringify(LANGS.ar),h=JSON.stringify(window.AIDE_T.ar),days=[0,1,2,3,11,33,100].map(n=>t('inN',n));return{
+    lock:h.includes('القفل (أعلى اليسار)')&&!h.includes('القفل (أعلى اليمين)'),
+    clients:!/(عميل|العملاء)/.test(d+h)&&t('sy.clients')==='أفضل الزبناء',
+    credit:t('av.title')==='إشعار دائن'&&!/(فاتورة دائنة|الفواتير الدائنة)/.test(d+h),
+    declarations:t('decl',2026,'T1')==='تصريح 2026 T1'&&t('more.decl')==='التصريحات'&&!/(إقرار|الإقرارات)/.test(d+h),
+    days,
+    duty:t('sm.dc').includes('الواجب التكميلي')&&t('sm.warn').includes('إدارة الضرائب')&&t('sm.warn.m').includes('الواجب التكميلي')&&!/(شباكك|الاشتراك التكميلي)/.test(d),
+    backup:t('sav.restore')==='استرجاع'&&h.includes('استرجاع نسخة')&&!h.includes('استعادة نسخة'),
+    months:LANGS.ar.m[10]==='نونبر'&&LANGS.ar.m[11]==='دجنبر'
+   }});
+   T('AM-3 arabe : position du cadenas annoncée en haut à gauche',a.lock,JSON.stringify(a.lock));
+   T('AM-4 arabe : زبون / زبناء cohérents dans interface et aide',a.clients,JSON.stringify(a.clients));
+   T('AM-5 arabe : avoir harmonisé en إشعار دائن',a.credit,JSON.stringify(a.credit));
+   T('AM-6 arabe : déclaration harmonisée en تصريح',a.declarations,JSON.stringify(a.declarations));
+   T('AM-7 arabe : pluriels des jours zéro/un/deux/3/11/33/100',JSON.stringify(a.days)===JSON.stringify(['بعد 0 يوم','بعد يوم واحد','بعد يومين','بعد 3 أيام','بعد 11 يومًا','بعد 33 يومًا','بعد 100 يوم']),JSON.stringify(a.days));
+   T('AM-8 arabe : الواجب التكميلي et إدارة الضرائب',a.duty,JSON.stringify(a.duty));
+   T('AM-10 arabe : استرجاع pour restaurer une sauvegarde',a.backup,JSON.stringify(a.backup));
+   T('AM-10 arabe : نونبر، دجنبر',a.months,JSON.stringify(a.months));
+  }
+  if(lg==='en'){
+   const e=await p.evaluate(()=>{const h=JSON.stringify(window.AIDE_T.en),d=JSON.stringify(LANGS.en);return{
+    currency:!/(MAD)/.test(d+h)&&t('loi.plafG').includes('DH')&&t('sm.ca').includes('DH'),
+    labels:h.includes('My business')&&!h.includes('My company')&&h.includes('Receipts')&&!h.includes('Collections')&&h.includes('Walk-in customer (no record)')&&!h.includes('Walk-in client (no file)')&&h.includes('Declaration period')&&h.includes('Payment period'),
+    duty:t('sm.dc').includes('Supplementary duty')&&t('sm.warn.m').includes('supplementary duty')&&t('sm.warn.m').includes('tax office')&&!t('sm.warn.m').includes('complementary contribution'),
+    password:t('err.pwweak').includes('more varied characters')
+   }});
+   T('AM-8 EN : supplementary duty et tax office cohérents',e.duty,JSON.stringify(e.duty));
+   T('AM-9 EN : My business, Receipts, Walk-in customer, Declaration/Payment period',e.labels,JSON.stringify(e.labels));
+   T('AM-10 EN : DH uniforme et formulation varied characters',e.currency&&e.password,JSON.stringify({currency:e.currency,password:e.password}));
+  }
+
   await ctx.close();
  }
  await b.close();
