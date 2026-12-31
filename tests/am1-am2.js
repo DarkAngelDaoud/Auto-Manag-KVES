@@ -85,7 +85,7 @@ const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=
   if(lg==='ar'){
    const a=await p.evaluate(()=>{const d=JSON.stringify(LANGS.ar),h=JSON.stringify(window.AIDE_T.ar),days=[0,1,2,3,11,33,100].map(n=>t('inN',n));return{
     lock:h.includes('القفل (أعلى اليسار)')&&!h.includes('القفل (أعلى اليمين)'),
-    clients:!/(عميل|العملاء)/.test(d+h)&&t('sy.clients')==='أفضل الزبناء',
+    clients:!/(عميل|عملاء|العملاء)/.test(d+h)&&t('sy.clients')==='أفضل الزبناء',
     credit:t('av.title')==='إشعار دائن'&&!/(فاتورة دائنة|الفواتير الدائنة)/.test(d+h),
     declarations:t('decl',2026,'T1')==='تصريح 2026 T1'&&t('more.decl')==='التصريحات'&&!/(إقرار|الإقرارات)/.test(d+h),
     days,
