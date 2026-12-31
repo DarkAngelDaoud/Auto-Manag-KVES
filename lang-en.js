@@ -877,6 +877,7 @@ LANGS.en={
 "av.card": "Credit notes on this invoice",
 "av.row": "Credit notes deducted",
 "av.s.solde": "Settled by credit note",
+"av.s.annulee": "Cancelled",
 "av.refund": "Already received: {0} more than the amount due after credit notes. If you refund your client, keep the proof of transfer. Your declarations are not changed.",
 "av.cancel": "Cancel this credit note",
 "av.cancel.c": "Cancel this credit note? It stays visible, marked CANCELLED, and the invoice balance is restored.",

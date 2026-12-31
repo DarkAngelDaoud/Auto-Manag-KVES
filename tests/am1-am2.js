@@ -113,6 +113,8 @@ const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=
   const aarTxt=fs.readFileSync(require("path").join(__dirname,"..","aide-ar.js"),"utf8");const aenTxt=fs.readFileSync(require("path").join(__dirname,"..","aide-en.js"),"utf8");T("AM-3 aide-ar cadenas en haut à gauche",aarTxt.includes("أعلى اليسار")&&!aarTxt.includes("أعلى اليمين"));T("AM-9 aide-en libellés alignés",!/My company|Collections|Walk-in client|Declaration Q|Payment Q/.test(aenTxt));
   T("AM-4/5/6/8 aucun ancien terme arabe concurrent",!r.arNoBad);
   T("AM-8/9/10 termes EN uniformisés",!r.enNoBad);
+  const av=await p.evaluate(()=>{const old=LANG,av0=db.avoirs,o={};db.avoirs=[{id:"av_t",type:"avoir",factureId:"x",factNum:"2026-001",numero:"AV-2026-001",seq:1,annee:2026,date:localIso(),total:10000,statut:"annulee",cl:{nom:"Test"}}];for(const l of ["fr","en","ar"]){LANG=l;nav("inv","alist");o[l]=document.querySelector("[data-a] .chip").textContent}LANG=old;db.avoirs=av0;nav("more","exp");return{o,fac:LANGS.ar["fac.s.annulee"]}});
+  T("Avoir annulé : ملغى en arabe, facture annulée : ملغاة",av.o.fr==="Annulée"&&av.o.en==="Cancelled"&&av.o.ar==="ملغى"&&av.fac==="ملغاة",JSON.stringify(av));
   await p.waitForSelector("details.gd");await p.evaluate(()=>document.querySelector("details.gd").open=true);await p.waitForSelector("#x1");
   const dl=await Promise.all([p.waitForEvent("download"),p.click("#x1")]);
   const csvTxt=fs.readFileSync(await dl[0].path(),"utf8");
