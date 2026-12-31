@@ -75,5 +75,7 @@ const LANGS={fr:{
 'm':['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],'locale':'fr-FR'
 }};
 let LANG='fr';try{const l0=localStorage.getItem('amk.lang');if(l0==='en'||l0==='ar')LANG=l0;else if(l0==='ary'){LANG='ar';localStorage.setItem('amk.lang','ar')}}catch{}
-const t=(k,...a)=>{let s=(LANGS[LANG]&&LANGS[LANG][k]);if(s===undefined)s=LANGS.fr[k];if(s===undefined)return k;if(typeof s!=='string')return s;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};
+// AM-7 : accord des durées en arabe selon les catégories CLDR (Intl.PluralRules).
+const arDay=n=>{const v=Number(n);if(!Number.isFinite(v)||!Number.isInteger(v))return String(n)+' يوم';const c=typeof Intl.PluralRules==='function'?new Intl.PluralRules('ar').select(v):(v===0?'zero':v===1?'one':v===2?'two':v%100>=3&&v%100<=10?'few':v%100>=11&&v%100<=99?'many':'other');return c==='one'?'يوم واحد':c==='two'?'يومين':c==='few'?v+' أيام':c==='many'?v+' يومًا':c==='zero'?'0 يوم':v+' يوم'};
+const t=(k,...a)=>{let s=(LANGS[LANG]&&LANGS[LANG][k]);if(s===undefined)s=LANGS.fr[k];if(s===undefined)return k;if(typeof s!=='string')return s;if(LANG==='ar')s=s.replace(/\{(\d+)\}\s*(?:أيام|يوم)/g,(m,i)=>{const j=+i,v=a[j];if(v===undefined||v===null||!Number.isFinite(Number(v)))return m;a[j]=arDay(v);return '{'+i+'}'});a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};
 const tf=(k,...a)=>{let s=LANGS.fr[k];if(s===undefined)return k;if(typeof s!=='string')return s;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};   // toujours en français : factures, récapitulatifs, exports
