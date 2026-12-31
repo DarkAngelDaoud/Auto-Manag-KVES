@@ -465,3 +465,7 @@ button.mrow:focus-visible, .mdet > summary:focus-visible { outline-offset: -3px;
 @media (prefers-reduced-motion:no-preference){
 .hero .jauge .j1{transform-origin:left;animation:jrempli .9s cubic-bezier(.2,.8,.2,1) both}@keyframes jrempli{from{transform:scaleX(0)}}
 .chip.tampon.frappe{animation:tamponner .45s cubic-bezier(.2,1.3,.5,1) both}@keyframes tamponner{from{opacity:0;scale:1.9}}}
+
+/* Drapeau RCA (Option A) : discret en haut à droite physique (y compris en RTL), sans chevauchement */
+.entete{position:relative;padding-top:28px}
+.drapeau-rca{position:absolute;top:6px;right:max(16px,env(safe-area-inset-right,0px));left:auto;z-index:2;box-sizing:content-box;display:block;width:24px;height:16px;border-radius:3px;border:1px solid rgba(10,42,71,.28);box-shadow:0 0 0 1px rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.18);pointer-events:none}
