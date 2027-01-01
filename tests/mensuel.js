@@ -2,6 +2,7 @@
 const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=0,ko=0;const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};const until=require('./attendre.js');
 const PW='Phrase-test-2026!';
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},timezoneId:'Africa/Casablanca'});const P=await ctx.newPage();const errs=[];P.on('pageerror',e=>errs.push(e.message));
+await P.addInitScript(()=>{const R=Date,F='2026-06-15T10:00:00';class D extends R{constructor(...a){a.length?super(...a):super(F)}static now(){return new R(F).getTime()}}window.Date=D});
 await P.goto(BASE+'index.html');await P.locator('#pwopt').evaluate(d=>d.open=true);await P.fill('#pw',PW);await P.fill('#pw2',PW);await P.click('#go');await P.waitForSelector('#rk');await P.check('#ok');await P.click('#next');await P.waitForSelector('nav');
 const E=(d,m)=>P.evaluate(([d,m])=>{db.encaissements.push({id:uid(),date:d,montant:m,activiteId:(db.activites[0]||{}).id})},[d,m]);
 const set=M=>P.evaluate(M=>{db.params.periodicite=M},M);
