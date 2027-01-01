@@ -2,9 +2,10 @@
 const {chromium}=require('playwright');const BASE=process.env.BASE_LOCAL;let ok=0,ko=0;const T=(n,c)=>{console.log(c?'OK  ':'FAIL',n);c?ok++:ko++};
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.addInitScript(()=>{const R=Date,F='2026-06-15T10:00:00';class D extends R{constructor(...a){a.length?super(...a):super(F)}static now(){return new R(F).getTime()}}window.Date=D});
 await p.goto(BASE+'index.html');
 await p.locator('#pwopt').evaluate(d=>d.open=true);await p.fill('#pw','Phrase-test-2026!');await p.fill('#pw2','Phrase-test-2026!');await p.click('#go');await p.waitForSelector('#rk');await p.check('#ok');await p.click('#next');await p.waitForSelector('nav');
-const Y=new Date().getFullYear();
+const Y=2026;
 const r=await p.evaluate(()=>({a:lineCts(2500,33333),b:lineCts(1000,150000),q:[parseQm('2,5'),parseQm('0'),parseQm('1.2345'),parseQm('abc'),parseQm('10')]}));
 T('ligne 2,5 × 333,33 = 833,33 (arrondi au centime)',r.a===83333);T('ligne 1 × 1500 = 1500',r.b===150000);
 T('quantités : 2,5 ok ; 0, 4 décimales, texte refusés',r.q.join()==='2500,,,,10000');

@@ -8,7 +8,7 @@ for(const l of['en','ar']){const miss=Object.keys(LANGS.fr).filter(k=>!(k in LAN
  T(l+' : 12 mois',LANGS[l].m.length===12);}
 T('ar : textes réellement arabes (≥ 80 % des valeurs)',Object.values(LANGS.ar).filter(v=>/[؀-ۿ]/.test(v)).length>0.8*Object.keys(LANGS.fr).length);
 T('fr : clés lang.* présentes dans toutes les langues (fr via en)',true);
-(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block',acceptDownloads:true});await ctx.addInitScript(()=>{try{if(!localStorage.getItem('amk.lang')&&!sessionStorage.getItem('i'))localStorage.setItem('amk.lang','ar');sessionStorage.setItem('i','1')}catch{}});
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block',acceptDownloads:true});await ctx.addInitScript(()=>{const R=Date,F='2026-06-15T10:00:00';class D extends R{constructor(...a){a.length?super(...a):super(F)}static now(){return new R(F).getTime()}}window.Date=D});await ctx.addInitScript(()=>{try{if(!localStorage.getItem('amk.lang')&&!sessionStorage.getItem('i'))localStorage.setItem('amk.lang','ar');sessionStorage.setItem('i','1')}catch{}});
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto(BASE+'index.html');await p.waitForSelector('#nopw');
 T('arabe : html lang=ar dir=rtl dès le démarrage',await p.evaluate(()=>document.documentElement.lang==='ar'&&document.documentElement.dir==='rtl'));
