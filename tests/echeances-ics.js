@@ -10,7 +10,9 @@ const dl=async()=>{const [d]=await Promise.all([p.waitForEvent('download'),p.cli
 const a=await dl(),L=a.txt.split('\r\n');
 T('fichier echeances-AAAA.ics, calendrier valide',a.name==='echeances-'+Y+'-O.ics'&&L[0]==='BEGIN:VCALENDAR'&&L.includes('VERSION:2.0')&&L[L.length-2]==='END:VCALENDAR'&&L[L.length-1]==='');
 T('4 événements et 4 rappels (trimestriel)',(a.txt.match(/BEGIN:VEVENT/g)||[]).length===4&&(a.txt.match(/BEGIN:VALARM/g)||[]).length===4&&(a.txt.match(/END:VEVENT/g)||[]).length===4);
-T('T1 : échéance 30 avril, journée entière, fin le lendemain',a.txt.includes('DTSTART;VALUE=DATE:'+Y+'0430')&&a.txt.includes('DTEND;VALUE=DATE:'+Y+'0501')&&a.txt.includes('UID:amk-'+Y+'-T1@auto-manag-kves'));
+const {d1,e1}=await p.evaluate(Y=>{const s=isoOf(dueDate(Y,'T1'));return{d1:s.replace(/-/g,''),e1:addDays(s,1).replace(/-/g,'')}},Y);
+T('T1 : échéance 30 avril (reportée si jour non ouvrable, art. 163-I), journée entière, fin le lendemain',a.txt.includes('DTSTART;VALUE=DATE:'+d1)&&a.txt.includes('DTEND;VALUE=DATE:'+e1)&&a.txt.includes('UID:amk-'+Y+'-T1@auto-manag-kves'));
+T('T1 : en 2028, le 30 avril (dimanche) et le 1er mai (férié) sont reportés au mardi 2 mai',await p.evaluate(()=>isoOf(dueDate(2028,'T1'))==='2028-05-02'));
 const iso4=(await p.evaluate(Y=>isoOf(dueDate(Y,'T4')),Y)).replace(/-/g,'');T('T4 : échéance du 31 janvier de l\'année suivante, reportée si jour non ouvrable (art. 163-I)',a.txt.includes('DTSTART;VALUE=DATE:'+iso4)&&iso4.startsWith(String(Y+1)));
 T('rappel 7 jours avant (délai d\'alerte des Réglages)',a.txt.includes('TRIGGER:-P7D'));
 T('titre en français avec période et année',a.txt.includes('SUMMARY:Déclaration et paiement du CA ')&&a.txt.includes(' '+Y+'\r\n'));
